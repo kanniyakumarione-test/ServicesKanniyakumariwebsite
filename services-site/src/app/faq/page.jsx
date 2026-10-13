@@ -1,10 +1,36 @@
+import FaqPage from "@/pages/FaqPage";
+import { faqsData as faqs } from "@/data/faqsData";
+
 export const metadata = {
-  title: "FAQ | SOFTGENZ",
-  description: "Frequently asked questions about website pricing, delivery time, support, domain setup, hosting, and SEO services.",
+  title: "Frequently Asked Questions | SOFTGENZ Web & Digital Services",
+  description: "Find clear answers about website design pricing (from Rs 5,000), development timelines, SEO, domain hosting, and ongoing technical support.",
+  alternates: {
+    canonical: "/faq",
+  },
 };
 
-import FaqPage from "@/pages/FaqPage";
-
 export default function Page() {
-  return <FaqPage />;
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map((faq) => ({
+      "@type": "Question",
+      "name": faq.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.answer,
+      },
+    })),
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
+      <FaqPage />
+    </>
+  );
 }
+

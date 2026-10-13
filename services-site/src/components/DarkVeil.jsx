@@ -103,29 +103,36 @@ export default function DarkVeil({
     const canvas = ref.current;
     const parent = canvas.parentElement;
 
-    const renderer = new Renderer({
-      dpr: Math.min(window.devicePixelRatio, 2),
-      canvas
-    });
-
-    const gl = renderer.gl;
-    const geometry = new Triangle(gl);
-
-    const program = new Program(gl, {
-      vertex,
-      fragment,
-      uniforms: {
-        uTime: { value: 0 },
-        uResolution: { value: new Vec2() },
-        uHueShift: { value: hueShift },
-        uNoise: { value: noiseIntensity },
-        uScan: { value: scanlineIntensity },
-        uScanFreq: { value: scanlineFrequency },
-        uWarp: { value: warpAmount },
-        uColorMode: { value: colorMode },
-        uTint: { value: hexToRgb(tintColor) }
-      }
-    });
+    let renderer;
+    let gl;
+    let program;
+    let geometry;
+    try {
+      renderer = new Renderer({
+        dpr: Math.min(window.devicePixelRatio || 1, 1.5),
+        canvas
+      });
+      gl = renderer.gl;
+      if (!gl) return;
+      geometry = new Triangle(gl);
+      program = new Program(gl, {
+        vertex,
+        fragment,
+        uniforms: {
+          uTime: { value: 0 },
+          uResolution: { value: new Vec2() },
+          uHueShift: { value: hueShift },
+          uNoise: { value: noiseIntensity },
+          uScan: { value: scanlineIntensity },
+          uScanFreq: { value: scanlineFrequency },
+          uWarp: { value: warpAmount },
+          uColorMode: { value: colorMode },
+          uTint: { value: hexToRgb(tintColor) }
+        }
+      });
+    } catch {
+      return;
+    }
 
     const mesh = new Mesh(gl, { geometry, program });
 
@@ -142,8 +149,13 @@ export default function DarkVeil({
 
     const start = performance.now();
     let frame = 0;
+    let isIntersecting = false;
 
     const loop = () => {
+      if (!isIntersecting) {
+        frame = 0;
+        return;
+      }
       program.uniforms.uTime.value = ((performance.now() - start) / 1000) * speed;
       program.uniforms.uHueShift.value = hueShift;
       program.uniforms.uNoise.value = noiseIntensity;
@@ -156,10 +168,18 @@ export default function DarkVeil({
       frame = requestAnimationFrame(loop);
     };
 
-    loop();
+    const io = new IntersectionObserver(([entry]) => {
+      isIntersecting = entry.isIntersecting;
+      if (isIntersecting && !frame) {
+        frame = requestAnimationFrame(loop);
+      }
+    }, { rootMargin: '100px' });
+
+    io.observe(canvas);
 
     return () => {
-      cancelAnimationFrame(frame);
+      io.disconnect();
+      if (frame) cancelAnimationFrame(frame);
       window.removeEventListener('resize', resize);
     };
   }, [hueShift, noiseIntensity, scanlineIntensity, speed, scanlineFrequency, warpAmount, resolutionScale, tintColor, colorMode]);

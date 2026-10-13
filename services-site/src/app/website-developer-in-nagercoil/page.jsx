@@ -1,10 +1,50 @@
-export const metadata = {
-  title: "Website Developer in Nagercoil | SOFTGENZ",
-  description: "SEO-friendly website developer in Nagercoil for local businesses that need a modern website, better Google visibility, and a stronger digital growth foundation.",
-};
-
 import WebsiteDeveloperPage from "@/pages/WebsiteDeveloperPage";
 
+export const metadata = {
+  title: "Best Website Developer in Nagercoil & Kanyakumari | SOFTGENZ",
+  description: "Looking for a top website developer in Nagercoil? SOFTGENZ crafts SEO-optimized, ultra-fast business websites and web apps that convert visitors into paying clients.",
+  alternates: {
+    canonical: "/website-developer-in-nagercoil",
+  },
+  openGraph: {
+    title: "Best Website Developer in Nagercoil & Kanyakumari | SOFTGENZ",
+    description: "Build a high-performance business website with top local web developers in Nagercoil. Fast delivery, affordable pricing, local SEO ready.",
+    url: "https://softgenz.kanniyakumarione.com/website-developer-in-nagercoil",
+  },
+};
+
 export default function Page() {
-  return <WebsiteDeveloperPage />;
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Website Development in Nagercoil",
+    "serviceType": "Web Development & SEO",
+    "provider": {
+      "@type": "LocalBusiness",
+      "name": "SOFTGENZ",
+      "telephone": "+91 73588 47752",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Nagercoil",
+        "addressRegion": "Tamil Nadu",
+        "addressCountry": "IN"
+      }
+    },
+    "areaServed": [
+      { "@type": "City", "name": "Nagercoil" },
+      { "@type": "AdministrativeArea", "name": "Kanyakumari" }
+    ],
+    "description": "Professional web development, mobile-friendly design, and local SEO services for businesses across Nagercoil and Kanyakumari."
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      />
+      <WebsiteDeveloperPage />
+    </>
+  );
 }
+

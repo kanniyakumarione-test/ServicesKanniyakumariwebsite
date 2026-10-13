@@ -21,7 +21,20 @@ export const metadata = {
   applicationName: "SOFTGENZ",
   authors: [{ name: "SOFTGENZ" }],
   generator: 'Next.js',
-  keywords: ['Web Design Company Nagercoil', 'Software Developer Kanyakumari', 'Digital Marketing Agency', 'SEO Expert Tamil Nadu', 'Best Web Design India', 'Custom Software Development', 'Google Ads Agency', 'Meta Ads Expert', 'Business Automation Services'],
+  keywords: [
+    'Web Design Company Nagercoil',
+    'Software Developer Kanyakumari',
+    'Digital Marketing Agency Nagercoil',
+    'SEO Expert Tamil Nadu',
+    'Best Web Design India',
+    'Custom Software Development',
+    'Google Ads Agency Kanyakumari',
+    'Meta Ads Expert',
+    'Business Automation Services',
+    'E-commerce Website Developer Nagercoil',
+    'Website Development Company Kanyakumari',
+    'Google Business Profile Setup Nagercoil'
+  ],
   referrer: 'origin-when-cross-origin',
   creator: 'SOFTGENZ',
   publisher: 'SOFTGENZ',
@@ -38,7 +51,7 @@ export const metadata = {
     },
   },
   alternates: {
-    canonical: 'https://softgenz.kanniyakumarione.com',
+    canonical: './',
   },
   openGraph: {
     title: "Web Design and Digital Services Worldwide | SOFTGENZ",

@@ -106,13 +106,19 @@ export default function MagicRings({
 
     let renderer;
     try {
-      renderer = new THREE.WebGLRenderer({ alpha: true });
+      renderer = new THREE.WebGLRenderer({ 
+        alpha: true,
+        powerPreference: 'low-power',
+        antialias: false,
+        failIfMajorPerformanceCaveat: false
+      });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     } catch {
       return;
     }
 
-    if (!renderer.capabilities.isWebGL2) {
-      renderer.dispose();
+    if (!renderer.capabilities || (!renderer.capabilities.isWebGL2 && !renderer.getContext())) {
+      try { renderer.dispose(); } catch {}
       return;
     }
 

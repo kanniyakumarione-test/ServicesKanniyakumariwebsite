@@ -1,0 +1,49 @@
+import HotelWebsiteKanyakumariPage from "@/pages/HotelWebsiteKanyakumariPage";
+
+export const metadata = {
+  title: "Hotel & Resort Website Design in Kanyakumari | SOFTGENZ",
+  description: "Get more direct room bookings with commission-free hotel websites in Kanyakumari. Fast loading, WhatsApp booking, and Google Hotel ranking optimization.",
+  alternates: {
+    canonical: "/hotel-resort-website-design-kanyakumari",
+  },
+  openGraph: {
+    title: "Hotel & Resort Website Design in Kanyakumari | SOFTGENZ",
+    description: "Build a commission-free direct booking website for your hotel or resort in Kanyakumari. Seamless UPI payments and Google Maps local SEO.",
+    url: "https://softgenz.kanniyakumarione.com/hotel-resort-website-design-kanyakumari",
+  },
+};
+
+export default function Page() {
+  const hotelSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "name": "Hotel & Resort Website Design Kanyakumari",
+    "serviceType": "Hospitality Web Development & SEO",
+    "provider": {
+      "@type": "LocalBusiness",
+      "name": "SOFTGENZ",
+      "telephone": "+91 73588 47752",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Nagercoil",
+        "addressRegion": "Tamil Nadu",
+        "addressCountry": "IN"
+      }
+    },
+    "areaServed": [
+      { "@type": "City", "name": "Kanyakumari" },
+      { "@type": "AdministrativeArea", "name": "Kanyakumari District" }
+    ],
+    "description": "Custom hotel and resort websites with commission-free direct room booking, high-res photo galleries, and local Google SEO for Kanyakumari hospitality businesses."
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(hotelSchema) }}
+      />
+      <HotelWebsiteKanyakumariPage />
+    </>
+  );
+}

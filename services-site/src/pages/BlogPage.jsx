@@ -6,6 +6,24 @@ import SiteLayout from "../components/SiteLayout"
 const posts = [
   {
     featured: true,
+    title: "How Much Does a Business Website Cost in Nagercoil & Kanyakumari? (2026 Price Guide)",
+    desc: "Complete, honest breakdown of real web design costs in 2026—from domain registration to hosting, features, and how a ₹5,000 site pays for itself.",
+    date: "October 13, 2026",
+    readTime: "6 min read",
+    category: "Pricing & Strategy",
+    href: "/website-cost-in-nagercoil-kanyakumari",
+  },
+  {
+    featured: false,
+    title: "How to Rank in the Google Maps Top 3 in Nagercoil & Kanyakumari",
+    desc: "Step-by-step playbook to optimize your Google Business Profile, get keyword-rich 5-star reviews, and capture local customers without paying for ads.",
+    date: "October 12, 2026",
+    readTime: "5 min read",
+    category: "Local SEO",
+    href: "/how-to-rank-google-maps-nagercoil-kanyakumari",
+  },
+  {
+    featured: false,
     title: "How AI Automations Can Save Your Business Thousands of Hours",
     desc: "Discover how AI chatbots, automated invoicing, and predictive analytics can streamline operations for small businesses in Nagercoil.",
     date: "August 10, 2026",

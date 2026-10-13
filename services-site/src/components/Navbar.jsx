@@ -25,11 +25,21 @@ const SlideToOpen = ({ onOpen }) => {
   return (
     <div 
       ref={trackRef}
-      className="relative flex items-center h-10 w-[140px] sm:h-12 sm:w-48 rounded-full bg-[#050505] border border-white/10 overflow-hidden shadow-[inset_0_4px_10px_rgba(0,0,0,0.5)] shrink-0"
+      onClick={onOpen}
+      role="button"
+      tabIndex={0}
+      aria-label="Open navigation menu"
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onOpen();
+        }
+      }}
+      className="relative flex items-center h-10 w-[140px] sm:h-12 sm:w-48 rounded-full bg-[#050505] border border-white/10 overflow-hidden shadow-[inset_0_4px_10px_rgba(0,0,0,0.5)] shrink-0 cursor-pointer group"
     >
       {/* Background Text */}
-      <span className="absolute inset-0 flex items-center justify-center pl-8 sm:pl-10 font-display text-[8px] sm:text-[10px] font-bold uppercase tracking-[0.15em] sm:tracking-[0.25em] text-white/30 pointer-events-none select-none whitespace-nowrap">
-        Slide to view
+      <span className="absolute inset-0 flex items-center justify-center pl-8 sm:pl-10 font-display text-[8px] sm:text-[10px] font-bold uppercase tracking-[0.15em] sm:tracking-[0.25em] text-white/50 group-hover:text-amber-400 transition-colors pointer-events-none select-none whitespace-nowrap">
+        Tap or Slide
       </span>
       
       {/* Shimmer effect on text */}
@@ -39,19 +49,19 @@ const SlideToOpen = ({ onOpen }) => {
         className="absolute inset-0 w-1/3 bg-gradient-to-r from-transparent via-white/10 to-transparent pointer-events-none skew-x-12"
       />
 
-      {/* Draggable Knob */}
+      {/* Draggable & Clickable Knob */}
       <motion.div
         drag="x"
         dragConstraints={trackRef}
         dragElastic={0.05}
         dragSnapToOrigin={true}
         onDragEnd={(e, info) => {
-          if (info.offset.x > 70) { 
+          if (info.offset.x > 50) { 
             onOpen();
           }
         }}
         whileTap={{ scale: 0.95 }}
-        className="relative left-1 h-8 w-8 sm:h-10 sm:w-12 flex items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-amber-600 cursor-grab active:cursor-grabbing shadow-[0_0_20px_rgba(245,158,11,0.4)] z-10 border border-amber-300/50 shrink-0"
+        className="relative left-1 h-8 w-8 sm:h-10 sm:w-12 flex items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-amber-600 cursor-pointer shadow-[0_0_20px_rgba(245,158,11,0.4)] z-10 border border-amber-300/50 shrink-0"
       >
         <FaArrowRight className="text-black text-xs sm:text-lg" />
       </motion.div>

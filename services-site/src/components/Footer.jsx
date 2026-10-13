@@ -26,6 +26,16 @@ export default function Footer() {
     { label: "FAQ", href: "/faq" }
   ]
 
+  const localServiceLinks = [
+    { label: "Web Developer Nagercoil", href: "/website-developer-in-nagercoil" },
+    { label: "Digital Marketing Nagercoil", href: "/digital-marketing-agency-nagercoil" },
+    { label: "Hotel & Resort Websites", href: "/hotel-resort-website-design-kanyakumari" },
+    { label: "E-Commerce Stores Nagercoil", href: "/ecommerce-website-developer-nagercoil" },
+    { label: "Hospital & Clinic Websites", href: "/hospital-clinic-website-design-kanyakumari" },
+    { label: "Google Business Setup", href: "/google-business-profile-setup-in-kanyakumari" },
+    { label: "AI Customer Automation", href: "/ai-automation-customer-service" },
+  ]
+
   const legalLinks = [
     { label: "Privacy Policy", href: "/privacy-policy" },
     { label: "Terms of Service", href: "/terms-of-service" },
@@ -86,7 +96,7 @@ export default function Footer() {
         </div>
 
         {/* Links Navigation */}
-        <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 mb-12 border-t border-white/5 pt-10 w-full max-w-2xl">
+        <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 mb-8 border-t border-white/5 pt-10 w-full max-w-2xl">
           {quickLinks.map((item) => (
             <Link
               key={item.href}
@@ -96,6 +106,19 @@ export default function Footer() {
                   ? "text-amber-500"
                   : "text-gray-400 hover:text-white"
               }`}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </div>
+
+        {/* Local Business & SEO Silo Links */}
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 mb-10 w-full max-w-3xl">
+          {localServiceLinks.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="text-xs text-gray-500 hover:text-amber-400 transition-colors underline-offset-4 hover:underline"
             >
               {item.label}
             </Link>

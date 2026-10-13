@@ -240,16 +240,23 @@ export default function Strands({
     const ctn = ctnDom.current;
     if (!ctn) return;
 
-    const renderer = new Renderer({
-      alpha: true,
-      premultipliedAlpha: true,
-      antialias: true
-    });
-    const gl = renderer.gl;
-    gl.clearColor(0, 0, 0, 0);
-    gl.enable(gl.BLEND);
-    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    gl.canvas.style.backgroundColor = 'transparent';
+    let renderer;
+    let gl;
+    try {
+      renderer = new Renderer({
+        alpha: true,
+        premultipliedAlpha: true,
+        antialias: false
+      });
+      gl = renderer.gl;
+      if (!gl) return;
+      gl.clearColor(0, 0, 0, 0);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+      gl.canvas.style.backgroundColor = 'transparent';
+    } catch {
+      return;
+    }
 
     const geometry = new Triangle(gl);
     if (geometry.attributes.uv) {
@@ -315,7 +322,13 @@ export default function Strands({
     resize();
 
     let animateId = 0;
+    let isIntersecting = false;
+
     const update = t => {
+      if (!isIntersecting) {
+        animateId = 0;
+        return;
+      }
       animateId = requestAnimationFrame(update);
       const current = propsRef.current;
       program.uniforms.uTime.value = t * 0.001;
@@ -346,10 +359,19 @@ export default function Strands({
         renderer.render({ scene: mesh });
       }
     };
-    animateId = requestAnimationFrame(update);
+
+    const io = new IntersectionObserver(([entry]) => {
+      isIntersecting = entry.isIntersecting;
+      if (isIntersecting && !animateId) {
+        animateId = requestAnimationFrame(update);
+      }
+    }, { rootMargin: '100px' });
+
+    io.observe(ctn);
 
     return () => {
-      cancelAnimationFrame(animateId);
+      io.disconnect();
+      if (animateId) cancelAnimationFrame(animateId);
       window.removeEventListener('resize', resize);
       if (ctn && gl.canvas.parentNode === ctn) {
         ctn.removeChild(gl.canvas);
