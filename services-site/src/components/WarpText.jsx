@@ -1,3 +1,4 @@
+"use client";
 import { useEffect, useRef } from 'react';
 import { Renderer, Program, Mesh, Triangle, Texture } from 'ogl';
 
@@ -372,7 +373,7 @@ const WarpText = ({
       if (document.fonts?.ready) {
         try {
           await document.fonts.ready;
-        } catch {}
+        } catch { /* ignore font load error */ }
       }
       if (disposed || contextLost || version !== rasterVersion) return;
 
@@ -508,7 +509,7 @@ const WarpText = ({
           geometry?.remove?.();
           program?.remove?.();
           gl.getExtension('WEBGL_lose_context')?.loseContext();
-        } catch {}
+        } catch { /* ignore cleanup error */ }
       }
 
       if (canvas.parentNode === container) container.removeChild(canvas);

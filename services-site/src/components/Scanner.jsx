@@ -1,3 +1,4 @@
+"use client";
 import { useEffect, useRef } from 'react';
 import { Renderer, Program, Mesh, Triangle } from 'ogl';
 
@@ -318,7 +319,7 @@ const Scanner = ({
       ctxMap.delete(container);
       try {
         container.removeChild(canvas);
-      } catch {}
+      } catch { /* ignore cleanup error */ }
       gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
   }, []);

@@ -1,36 +1,8 @@
 "use client";
+import Link from 'next/link';
 import { motion } from "framer-motion"
 import BorderGlow from './BorderGlow';
-
-const studies = [
-  {
-    title: "Restaurant Lead Recovery",
-    metric: "+3× more WhatsApp inquiries",
-    metricSub: "in the first 30 days",
-    result: "Calls and WhatsApp messages tripled after restructuring mobile CTAs and Google Maps visibility.",
-    details:
-      "We reworked the homepage flow, added direct contact actions, and highlighted location-based trust signals. The Google Business profile was updated with geo-optimized categories and photos.",
-    outcome: "Focus: More calls and WhatsApp inquiries",
-  },
-  {
-    title: "Travel Company Website Launch",
-    metric: "Launched in 5 days",
-    metricSub: "fully campaign-ready",
-    result: "A complete digital setup — landing pages, inquiry flow, and campaign assets — delivered in under a week.",
-    details:
-      "The project needed speed without sacrificing quality. We delivered multi-section landing pages, WhatsApp inquiry integration, and pre-designed ad creatives ready for Meta Ads from day one.",
-    outcome: "Focus: Fast launch with campaign support",
-  },
-  {
-    title: "Google Maps Visibility Upgrade",
-    metric: "Top 3 local results",
-    metricSub: "from page 2+ in 6 weeks",
-    result: "Profile improvements moved the business from page 2 of local results to the top 3 map pack positions.",
-    details:
-      "We refined categories, business details, photo strategy, and keyword signals to strengthen local relevance for high-intent nearby searches including service-specific queries.",
-    outcome: "Focus: Better local ranking signals",
-  },
-]
+import { portfolioCaseStudies as studies } from '../data/portfolioData';
 
 export default function CaseStudies() {
   return (
@@ -92,6 +64,12 @@ export default function CaseStudies() {
                 <p className="relative z-10 mt-4 flex-1 text-sm font-light leading-relaxed text-gray-400 group-hover:text-gray-300 transition-colors">
                   {study.details}
                 </p>
+                <Link
+                  href={`/portfolio/${study.slug}`}
+                  className="relative z-10 mt-6 inline-flex items-center text-xs font-bold uppercase tracking-[0.2em] text-amber-500 hover:text-amber-400 transition-colors"
+                >
+                  View Case Study →
+                </Link>
               </BorderGlow>
             </motion.div>
           ))}

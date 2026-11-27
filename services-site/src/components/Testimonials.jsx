@@ -1,7 +1,6 @@
 "use client";
 import Link from 'next/link';
-import { useRef } from "react"
-import { motion, useAnimationControls } from "framer-motion"
+import { motion } from "framer-motion"
 import { FaStar } from "react-icons/fa"
 import BorderGlow from './BorderGlow';
 

@@ -2,8 +2,18 @@
 import { motion } from "framer-motion"
 import { FaArrowRight } from "react-icons/fa"
 import SiteLayout from "../components/SiteLayout"
+import { dynamicBlogPosts } from "../data/blogData"
 
 const posts = [
+  ...dynamicBlogPosts.map((p) => ({
+    featured: false,
+    title: p.title,
+    desc: p.desc,
+    date: p.date,
+    readTime: p.readTime,
+    category: p.category,
+    href: `/blog/${p.slug}`,
+  })),
   {
     featured: true,
     title: "How Much Does a Business Website Cost in Nagercoil & Kanyakumari? (2026 Price Guide)",

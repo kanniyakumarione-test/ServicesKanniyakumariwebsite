@@ -2,22 +2,22 @@
 import { motion } from "framer-motion"
 
 const labels = [
-  "Restaurants & Cafés",
-  "Clinics & Healthcare",
-  "Salons & Spas",
-  "Gyms & Fitness Studios",
-  "Travel & Tourism",
-  "Retail & E-commerce",
-  "Freelancers & Trainers",
-  "Agencies & Consultants",
-  "SaaS & Tech Startups",
+  "Enterprise & B2B SaaS",
+  "Healthcare & Clinics",
+  "Hospitality & Resorts",
+  "Retail & E-Commerce",
+  "Logistics & Operations",
+  "FinTech & Professional Services",
+  "Manufacturing & Supply",
+  "Education & EdTech",
+  "Real Estate & Infrastructure",
 ]
 
 export default function ClientTrustStrip() {
   return (
     <section aria-label="Business types supported" className="relative py-20">
       <div className="mx-auto max-w-7xl px-6">
-        <div className="relative rounded-[2.5rem] border border-white/5 bg-[#0a0a0a]/40 px-6 py-16 backdrop-blur-2xl md:px-12 md:py-20 shadow-[0_0_50px_rgba(0,0,0,0.5)] overflow-hidden">
+        <div className="relative rounded-[2.5rem] border border-white/5 bg-[#0a0a0a]/80 px-6 py-16 md:px-12 md:py-20 shadow-[0_0_50px_rgba(0,0,0,0.5)] overflow-hidden">
           {/* Subtle ambient lighting */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80%] h-[1px] bg-gradient-to-r from-transparent via-amber-500/20 to-transparent" />
           <div className="absolute top-0 right-0 -mr-20 -mt-20 h-64 w-64 rounded-full bg-amber-500/5 blur-[100px]" />
@@ -31,17 +31,16 @@ export default function ClientTrustStrip() {
             className="relative z-10 mx-auto max-w-4xl text-center"
           >
             <p className="font-display text-[10px] md:text-xs font-bold uppercase tracking-[0.4em] text-amber-500/80 mb-6">
-              Who We Work With
+              Industries We Serve
             </p>
             <h2 className="text-3xl font-bold md:text-5xl font-display leading-[1.1] tracking-tight">
-              Supporting Business Categories<br/>
+              Powering Organizations Across<br/>
               <span className="font-editorial italic font-medium bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 bg-clip-text text-transparent mt-2 block tracking-normal">
-                Across the Globe
+                Global Industries
               </span>
             </h2>
             <p className="mt-8 text-gray-400 font-light max-w-2xl mx-auto leading-relaxed text-sm md:text-base">
-              We deliver websites, software, automation, SEO, and ads support for businesses
-              of every size — from solo operators to growing enterprises worldwide.
+              SOFTGENZ partners with startups, mid-market firms, and established enterprises worldwide to engineer mission-critical software, automation, and digital infrastructure.
             </p>
           </motion.div>
 

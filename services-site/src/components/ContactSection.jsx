@@ -8,6 +8,7 @@ import BorderGlow from "./BorderGlow"
 const initialForm = {
   name: "",
   phone: "",
+  email: "",
   service: "Website Development",
   budget: "Rs. 5,000 - 15,000",
   message: "",
@@ -52,7 +53,7 @@ const CustomSelect = ({ options, value, onChange, name }) => {
       </div>
 
       {isOpen && (
-        <div className="absolute z-[100] mt-2 w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0a0a0a] shadow-[0_10px_40px_rgba(0,0,0,0.8)] backdrop-blur-xl animate-in fade-in slide-in-from-top-2 duration-200">
+        <div className="absolute z-[100] mt-2 w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0a0a0a] shadow-[0_10px_40px_rgba(0,0,0,0.8)] backdrop-blur-xl transition-all duration-200">
           <div 
             className="max-h-60 overflow-y-auto p-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
             data-lenis-prevent="true"
@@ -82,6 +83,7 @@ const CustomSelect = ({ options, value, onChange, name }) => {
 
 export default function ContactSection({ hideHeader = false }) {
   const [form, setForm] = useState(initialForm)
+  const [status, setStatus] = useState({ type: "idle", text: "", referenceId: "" })
 
   const handleChange = ({ target }) => {
     setForm((current) => ({
@@ -90,23 +92,44 @@ export default function ContactSection({ hideHeader = false }) {
     }))
   }
 
-  const handleSubmit = (event) => {
-    event.preventDefault()
-
+  const openWhatsApp = () => {
     const text = [
       "Hello SOFTGENZ, I want to discuss a project.",
       `Name: ${form.name}`,
       `Phone: ${form.phone}`,
+      form.email ? `Email: ${form.email}` : null,
       `Service: ${form.service}`,
       `Budget: ${form.budget}`,
       `Message: ${form.message}`,
-    ].join("\n")
+    ].filter(Boolean).join("\n")
 
     window.open(
       `https://wa.me/917358847752?text=${encodeURIComponent(text)}`,
       "_blank",
       "noopener,noreferrer",
     )
+  }
+
+  const handleSubmit = async (event) => {
+    event.preventDefault()
+    setStatus({ type: "submitting", text: "", referenceId: "" })
+
+    try {
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      })
+      const data = await res.json()
+      if (!res.ok || !data.ok) {
+        setStatus({ type: "error", text: data.error || "Please check your details and try again.", referenceId: "" })
+        return
+      }
+      setStatus({ type: "success", text: data.message, referenceId: data.referenceId || "" })
+      setForm(initialForm)
+    } catch {
+      setStatus({ type: "error", text: "Network error. You can also send your inquiry via WhatsApp.", referenceId: "" })
+    }
   }
 
   return (
@@ -214,6 +237,18 @@ export default function ContactSection({ hideHeader = false }) {
                   />
                 </label>
 
+                <label className="block md:col-span-2">
+                  <span className="mb-3 block font-display text-[11px] font-bold uppercase tracking-[0.15em] text-gray-400 transition-colors group-hover:text-amber-500/70">Work Email</span>
+                  <input
+                    type="email"
+                    name="email"
+                    value={form.email}
+                    onChange={handleChange}
+                    className="w-full rounded-2xl border border-white/10 bg-black/40 px-5 py-4 text-[15px] font-light text-gray-200 outline-none transition-all placeholder:text-gray-600 focus:border-amber-500/50 focus:bg-[#0a0a0a] focus:ring-1 focus:ring-amber-500/50"
+                    placeholder="you@company.com"
+                  />
+                </label>
+
                 <label className="block relative z-50">
                   <span className="mb-3 block font-display text-[11px] font-bold uppercase tracking-[0.15em] text-gray-400 transition-colors group-hover:text-amber-500/70">Service</span>
                   <CustomSelect 
@@ -248,16 +283,38 @@ export default function ContactSection({ hideHeader = false }) {
                 />
               </label>
 
-              <div className="mt-10 mt-auto pt-4">
+              {status.type === "success" && (
+                <div className="mt-6 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-4 text-sm text-emerald-200">
+                  <p className="font-semibold">{status.text}</p>
+                  {status.referenceId && (
+                    <p className="mt-1 text-xs text-emerald-300/80">Reference ID: {status.referenceId}</p>
+                  )}
+                </div>
+              )}
+              {status.type === "error" && (
+                <div className="mt-6 rounded-2xl border border-red-500/30 bg-red-500/10 px-5 py-4 text-sm text-red-200">
+                  {status.text}
+                </div>
+              )}
+
+              <div className="mt-8 pt-4 flex flex-col sm:flex-row gap-3">
                 <SpecularButton 
-                  className="w-full bg-amber-500 text-black font-bold tracking-wide"
+                  className="flex-1 bg-amber-500 text-black font-bold tracking-wide"
                   baseColor="#f59e0b" 
                   lineColor="#ffffff" 
                   as="button"
-                  onClick={handleSubmit}
+                  type="submit"
+                  disabled={status.type === "submitting"}
                 >
-                  Send Project Inquiry
+                  {status.type === "submitting" ? "Sending..." : "Send Project Inquiry"}
                 </SpecularButton>
+                <button
+                  type="button"
+                  onClick={openWhatsApp}
+                  className="rounded-[18px] border border-white/15 bg-white/5 px-6 py-4 text-sm font-medium text-white hover:border-amber-500/40 hover:text-amber-400 transition-colors"
+                >
+                  Send via WhatsApp
+                </button>
               </div>
             </form>
           </BorderGlow>

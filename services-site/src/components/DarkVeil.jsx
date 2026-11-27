@@ -1,3 +1,4 @@
+"use client";
 import { useRef, useEffect } from 'react';
 import { Renderer, Program, Mesh, Triangle, Vec2 } from 'ogl';
 
@@ -175,12 +176,24 @@ export default function DarkVeil({
       }
     }, { rootMargin: '100px' });
 
+    const onVisibility = () => {
+      if (document.hidden && frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      } else if (!document.hidden && isIntersecting && !frame) {
+        frame = requestAnimationFrame(loop);
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
     io.observe(canvas);
 
     return () => {
       io.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
       if (frame) cancelAnimationFrame(frame);
       window.removeEventListener('resize', resize);
+      gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
   }, [hueShift, noiseIntensity, scanlineIntensity, speed, scanlineFrequency, warpAmount, resolutionScale, tintColor, colorMode]);
   return <canvas ref={ref} className={`w-full h-full block ${className}`} />;

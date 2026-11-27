@@ -6,23 +6,23 @@ import DarkVeil from './DarkVeil';
 const points = [
   {
     icon: <FaBolt />,
-    title: "Fast Execution",
-    desc: "From websites to automation and campaigns, we move quickly with a clear scope and delivery plan.",
+    title: "Scalable Architecture",
+    desc: "From custom software to cloud platforms and AI pipelines, we engineer systems built for speed, reliability, and scale.",
   },
   {
     icon: <FaHandsHelping />,
-    title: "Dedicated Support",
-    desc: "Direct, responsive support for businesses anywhere — with practical advice, clear updates, and follow-up help across every project.",
+    title: "Dedicated Engineering",
+    desc: "Direct collaboration with senior engineers and product leads — backed by structured sprints, clear milestones, and reporting.",
   },
   {
     icon: <FaMobileAlt />,
-    title: "Practical Systems",
-    desc: "We focus on services that directly improve enquiries, follow-up, operations, and conversions.",
+    title: "Operational Impact",
+    desc: "We build systems that streamline internal workflows, automate customer operations, and drive measurable revenue growth.",
   },
   {
     icon: <FaRocket />,
-    title: "After-Launch Help",
-    desc: "We stay involved after launch with edits, fixes, optimization, and support across your digital setup.",
+    title: "Long-Term Partnership",
+    desc: "Ongoing SLA maintenance, security updates, performance monitoring, and continuous product evolution post-launch.",
   },
 ]
 
@@ -60,6 +60,7 @@ export default function WhyChooseUs() {
               scanlineFrequency={150}
               speed={0.2}
               warpAmount={0.8}
+              resolutionScale={0.5}
               className="opacity-40"
             />
             {/* Fade edges to blend the shader softly */}
@@ -76,7 +77,7 @@ export default function WhyChooseUs() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1, duration: 0.5 }}
-                className="group relative flex flex-col overflow-hidden rounded-[2.5rem] border border-white/10 bg-[#050505]/60 p-8 md:p-10 backdrop-blur-xl transition-all duration-500 hover:-translate-y-2 hover:border-amber-500/30 hover:bg-[#050505]/80 hover:shadow-[0_0_40px_rgba(245,158,11,0.15)]"
+                className="group relative flex flex-col overflow-hidden rounded-[2.5rem] border border-white/10 bg-[#050505]/80 p-8 md:p-10 backdrop-blur-sm transition-all duration-500 hover:-translate-y-2 hover:border-amber-500/30 hover:bg-[#050505]/90 hover:shadow-[0_0_40px_rgba(245,158,11,0.15)]"
               >
                 {/* Subtle hover glow */}
                 <div className="absolute inset-0 bg-gradient-to-br from-amber-500/10 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />

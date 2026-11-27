@@ -35,29 +35,32 @@ const CursorGrid = ({
   const propsRef = useRef({});
   const wakeRef = useRef(null);
 
-  const [mounted, setMounted] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
-    setIsMobile(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent));
+    const rafId = requestAnimationFrame(() => {
+      setIsMobile(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent));
+    });
+    return () => cancelAnimationFrame(rafId);
   }, []);
 
-  propsRef.current = {
-    cellSize,
-    color,
-    radius,
-    falloff,
-    holdTime,
-    fadeDuration,
-    lineWidth,
-    maxOpacity,
-    fillOpacity,
-    gridOpacity,
-    cellRadius,
-    clickPulse,
-    pulseSpeed
-  };
+  useEffect(() => {
+    propsRef.current = {
+      cellSize,
+      color,
+      radius,
+      falloff,
+      holdTime,
+      fadeDuration,
+      lineWidth,
+      maxOpacity,
+      fillOpacity,
+      gridOpacity,
+      cellRadius,
+      clickPulse,
+      pulseSpeed
+    };
+  });
 
   useEffect(() => {
     // If it's a mobile device, bypass the animation loop entirely to save CPU/GPU.
@@ -280,7 +283,6 @@ const CursorGrid = ({
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerdown', onPointerDown);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cellSize]);
 
   // Repaint static layers when visual props change while idle

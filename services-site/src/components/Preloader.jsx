@@ -10,10 +10,14 @@ const Preloader = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    // Hide the preloader after 2.5 seconds
+    const prefersReduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    if (prefersReduced) {
+      const rafId = requestAnimationFrame(() => setIsLoading(false));
+      return () => cancelAnimationFrame(rafId);
+    }
     const timer = setTimeout(() => {
       setIsLoading(false);
-    }, 2500);
+    }, 350);
 
     return () => clearTimeout(timer);
   }, []);
@@ -24,9 +28,9 @@ const Preloader = () => {
         <motion.div
           key="preloader"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, y: -20 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#050505]"
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-[#050505] pointer-events-none"
         >
           {/* Logo container */}
           <motion.div

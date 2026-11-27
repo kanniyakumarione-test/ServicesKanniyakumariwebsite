@@ -1,3 +1,4 @@
+"use client";
 import { useEffect, useRef } from 'react';
 
 const hexToRgb = hex => {
@@ -43,7 +44,7 @@ const waitForFonts = async font => {
 
   try {
     await document.fonts.load(font);
-  } catch {}
+  } catch { /* ignore font load error */ }
 
   await document.fonts.ready;
 };
@@ -387,10 +388,9 @@ const ParticleText = ({
     });
     intersectionObserver.observe(container);
     
-    // Defer initial heavy computation to unblock the main thread for Lighthouse
     const initTimeout = setTimeout(() => {
       sampleText();
-    }, 1000);
+    }, 50);
 
     return () => {
       buildId += 1;

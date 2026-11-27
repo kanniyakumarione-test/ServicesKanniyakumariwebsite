@@ -1,12 +1,9 @@
 "use client";
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { FaBars, FaTimes, FaArrowRight, FaInstagram, FaTwitter, FaLinkedin } from "react-icons/fa";
-import logo from "../assets/softgenz.png";
+import { FaTimes, FaArrowRight } from "react-icons/fa";
 import SpecularButton from "./SpecularButton";
-import GlassSurface from "./GlassSurface";
 import GlitchText from "./GlitchText";
 
 const NAV_LINKS = [
@@ -91,14 +88,8 @@ export default function Navbar() {
           transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
           className="relative w-full"
         >
-          <GlassSurface
-            width="100%"
-            height="auto"
-            borderRadius={40}
-            borderWidth={0}
-            blur={2}
-            backgroundOpacity={0.1}
-            className={`transition-all duration-500 ${scrolled ? 'shadow-[0_0_20px_rgba(245,158,11,0.15)]' : ''}`}
+          <div
+            className={`w-full rounded-full border border-white/10 bg-[#0a0a0a]/80 backdrop-blur-md transition-all duration-300 ${scrolled ? 'border-amber-500/25 shadow-[0_0_20px_rgba(245,158,11,0.15)]' : 'shadow-[0_8px_32px_rgba(0,0,0,0.45)]'}`}
           >
             <div className="flex justify-between items-center w-full px-2 sm:px-6 py-2 gap-2 sm:gap-4">
               {/* Left: Text */}
@@ -115,7 +106,7 @@ export default function Navbar() {
                 {!open && <SlideToOpen onOpen={() => setOpen(true)} />}
               </div>
             </div>
-          </GlassSurface>
+          </div>
         </motion.nav>
       </div>
 
@@ -175,7 +166,7 @@ export default function Navbar() {
                     className="w-full h-14 bg-amber-500 text-black border border-amber-400"
                     radius={9999}
                   >
-                    <span className="text-xs font-bold uppercase tracking-widest">Start A Project</span>
+                    <span className="text-xs font-bold uppercase tracking-widest">Schedule Consultation</span>
                   </SpecularButton>
                 </Link>
               </div>

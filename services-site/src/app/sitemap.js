@@ -1,5 +1,5 @@
-import fs from 'fs';
-import path from 'path';
+import { dynamicBlogPosts } from '@/data/blogData';
+import { portfolioCaseStudies } from '@/data/portfolioData';
 
 export default function sitemap() {
   const baseUrl = 'https://softgenz.kanniyakumarione.com';
@@ -22,6 +22,7 @@ export default function sitemap() {
     '/photoshoot-services',
     '/faq',
     '/contact',
+    '/careers',
     '/website-developer-in-nagercoil',
     '/digital-marketing-agency-nagercoil',
     '/hotel-resort-website-design-kanyakumari',
@@ -42,6 +43,8 @@ export default function sitemap() {
     '/privacy-policy',
     '/about',
     '/terms-of-service',
+    ...dynamicBlogPosts.map((p) => `/blog/${p.slug}`),
+    ...portfolioCaseStudies.map((s) => `/portfolio/${s.slug}`),
   ];
 
   return routes.map((route) => ({

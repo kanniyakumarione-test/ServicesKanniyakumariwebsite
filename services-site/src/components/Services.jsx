@@ -464,7 +464,7 @@ export default function Services({ variant = "full", hideHeader = false }) {
                     title: "Growth",
                     desc: "We refine performance with support, reporting, and improvements.",
                   },
-                ].map((step, idx) => (
+                ].map((step) => (
                   <ScrollStackItem
                     key={step.title}
                     itemClassName="bg-[#0a0a0a] border border-amber-500/10 hover:border-amber-500/30 transition-colors duration-500 flex flex-col justify-center items-center text-center group"

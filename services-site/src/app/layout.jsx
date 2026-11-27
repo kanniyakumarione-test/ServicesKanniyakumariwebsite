@@ -95,7 +95,7 @@ const jsonLd = {
       "name": "SOFTGENZ",
       "url": "https://softgenz.kanniyakumarione.com/",
       "image": "https://softgenz.kanniyakumarione.com/og-image.png",
-      "logo": "https://softgenz.kanniyakumarione.com/favicon.ico",
+      "logo": "https://softgenz.kanniyakumarione.com/icon.png",
       "description": "Website development, custom software, automation, SEO, Google Business Profile optimization, Google Ads, and Meta Ads for businesses worldwide.",
       "email": "mailto:softgenzservices@gmail.com",
       "telephone": "+91 73588 47752",

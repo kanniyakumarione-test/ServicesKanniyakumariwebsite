@@ -77,6 +77,53 @@ export default function AboutPage() {
         <ClientTrustStrip />
       </div>
 
+      {/* Leadership & Engineering Divisions */}
+      <section className="relative py-20">
+        <div className="mx-auto max-w-7xl px-6">
+          <div className="text-center max-w-3xl mx-auto mb-14">
+            <p className="font-display text-xs font-bold uppercase tracking-[0.35em] text-amber-500 mb-4">
+              Organization
+            </p>
+            <h2 className="font-display text-3xl md:text-5xl font-bold text-white">
+              Core Engineering &amp; Delivery Teams
+            </h2>
+            <p className="mt-4 text-sm md:text-base font-light text-gray-400">
+              Every engagement is backed by specialized teams across software architecture, AI automation, and growth engineering.
+            </p>
+          </div>
+          <div className="grid gap-6 md:grid-cols-3">
+            {[
+              {
+                role: "Platform & Web Engineering",
+                lead: "Solutions Architecture",
+                desc: "Next.js, React, cloud APIs, database design, and high-availability production deployments.",
+              },
+              {
+                role: "AI & Workflow Automation",
+                lead: "Applied AI Systems",
+                desc: "Custom chatbots, CRM/WhatsApp routing, automated reporting, and intelligent operations tooling.",
+              },
+              {
+                role: "Growth & Search Engineering",
+                lead: "Performance & SEO",
+                desc: "Technical SEO, Google Business optimization, conversion tracking, and paid acquisition systems.",
+              },
+            ].map((team) => (
+              <div
+                key={team.role}
+                className="rounded-3xl border border-white/10 bg-[#0a0a0a]/80 p-8"
+              >
+                <p className="text-xs font-bold uppercase tracking-widest text-amber-400 mb-2">
+                  {team.lead}
+                </p>
+                <h3 className="font-display text-xl font-bold text-white mb-3">{team.role}</h3>
+                <p className="text-sm font-light leading-relaxed text-gray-400">{team.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="relative overflow-hidden py-24">
         <div className="mx-auto max-w-4xl px-6 text-center">
           <motion.div

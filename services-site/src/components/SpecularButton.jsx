@@ -15,11 +15,11 @@ const SpecularButton = ({
   className = '',
   as = 'div',
   onClick,
-  baseColor, // Ignored legacy props
-  lineColor,
-  tint,
-  tintOpacity,
-  textColor,
+  baseColor: _baseColor,
+  lineColor: _lineColor,
+  tint: _tint,
+  tintOpacity: _tintOpacity,
+  textColor: _textColor,
   ...props
 }) => {
   const Component = as === 'button' ? motion.button : motion.div;

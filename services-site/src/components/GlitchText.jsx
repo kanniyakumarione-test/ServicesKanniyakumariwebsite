@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useId } from 'react';
+"use client";
 
 const GlitchText = ({ children, speed = 0.5, enableShadows = true, enableOnHover = false, className = '' }) => {
   const inlineStyles = {
