@@ -11,10 +11,17 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const study = portfolioCaseStudies.find((s) => s.slug === slug);
-  if (!study) return { title: "Case Study Not Found | SOFTGENZ" };
+  if (!study) return { title: "Case Study Not Found" };
   return {
     title: `${study.title} — Case Study`,
     description: study.result,
+    alternates: { canonical: `/portfolio/${study.slug}` },
+    openGraph: {
+      title: `${study.title} — Case Study | SOFTGENZ`,
+      description: study.result,
+      url: `https://softgenz.kanniyakumarione.com/portfolio/${study.slug}`,
+      type: "article",
+    },
   };
 }
 

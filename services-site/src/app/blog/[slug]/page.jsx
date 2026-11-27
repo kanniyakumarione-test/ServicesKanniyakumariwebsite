@@ -11,10 +11,17 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const { slug } = await params;
   const post = dynamicBlogPosts.find((p) => p.slug === slug);
-  if (!post) return { title: "Article Not Found | SOFTGENZ" };
+  if (!post) return { title: "Article Not Found" };
   return {
     title: post.title,
     description: post.desc,
+    alternates: { canonical: `/blog/${post.slug}` },
+    openGraph: {
+      title: `${post.title} | SOFTGENZ`,
+      description: post.desc,
+      url: `https://softgenz.kanniyakumarione.com/blog/${post.slug}`,
+      type: "article",
+    },
   };
 }
 

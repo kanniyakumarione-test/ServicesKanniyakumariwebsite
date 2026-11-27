@@ -1,15 +1,20 @@
 import EcommerceDeveloperNagercoilPage from "@/pages/EcommerceDeveloperNagercoilPage";
 
 export const metadata = {
-  title: "Top E-Commerce Website Developer in Nagercoil | SOFTGENZ",
+  title: "Top E-Commerce Website Developer in Nagercoil",
   description: "Launch your online store with Nagercoil's leading e-commerce website developers. Razorpay UPI payments, mobile shopping cart, inventory dashboard & WhatsApp order alerts.",
   alternates: {
     canonical: "/ecommerce-website-developer-nagercoil",
   },
   openGraph: {
     title: "Top E-Commerce Website Developer in Nagercoil | SOFTGENZ",
-    description: "Launch your online shop in Nagercoil. Seamless UPI payments, WhatsApp order tracking, and high-conversion design.",
+    description: "Launch your online store with Nagercoil's leading e-commerce website developers. Razorpay UPI payments, mobile shopping cart, inventory dashboard & WhatsApp order alerts.",
     url: "https://softgenz.kanniyakumarione.com/ecommerce-website-developer-nagercoil",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Top E-Commerce Website Developer in Nagercoil | SOFTGENZ",
+    description: "Launch your online store with Nagercoil's leading e-commerce website developers. Razorpay UPI payments, mobile shopping cart, inventory dashboard & WhatsApp order alerts.",
   },
 };
 

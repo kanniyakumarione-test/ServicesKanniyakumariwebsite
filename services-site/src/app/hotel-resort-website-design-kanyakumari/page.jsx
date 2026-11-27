@@ -1,15 +1,20 @@
 import HotelWebsiteKanyakumariPage from "@/pages/HotelWebsiteKanyakumariPage";
 
 export const metadata = {
-  title: "Hotel & Resort Website Design in Kanyakumari | SOFTGENZ",
+  title: "Hotel & Resort Website Design in Kanyakumari",
   description: "Get more direct room bookings with commission-free hotel websites in Kanyakumari. Fast loading, WhatsApp booking, and Google Hotel ranking optimization.",
   alternates: {
     canonical: "/hotel-resort-website-design-kanyakumari",
   },
   openGraph: {
     title: "Hotel & Resort Website Design in Kanyakumari | SOFTGENZ",
-    description: "Build a commission-free direct booking website for your hotel or resort in Kanyakumari. Seamless UPI payments and Google Maps local SEO.",
+    description: "Get more direct room bookings with commission-free hotel websites in Kanyakumari. Fast loading, WhatsApp booking, and Google Hotel ranking optimization.",
     url: "https://softgenz.kanniyakumarione.com/hotel-resort-website-design-kanyakumari",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Hotel & Resort Website Design in Kanyakumari | SOFTGENZ",
+    description: "Get more direct room bookings with commission-free hotel websites in Kanyakumari. Fast loading, WhatsApp booking, and Google Hotel ranking optimization.",
   },
 };
 

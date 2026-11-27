@@ -1,15 +1,20 @@
 import ClinicWebsiteKanyakumariPage from "@/pages/ClinicWebsiteKanyakumariPage";
 
 export const metadata = {
-  title: "Clinic & Hospital Website Design in Kanyakumari | SOFTGENZ",
+  title: "Clinic & Hospital Website Design in Kanyakumari",
   description: "Professional website design for doctors, dental clinics, and hospitals in Nagercoil & Kanyakumari. Online appointment booking, doctor profiles, and local medical SEO.",
   alternates: {
     canonical: "/hospital-clinic-website-design-kanyakumari",
   },
   openGraph: {
     title: "Clinic & Hospital Website Design in Kanyakumari | SOFTGENZ",
-    description: "Build credibility and book more patient appointments with custom healthcare websites in Kanyakumari and Nagercoil.",
+    description: "Professional website design for doctors, dental clinics, and hospitals in Nagercoil & Kanyakumari. Online appointment booking, doctor profiles, and local medical SEO.",
     url: "https://softgenz.kanniyakumarione.com/hospital-clinic-website-design-kanyakumari",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Clinic & Hospital Website Design in Kanyakumari | SOFTGENZ",
+    description: "Professional website design for doctors, dental clinics, and hospitals in Nagercoil & Kanyakumari. Online appointment booking, doctor profiles, and local medical SEO.",
   },
 };
 

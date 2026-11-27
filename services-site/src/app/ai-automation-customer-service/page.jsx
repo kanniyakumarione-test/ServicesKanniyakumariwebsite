@@ -1,18 +1,20 @@
 import AiAutomationPage from "@/pages/AiAutomationPage";
 
 export const metadata = {
-  title: "How AI Automations Can Save Your Business Thousands of Hours | SOFTGENZ",
+  title: "How AI Automations Can Save Your Business Thousands of Hours",
   description: "Discover how AI chatbots, automated invoicing, and predictive analytics can streamline operations for small businesses in Nagercoil and worldwide.",
   alternates: {
     canonical: "/ai-automation-customer-service",
   },
   openGraph: {
-    title: "How AI Automations Can Save Your Business Thousands of Hours",
-    description: "Discover how AI chatbots, automated invoicing, and predictive analytics streamline operations.",
+    title: "How AI Automations Can Save Your Business Thousands of Hours | SOFTGENZ",
+    description: "Discover how AI chatbots, automated invoicing, and predictive analytics can streamline operations for small businesses in Nagercoil and worldwide.",
     url: "https://softgenz.kanniyakumarione.com/ai-automation-customer-service",
-    type: "article",
-    publishedTime: "2026-08-10T00:00:00.000Z",
-    authors: ["SOFTGENZ"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "How AI Automations Can Save Your Business Thousands of Hours | SOFTGENZ",
+    description: "Discover how AI chatbots, automated invoicing, and predictive analytics can streamline operations for small businesses in Nagercoil and worldwide.",
   },
 };
 

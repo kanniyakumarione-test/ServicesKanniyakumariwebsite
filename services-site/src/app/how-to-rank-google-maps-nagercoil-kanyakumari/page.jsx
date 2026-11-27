@@ -1,18 +1,20 @@
 import GoogleMapRankKanyakumariPage from "@/pages/GoogleMapRankKanyakumariPage";
 
 export const metadata = {
-  title: "How to Rank in Google Maps Top 3 in Nagercoil & Kanyakumari | SOFTGENZ",
+  title: "How to Rank in Google Maps Top 3 in Nagercoil & Kanyakumari",
   description: "Learn how local shops, clinics, and businesses in Nagercoil rank #1 on Google Maps. Proven local SEO checklist, review strategy, and GMB optimization.",
   alternates: {
     canonical: "/how-to-rank-google-maps-nagercoil-kanyakumari",
   },
   openGraph: {
     title: "How to Rank in Google Maps Top 3 in Nagercoil & Kanyakumari | SOFTGENZ",
-    description: "Step-by-step playbook to dominate local Google search and Google Maps in Kanyakumari district.",
+    description: "Learn how local shops, clinics, and businesses in Nagercoil rank #1 on Google Maps. Proven local SEO checklist, review strategy, and GMB optimization.",
     url: "https://softgenz.kanniyakumarione.com/how-to-rank-google-maps-nagercoil-kanyakumari",
-    type: "article",
-    publishedTime: "2026-10-13T00:00:00.000Z",
-    authors: ["SOFTGENZ"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "How to Rank in Google Maps Top 3 in Nagercoil & Kanyakumari | SOFTGENZ",
+    description: "Learn how local shops, clinics, and businesses in Nagercoil rank #1 on Google Maps. Proven local SEO checklist, review strategy, and GMB optimization.",
   },
 };
 

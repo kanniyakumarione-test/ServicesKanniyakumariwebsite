@@ -1,15 +1,20 @@
 import DigitalMarketingNagercoilPage from "@/pages/DigitalMarketingNagercoilPage";
 
 export const metadata = {
-  title: "Digital Marketing Agency in Nagercoil & Kanyakumari | SOFTGENZ",
+  title: "Digital Marketing Agency in Nagercoil & Kanyakumari",
   description: "Drive targeted local leads, calls, and WhatsApp enquiries with SOFTGENZ, the top digital marketing agency in Nagercoil. Google Ads, Meta Ads, and Local SEO.",
   alternates: {
     canonical: "/digital-marketing-agency-nagercoil",
   },
   openGraph: {
     title: "Digital Marketing Agency in Nagercoil & Kanyakumari | SOFTGENZ",
-    description: "Scale your revenue with proven Google Ads, Meta Ads, and Local SEO services in Nagercoil and Kanyakumari.",
+    description: "Drive targeted local leads, calls, and WhatsApp enquiries with SOFTGENZ, the top digital marketing agency in Nagercoil. Google Ads, Meta Ads, and Local SEO.",
     url: "https://softgenz.kanniyakumarione.com/digital-marketing-agency-nagercoil",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Digital Marketing Agency in Nagercoil & Kanyakumari | SOFTGENZ",
+    description: "Drive targeted local leads, calls, and WhatsApp enquiries with SOFTGENZ, the top digital marketing agency in Nagercoil. Google Ads, Meta Ads, and Local SEO.",
   },
 };
 

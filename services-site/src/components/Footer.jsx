@@ -1,7 +1,7 @@
 "use client";
 import { usePathname } from "next/navigation";
 import Link from 'next/link';
-import { FaWhatsapp, FaEnvelope, FaPhoneAlt, FaMapMarkerAlt, FaArrowRight, FaLinkedin, FaGithub, FaInstagram, FaTwitter } from "react-icons/fa";
+import { FaWhatsapp, FaEnvelope, FaPhoneAlt, FaMapMarkerAlt, FaArrowRight } from "react-icons/fa";
 import MagicRings from "./MagicRings";
 import logo from "../assets/softgenz.png";
 import Image from "next/image";
@@ -119,26 +119,6 @@ export default function Footer() {
               >
                 <FaWhatsapp className="text-sm text-green-400" /> WhatsApp
               </Link>
-            </div>
-
-            <div className="mt-6 flex items-center gap-3">
-              {[
-                { label: "LinkedIn", href: "https://www.linkedin.com", icon: <FaLinkedin /> },
-                { label: "GitHub", href: "https://github.com", icon: <FaGithub /> },
-                { label: "Instagram", href: "https://www.instagram.com", icon: <FaInstagram /> },
-                { label: "X / Twitter", href: "https://x.com", icon: <FaTwitter /> },
-              ].map((social) => (
-                <Link
-                  key={social.label}
-                  href={social.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={social.label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-sm text-gray-400 hover:border-amber-500/40 hover:text-amber-400 transition-colors"
-                >
-                  {social.icon}
-                </Link>
-              ))}
             </div>
           </div>
 

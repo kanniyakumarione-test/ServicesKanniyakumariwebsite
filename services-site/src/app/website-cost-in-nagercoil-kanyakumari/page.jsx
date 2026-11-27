@@ -1,18 +1,20 @@
 import WebsiteCostKanyakumariPage from "@/pages/WebsiteCostKanyakumariPage";
 
 export const metadata = {
-  title: "Website Cost in Nagercoil & Kanyakumari (2026 Price Guide) | SOFTGENZ",
+  title: "Website Cost in Nagercoil & Kanyakumari (2026 Price Guide)",
   description: "How much does a business website cost in Nagercoil and Kanyakumari? Real pricing from ₹5,000 for shops, clinics, hotels, and e-commerce stores.",
   alternates: {
     canonical: "/website-cost-in-nagercoil-kanyakumari",
   },
   openGraph: {
     title: "Website Cost in Nagercoil & Kanyakumari (2026 Price Guide) | SOFTGENZ",
-    description: "Complete honest guide to website development pricing, domain costs, and hosting in Kanyakumari district.",
+    description: "How much does a business website cost in Nagercoil and Kanyakumari? Real pricing from ₹5,000 for shops, clinics, hotels, and e-commerce stores.",
     url: "https://softgenz.kanniyakumarione.com/website-cost-in-nagercoil-kanyakumari",
-    type: "article",
-    publishedTime: "2026-10-13T00:00:00.000Z",
-    authors: ["SOFTGENZ"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Website Cost in Nagercoil & Kanyakumari (2026 Price Guide) | SOFTGENZ",
+    description: "How much does a business website cost in Nagercoil and Kanyakumari? Real pricing from ₹5,000 for shops, clinics, hotels, and e-commerce stores.",
   },
 };
 

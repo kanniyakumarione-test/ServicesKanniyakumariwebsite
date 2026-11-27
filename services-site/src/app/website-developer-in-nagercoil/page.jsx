@@ -1,15 +1,20 @@
 import WebsiteDeveloperPage from "@/pages/WebsiteDeveloperPage";
 
 export const metadata = {
-  title: "Best Website Developer in Nagercoil & Kanyakumari | SOFTGENZ",
+  title: "Best Website Developer in Nagercoil & Kanyakumari",
   description: "Looking for a top website developer in Nagercoil? SOFTGENZ crafts SEO-optimized, ultra-fast business websites and web apps that convert visitors into paying clients.",
   alternates: {
     canonical: "/website-developer-in-nagercoil",
   },
   openGraph: {
     title: "Best Website Developer in Nagercoil & Kanyakumari | SOFTGENZ",
-    description: "Build a high-performance business website with top local web developers in Nagercoil. Fast delivery, affordable pricing, local SEO ready.",
+    description: "Looking for a top website developer in Nagercoil? SOFTGENZ crafts SEO-optimized, ultra-fast business websites and web apps that convert visitors into paying clients.",
     url: "https://softgenz.kanniyakumarione.com/website-developer-in-nagercoil",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Best Website Developer in Nagercoil & Kanyakumari | SOFTGENZ",
+    description: "Looking for a top website developer in Nagercoil? SOFTGENZ crafts SEO-optimized, ultra-fast business websites and web apps that convert visitors into paying clients.",
   },
 };
 

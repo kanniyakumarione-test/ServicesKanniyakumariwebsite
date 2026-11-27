@@ -17,7 +17,7 @@ export const metadata = {
     default: "Web Design and Digital Services Worldwide | SOFTGENZ",
     template: "%s | SOFTGENZ"
   },
-  description: "Software for the Digital Generation. SOFTGENZ helps businesses worldwide with websites, custom software, automation, SEO, Google Business optimization, Google Ads, and Meta Ads.",
+  description: "SOFTGENZ builds custom software, AI automation, high-performance websites, SEO, and digital growth systems for businesses worldwide.",
   applicationName: "SOFTGENZ",
   authors: [{ name: "SOFTGENZ" }],
   generator: 'Next.js',
