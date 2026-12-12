@@ -18,11 +18,6 @@ import {
   FaFileAlt,
   FaDatabase
 } from "react-icons/fa"
-import BorderGlow from './BorderGlow';
-import OptionWheel from './OptionWheel';
-import Folder from './Folder';
-import LightRays from './LightRays';
-import ScrollStack, { ScrollStackItem } from './ScrollStack';
 
 const serviceGroups = [
   {
@@ -43,14 +38,14 @@ const serviceGroups = [
       },
       {
         icon: <FaServer />,
-        title: "Custom Web Applications",
+        title: "Custom Software, CRM & ERP",
         href: "/software-services",
-        desc: "Powerful software systems built to automate and simplify business operations.",
+        desc: "Custom business systems including billing & GST software, CRM, ERP, POS, inventory, and HR/payroll platforms.",
         features: [
-          "Attendance systems",
-          "Billing and invoicing software",
-          "Admin dashboards",
-          "Cloud hosting integration",
+          "Billing, GST invoicing & POS",
+          "CRM & lead pipelines",
+          "ERP & inventory management",
+          "HR, payroll & attendance",
         ],
       },
       {
@@ -209,10 +204,8 @@ const serviceGroups = [
 
 export default function Services({ variant = "full", hideHeader = false }) {
   const [selectedServiceIndex, setSelectedServiceIndex] = useState(0);
-  const [isFolderOpen, setIsFolderOpen] = useState(false);
 
   const allServices = serviceGroups.flatMap(g => g.services);
-  const serviceTitles = allServices.map(s => s.title);
   const selectedService = allServices[selectedServiceIndex];
 
   const compactGroups = serviceGroups.map((group) => ({
@@ -224,268 +217,170 @@ export default function Services({ variant = "full", hideHeader = false }) {
   }))
 
   return (
-    <section id="services" aria-labelledby="services-heading" className="relative overflow-hidden py-20">
+    <section id="services" aria-labelledby="services-heading" className="bg-transparent py-20 border-b border-white/10">
       <div className="mx-auto max-w-7xl px-6">
         {!hideHeader && (
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="mb-24 text-center"
-          >
-            <p className="font-display text-[10px] md:text-xs font-bold uppercase tracking-[0.4em] text-amber-500/80 mb-6">Services</p>
-            <h2 id="services-heading" className="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight text-white">
-              Digital Solutions for<br />
-              <span className="font-editorial italic font-medium bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 bg-clip-text text-transparent mt-2 block tracking-normal">
-                Modern Businesses
-              </span>
-            </h2>
-
-            <p className="mx-auto mt-8 max-w-2xl text-gray-400 font-light leading-relaxed text-sm md:text-base">
-              We help businesses worldwide grow with websites, custom software, AI, automation,
-              SEO, Google Business optimization, paid ads, and creative content services
-              designed for performance, visibility, and scalable digital growth.
+          <div className="mb-10 rounded-2xl border border-white/[0.08] bg-[#07080d]/55 p-6 sm:p-8 backdrop-blur-sm shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#fb923c] mb-3">03 · Capabilities</p>
+              <h2 id="services-heading" className="font-display text-3xl md:text-5xl font-bold tracking-tight text-white">
+                Digital Solutions for{" "}
+                <span className="font-editorial font-normal italic text-[#fb923c]">
+                  Modern Organizations.
+                </span>
+              </h2>
+            </div>
+            <p className="max-w-md text-sm leading-relaxed text-zinc-300">
+              Websites, custom software, AI automation, SEO, paid ads, and creative content engineered for measurable growth.
             </p>
-          </motion.div>
+          </div>
         )}
 
         {variant === "compact" ? (
-          <div className="grid gap-8 md:grid-cols-2">
-            {compactGroups.map((group, index) => (
-              <motion.div
+          <div className="grid gap-6 md:grid-cols-2">
+            {compactGroups.map((group, index) => {
+              const cardImages = [
+                "/images/site/services-web.jpg",
+                "/images/site/services-growth.jpg",
+                "/images/site/services-creative.jpg",
+                "/images/site/services-ai.jpg",
+              ];
+              return (
+              <div
                 key={group.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.08, duration: 0.5 }}
-                className="group relative flex flex-col h-full"
+                className="group relative overflow-hidden flex flex-col h-full rounded-2xl border border-white/[0.09] bg-[#07080d]/50 backdrop-blur-sm shadow-[0_20px_60px_rgba(0,0,0,0.45),inset_0_1px_0_0_rgba(255,255,255,0.07)] transition-all hover:border-[#f97316]/45"
               >
-                <BorderGlow
-                  className="flex flex-col h-full p-8 md:p-10 transition-transform duration-500 hover:-translate-y-2 cursor-pointer"
-                  backgroundColor="#0a0a0a"
-                  glowColor="38 92 50"
-                >
-
-                <p className="relative z-10 font-display text-[11px] font-bold uppercase tracking-[0.22em] text-amber-500">
-                  {group.title}
-                </p>
-                <p className="relative z-10 mt-4 text-base font-light text-gray-400 leading-relaxed group-hover:text-gray-300 transition-colors">
+                <div className="relative aspect-[16/8] w-full overflow-hidden border-b border-white/[0.08] bg-[#0a0c12]">
+                  <img
+                    src={cardImages[index % cardImages.length]}
+                    alt={group.title}
+                    loading="lazy"
+                    className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07080d] via-transparent to-transparent" />
+                </div>
+                <div className="flex flex-1 flex-col p-8">
+                <div aria-hidden="true" className="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full bg-[#ea580c]/[0.08] blur-2xl transition-opacity group-hover:bg-[#ea580c]/[0.16]" />
+                <div className="relative z-10 flex items-center justify-between mb-3">
+                  <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#fb923c]">
+                    0{index + 1} · {group.title}
+                  </p>
+                  <span className="font-editorial italic text-lg text-white/25 group-hover:text-[#f97316] transition-colors">
+                    0{index + 1}
+                  </span>
+                </div>
+                <p className="relative z-10 text-sm md:text-base text-zinc-300 leading-relaxed">
                   {group.summary}
                 </p>
-                
-                <div className="relative z-10 mt-8 flex flex-wrap gap-3">
+
+                <div className="relative z-10 mt-6 flex flex-wrap gap-2">
                   {group.items.map((item) => (
                     <Link
                       key={item.label}
                       href={item.href}
-                      className="rounded-full border border-white/10 bg-white/[0.02] px-5 py-2.5 text-xs font-medium tracking-wide text-gray-400 transition-all hover:border-amber-500/40 hover:bg-amber-500/5 hover:text-amber-100"
+                      className="rounded-full border border-white/[0.08] bg-white/[0.03] px-4 py-2 text-xs font-semibold text-zinc-200 transition-all hover:border-[#ea580c] hover:bg-[#ea580c] hover:text-white"
                     >
                       {item.label}
                     </Link>
                   ))}
                 </div>
-                
+
                 <Link
                   href="/services"
-                  className="relative z-10 mt-auto pt-10 inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-wider text-amber-500/80 transition-all hover:text-amber-400 hover:gap-3"
+                  className="relative z-10 mt-auto pt-8 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white underline decoration-[#ea580c] underline-offset-4 hover:text-[#fb923c]"
                 >
-                  View all services <span>&rarr;</span>
+                  View Full Capabilities <span>&rarr;</span>
                 </Link>
-                </BorderGlow>
-              </motion.div>
-            ))}
+                </div>
+              </div>
+              );
+            })}
           </div>
         ) : (
-          <div className="relative min-h-[600px] w-full flex flex-col justify-center items-center">
-            
-            {/* Initial Folder State */}
-            {!isFolderOpen && (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                className="flex flex-col items-center justify-center space-y-12"
-              >
-                <div className="text-center">
-                  <h3 className="font-display text-2xl font-bold text-white mb-2">Service Catalog</h3>
-                  <p className="text-gray-400">Click to explore our offerings</p>
-                </div>
-                
-                <Folder 
-                  onOpen={() => setIsFolderOpen(true)}
-                  className="mt-8 mb-16"
-                  items={[
-                    <div key="1" className="w-full h-full bg-[#151515] rounded-xl p-4 flex flex-col gap-3 border border-white/5 shadow-2xl">
-                      <div className="h-2 w-3/4 bg-white/10 rounded-full" />
-                      <div className="h-2 w-1/2 bg-white/5 rounded-full" />
-                    </div>,
-                    <div key="2" className="w-full h-full bg-[#181818] rounded-xl p-4 flex flex-col gap-3 border border-white/5 shadow-2xl">
-                      <div className="h-2 w-5/6 bg-amber-500/20 rounded-full" />
-                      <div className="h-2 w-full bg-amber-500/10 rounded-full" />
-                      <div className="h-2 w-2/3 bg-amber-500/10 rounded-full" />
-                    </div>,
-                    <div key="3" className="w-full h-full bg-[#222222] rounded-xl p-4 flex flex-col gap-3 border border-amber-500/20 shadow-2xl">
-                      <div className="h-3 w-1/2 bg-amber-500/50 rounded-full mb-2 shadow-[0_0_10px_rgba(245,158,11,0.2)]" />
-                      <div className="h-2 w-full bg-white/10 rounded-full" />
-                      <div className="h-2 w-4/5 bg-white/5 rounded-full" />
-                      <div className="mt-auto h-8 w-8 rounded-full border-2 border-amber-500/30 self-end" />
-                    </div>
-                  ]}
-                />
-              </motion.div>
-            )}
-
-            {/* Revealed Split Layout */}
-            {isFolderOpen && (
-              <motion.div 
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6 }}
-                className="w-full flex flex-col lg:flex-row gap-10 lg:gap-16"
-              >
-                {/* Left Side: Interactive Option Wheel */}
-                <div className="w-full lg:w-5/12 xl:w-2/5 h-[300px] lg:h-[700px] relative border-b lg:border-b-0 lg:border-r border-white/5 pb-10 lg:pb-0 shrink-0">
-                  <OptionWheel 
-                    items={serviceTitles} 
-                    defaultSelected={0} 
-                    onChange={(idx) => setSelectedServiceIndex(idx)} 
-                    activeColor="#fbbf24"
-                    textColor="#404040"
-                    fontSize={1.4}
-                    side="left"
-                    tilt={2}
-                    spacing={1.6}
-                    inset={10}
-                    loop={true}
-                  />
-                </div>
-
-                {/* Right Side: Single Service Detail */}
-                <div className="w-full lg:w-7/12 xl:w-3/5 flex items-center relative z-0">
-                  <motion.div
-                    key={`service-${selectedServiceIndex}`}
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="w-full relative overflow-hidden rounded-3xl border border-white/10 bg-[#0a0a0a] p-8 md:p-12 shadow-2xl flex flex-col"
+          <div className="w-full grid gap-8 lg:grid-cols-[0.42fr_0.58fr]">
+            <div className="flex flex-col gap-2">
+              {allServices.map((service, idx) => {
+                const isActive = idx === selectedServiceIndex;
+                return (
+                  <button
+                    key={service.title}
+                    type="button"
+                    onClick={() => setSelectedServiceIndex(idx)}
+                    className={`flex items-center justify-between gap-3.5 rounded-xl border px-5 py-4 text-left backdrop-blur-sm transition-all ${
+                      isActive
+                        ? "border-[#f97316]/60 bg-gradient-to-r from-[#ea580c]/20 via-[#07080d]/70 to-[#07080d]/60 text-white font-bold shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]"
+                        : "border-white/[0.08] bg-[#07080d]/45 text-zinc-300 hover:border-white/20 hover:text-white"
+                    }`}
                   >
-                <div className="absolute inset-0 bg-gradient-to-br from-amber-500/5 via-transparent to-transparent pointer-events-none z-10" />
-                
-                {/* Dynamic WebGL Light Rays */}
-                <div className="absolute inset-0 pointer-events-none z-0">
-                  <LightRays 
-                    raysColor="#fbbf24"
-                    raysOrigin="top-center"
-                    raysSpeed={0.8}
-                    pulsating={true}
-                    followMouse={true}
-                    mouseInfluence={0.2}
-                    rayLength={1.8}
-                    lightSpread={1.2}
-                    fadeDistance={1.0}
-                    saturation={1.5}
-                  />
-                </div>
-                
-                <div className="relative z-20 mb-8 text-5xl text-amber-500 drop-shadow-[0_0_15px_rgba(245,158,11,0.4)]">{selectedService.icon}</div>
-                
-                <h4 className="relative z-10 mb-4 font-display text-3xl md:text-4xl font-bold tracking-wide text-white">{selectedService.title}</h4>
-                <p className="relative z-10 mb-8 text-lg text-gray-400 leading-relaxed max-w-2xl">{selectedService.desc}</p>
-                
-                <div className="relative z-10 mb-10">
-                  <h5 className="text-[11px] font-bold uppercase tracking-widest text-amber-500 mb-4">Key Features</h5>
-                  <ul className="grid gap-4 sm:grid-cols-2">
-                    {selectedService.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-3 text-sm text-gray-200 bg-white/5 p-4 rounded-xl border border-white/5 shadow-inner">
-                        <FaCheckCircle className="text-emerald-500/80 mt-0.5 shrink-0 text-base" />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <Link
-                  href={selectedService.href}
-                  className="relative z-10 mt-auto inline-flex self-start items-center gap-2 rounded-full bg-amber-500/10 px-8 py-4 text-[11px] font-bold uppercase tracking-widest text-amber-500 border border-amber-500/50 backdrop-blur-md transition-all hover:bg-amber-500 hover:text-black hover:shadow-[0_0_30px_rgba(245,158,11,0.4)]"
-                >
-                  Explore Service <span>&rarr;</span>
-                </Link>
-              </motion.div>
+                    <span className="flex items-center gap-3">
+                      <span className={`text-base ${isActive ? "text-[#fb923c]" : "text-zinc-400"}`}>
+                        {service.icon}
+                      </span>
+                      <span className="font-display text-sm font-bold">{service.title}</span>
+                    </span>
+                    <span className="font-editorial italic text-sm opacity-60">0{idx + 1}</span>
+                  </button>
+                );
+              })}
             </div>
-          </motion.div>
+
+            <div className="rounded-2xl border border-white/[0.09] bg-[#07080d]/55 p-8 md:p-10 backdrop-blur-sm flex flex-col shadow-[0_24px_70px_rgba(0,0,0,0.5),inset_0_1px_0_0_rgba(255,255,255,0.08)]">
+              <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#f97316]/30 bg-[#ea580c]/15 text-xl text-[#fb923c]">
+                {selectedService.icon}
+              </div>
+
+              <h4 className="mb-3 font-display text-2xl md:text-3xl font-bold text-white">{selectedService.title}</h4>
+              <p className="mb-8 text-base text-zinc-300 leading-relaxed">{selectedService.desc}</p>
+
+              <div className="mb-8">
+                <h5 className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#fb923c] mb-4">Key Capabilities</h5>
+                <ul className="grid gap-3 sm:grid-cols-2">
+                  {selectedService.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-2.5 text-sm text-white bg-white/[0.03] p-3.5 rounded-xl border border-white/[0.08]">
+                      <FaCheckCircle className="text-[#fb923c] mt-0.5 shrink-0 text-sm" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <Link
+                href={selectedService.href}
+                className="mt-auto inline-flex self-start items-center gap-2 rounded-full bg-[#ea580c] px-7 py-3.5 text-xs font-bold uppercase tracking-widest text-white shadow-[0_0_24px_rgba(234,88,12,0.35)] transition-colors hover:bg-[#f97316]"
+              >
+                Explore Service <span>&rarr;</span>
+              </Link>
+            </div>
+          </div>
         )}
-      </div>
-    )}
 
         {variant === "full" && (
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="mt-40 mb-20"
-          >
-            <div className="mb-20 text-center">
-              <p className="font-display text-[10px] md:text-xs font-bold uppercase tracking-[0.4em] text-amber-500/80 mb-6">How We Work</p>
-              <h3 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white">
-                Our Proven <span className="font-editorial italic font-medium bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 bg-clip-text text-transparent">Delivery Process</span>
+          <div className="mt-20">
+            <div className="mb-10">
+              <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#fb923c] mb-3">Execution</p>
+              <h3 className="font-display text-3xl md:text-5xl font-bold text-white">
+                Delivery <span className="font-editorial font-normal italic text-[#fb923c]">Process</span>
               </h3>
-              <p className="mx-auto mt-6 max-w-2xl text-gray-400 leading-relaxed font-light">
-                A streamlined, stress-free workflow designed to take you from initial idea to live launch and beyond.
-              </p>
             </div>
 
-            <div className="relative mx-auto max-w-4xl">
-              <ScrollStack 
-                useWindowScroll={true} 
-                itemDistance={40}
-                baseScale={0.9}
-                scaleDuration={0.4}
-                className="-mt-[10vh]"
-              >
-                {[
-                  {
-                    num: "01",
-                    title: "Consultation",
-                    desc: "We understand your goals, audience, and service mix.",
-                  },
-                  {
-                    num: "02",
-                    title: "Strategy",
-                    desc: "We shape the right website, software, automation, or ad plan.",
-                  },
-                  {
-                    num: "03",
-                    title: "Execution",
-                    desc: "We build, automate, launch campaigns, and connect systems.",
-                  },
-                  {
-                    num: "04",
-                    title: "Growth",
-                    desc: "We refine performance with support, reporting, and improvements.",
-                  },
-                ].map((step) => (
-                  <ScrollStackItem
-                    key={step.title}
-                    itemClassName="bg-[#0a0a0a] border border-amber-500/10 hover:border-amber-500/30 transition-colors duration-500 flex flex-col justify-center items-center text-center group"
-                  >
-                    {/* Giant Watermark Number */}
-                    <div className="absolute right-10 top-4 text-[200px] font-display font-bold text-white/[0.02] group-hover:text-amber-500/[0.05] transition-colors pointer-events-none select-none">
-                      {step.num}
-                    </div>
-                    
-                    <div className="relative z-10">
-                      <div className="mx-auto mb-8 flex h-16 w-16 items-center justify-center rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-500 font-display text-xl font-bold tracking-wider shadow-[0_0_20px_rgba(245,158,11,0.15)]">
-                        {step.num}
-                      </div>
-                      <h4 className="mb-4 font-display text-4xl md:text-5xl font-bold text-white tracking-wide">{step.title}</h4>
-                      <p className="max-w-md mx-auto text-base md:text-lg leading-relaxed text-gray-400 group-hover:text-gray-300 transition-colors">{step.desc}</p>
-                    </div>
-                  </ScrollStackItem>
-                ))}
-              </ScrollStack>
+            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+              {[
+                { num: "01", title: "Consultation", desc: "We understand your goals, audience, and technical requirements." },
+                { num: "02", title: "Architecture", desc: "We shape the right website, software, automation, or growth plan." },
+                { num: "03", title: "Execution", desc: "We build, automate, launch campaigns, and integrate systems." },
+                { num: "04", title: "Scale & SLA", desc: "We refine performance with monitoring, reporting, and ongoing support." },
+              ].map((step) => (
+                <div
+                  key={step.title}
+                  className="rounded-2xl border border-white/[0.09] bg-[#07080d]/50 p-7 backdrop-blur-sm shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] hover:border-[#ea580c]/60 transition-colors"
+                >
+                  <span className="font-editorial text-2xl italic text-[#fb923c]">{step.num}</span>
+                  <h4 className="mt-3 mb-2 font-display text-xl font-bold text-white">{step.title}</h4>
+                  <p className="text-sm leading-relaxed text-zinc-400">{step.desc}</p>
+                </div>
+              ))}
             </div>
-          </motion.div>
+          </div>
         )}
       </div>
     </section>

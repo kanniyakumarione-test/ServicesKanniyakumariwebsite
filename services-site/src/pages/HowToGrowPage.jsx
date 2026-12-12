@@ -7,7 +7,7 @@ import SiteLayout from "../components/SiteLayout"
 export default function HowToGrowPage() {
   return (
     <SiteLayout>
-      <section className="px-6 pb-20 pt-36 lg:pb-24 lg:pt-48" aria-labelledby="article-heading">
+      <section className="px-6 pb-20 pt-16 lg:pb-24 lg:pt-20" aria-labelledby="article-heading">
         <div className="mx-auto max-w-4xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -16,7 +16,7 @@ export default function HowToGrowPage() {
           >
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 text-sm text-yellow-300 transition hover:text-white"
+              className="inline-flex items-center gap-2 text-sm text-[#fb923c] transition hover:text-white"
             >
               <FaArrowLeft className="text-xs" />
               Back to Blog
@@ -26,7 +26,7 @@ export default function HowToGrowPage() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-8 inline-block rounded-full border border-yellow-500/30 bg-yellow-500/10 px-5 py-2 text-sm font-semibold text-yellow-300 backdrop-blur-xl"
+            className="mb-8 inline-block rounded-full border border-[#ea580c]/40 bg-[#ea580c]/10 px-5 py-2 text-sm font-semibold text-[#fb923c] backdrop-blur-sm"
           >
             Business Strategy &bull; April 17, 2026
           </motion.div>
@@ -39,7 +39,7 @@ export default function HowToGrowPage() {
             className="text-4xl font-extrabold leading-tight md:text-5xl lg:text-6xl text-white"
           >
             How to Grow Your Business in{" "}
-            <span className="bg-gradient-to-r from-yellow-400 via-amber-400 to-sky-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#ea580c] via-[#ea580c] to-[#141413] bg-clip-text text-transparent">
               Kanyakumari Online
             </span>
           </motion.h1>
@@ -48,9 +48,9 @@ export default function HowToGrowPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
-            className="mt-12 max-w-none text-lg text-gray-300 space-y-8 leading-relaxed"
+            className="mt-12 max-w-none text-lg text-zinc-200 space-y-8 leading-relaxed"
           >
-            <p className="text-xl font-medium text-gray-200 border-l-4 border-amber-500 pl-4 py-2 bg-white/5 rounded-r-lg">
+            <p className="text-xl font-medium text-white border-l-4 border-[#ea580c]/40 pl-4 py-2 bg-[#07080d]/55 backdrop-blur-sm rounded-r-lg">
               The digital landscape in Nagercoil and Kanyakumari is shifting rapidly. With tourism surging and local consumer habits moving entirely online, businesses that rely solely on foot traffic and traditional billboards are leaving massive amounts of revenue on the table.
             </p>
 
@@ -59,32 +59,32 @@ export default function HowToGrowPage() {
             </p>
 
             <h2 className="text-3xl font-bold text-white mt-12 mb-6 flex items-center gap-3">
-              <FaMapMarkedAlt className="text-amber-500" /> 1. Dominate Local Maps with Google Business
+              <FaMapMarkedAlt className="text-[#fb923c]" /> 1. Dominate Local Maps with Google Business
             </h2>
             <p>
-              When a tourist or a local searches for "best restaurant near me" or "plumber in Nagercoil", they don't look at local newspapers—they look directly at Google Maps. 
+              When a tourist or a local searches for "best restaurant near me" or "plumber in Nagercoil", they don't look at local newspapers-they look directly at Google Maps. 
             </p>
             <p>
               Having a highly-optimized Google Business Profile (GBP) is the single highest-ROI activity you can execute. It acts as a digital billboard placed exactly where people are actively looking to spend money. To outrank your local competitors, you must go beyond just setting up the profile:
             </p>
-            <ul className="space-y-4 my-6 bg-black/40 p-6 rounded-2xl border border-white/5">
+            <ul className="space-y-4 my-6 bg-black/40 p-6 rounded-2xl border border-white/10">
               <li><strong>High-Quality Media:</strong> Upload professional, well-lit photos of your establishment, your products, and your team. Grainy cell-phone photos scream unprofessionalism.</li>
-              <li><strong>Review Management:</strong> Actively collect 5-star reviews from satisfied customers. More importantly, respond to <em>every single review</em>—both positive and negative. This signals to Google's algorithm that your business is active and trustworthy.</li>
+              <li><strong>Review Management:</strong> Actively collect 5-star reviews from satisfied customers. More importantly, respond to <em>every single review</em>-both positive and negative. This signals to Google's algorithm that your business is active and trustworthy.</li>
               <li><strong>Weekly Updates:</strong> Use the Google Business 'Updates' feature exactly like you would use a Facebook or Instagram feed. Post weekly offers, news, and behind-the-scenes content.</li>
             </ul>
 
             <h2 className="text-3xl font-bold text-white mt-12 mb-6 flex items-center gap-3">
-              <FaLaptopCode className="text-amber-500" /> 2. A Fast, Custom-Built Website
+              <FaLaptopCode className="text-[#fb923c]" /> 2. A Fast, Custom-Built Website
             </h2>
             <p>
-              Many local businesses think an Instagram page is enough. It is not. Social media is borrowed space—you don't own your followers, and the algorithm can hide your content at any moment. Your website is your permanent digital storefront.
+              Many local businesses think an Instagram page is enough. It is not. Social media is borrowed space-you don't own your followers, and the algorithm can hide your content at any moment. Your website is your permanent digital storefront.
             </p>
             <p>
-              An optimized, lightning-fast website not only makes your brand look highly credible to high-paying clients, but it is necessary to capture "high-intent" local SEO keywords. If you want to rank for valuable phrases like <em className="text-amber-400 font-semibold">Website Developer in Nagercoil</em> or <em className="text-amber-400 font-semibold">Travel Company Kanyakumari</em>, you need a dedicated website with proper SEO architecture.
+              An optimized, lightning-fast website not only makes your brand look highly credible to high-paying clients, but it is necessary to capture "high-intent" local SEO keywords. If you want to rank for valuable phrases like <em className="text-[#fb923c] font-semibold">Website Developer in Nagercoil</em> or <em className="text-[#fb923c] font-semibold">Travel Company Kanyakumari</em>, you need a dedicated website with proper SEO architecture.
             </p>
 
             <h2 className="text-3xl font-bold text-white mt-12 mb-6 flex items-center gap-3">
-              <FaBullhorn className="text-amber-500" /> 3. Targeted Meta and Google Ads
+              <FaBullhorn className="text-[#fb923c]" /> 3. Targeted Meta and Google Ads
             </h2>
             <p>
               Once your organic foundation (Website + Google Business) is solidified, you can scale your revenue predictably using paid advertising. Because the Kanyakumari district has highly specific demographic pockets, Meta Ads (Facebook/Instagram) can be remarkably cheap and effective when targeted properly.
@@ -98,9 +98,9 @@ export default function HowToGrowPage() {
               A local homestay in Kanyakumari was struggling with low occupancy during the off-season. By overhauling their Google Business Profile, launching a modern booking website, and running targeted $5/day Google Ads targeting tourists searching for "places to stay in Kanyakumari," they achieved 100% occupancy year-round. Their digital ecosystem worked for them 24/7.
             </p>
 
-            <div className="mt-16 rounded-3xl border border-yellow-500/20 bg-gradient-to-br from-yellow-500/10 to-black p-8 md:p-12 shadow-2xl">
+            <div className="mt-16 rounded-3xl border border-[#ea580c]/40 bg-gradient-to-br from-yellow-500/10 to-black p-8 md:p-12 shadow-2xl">
               <h3 className="text-3xl font-bold text-white">Ready to grow your local empire?</h3>
-              <p className="mt-4 text-gray-300 text-lg">
+              <p className="mt-4 text-zinc-200 text-lg">
                 SOFTGENZ helps local businesses in Nagercoil and Kanyakumari establish powerful, revenue-generating online presences. Connect with us today to start your digital transformation.
               </p>
               <Link

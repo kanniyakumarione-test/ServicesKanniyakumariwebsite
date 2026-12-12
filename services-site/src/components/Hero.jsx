@@ -1,146 +1,180 @@
 "use client";
-import Link from 'next/link';
-import { motion } from "framer-motion"
-import { FaArrowRight } from "react-icons/fa"
-import ParticleText from './ParticleText';
-import SpecularButton from './SpecularButton';
-import RotatingText from './RotatingText';
-export default function Hero() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.15,
-        delayChildren: 0.2
-      }
-    }
-  };
+import { useState } from "react";
+import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
+import { FaArrowRight, FaArrowUpRightFromSquare } from "react-icons/fa6";
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
-  };
+const DISCIPLINES = [
+  {
+    num: "01",
+    name: "Web Platforms",
+    metric: "95+ Core Web Vitals",
+    delivery: "7–14 Days",
+    tagline: "Sub-second Next.js architecture engineered for search and conversion.",
+    href: "/services",
+  },
+  {
+    num: "02",
+    name: "Custom Software",
+    metric: "100% IP Ownership",
+    delivery: "3–6 Weeks",
+    tagline: "Billing & GST software, CRM, ERP, POS, inventory, and HR/payroll systems.",
+    href: "/software-services",
+  },
+  {
+    num: "03",
+    name: "AI & Automation",
+    metric: "24/7 Autonomous Ops",
+    delivery: "10–21 Days",
+    tagline: "Lead qualification, WhatsApp routing, and CRM workflow pipelines.",
+    href: "/ai-services",
+  },
+  {
+    num: "04",
+    name: "Search & Growth",
+    metric: "Top 3 Map Pack",
+    delivery: "Ongoing",
+    tagline: "High-intent local and global search capture with tracked ROI.",
+    href: "/google-ads-services",
+  },
+];
+
+export default function Hero() {
+  const [selected, setSelected] = useState(0);
+  const current = DISCIPLINES[selected];
 
   return (
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="relative flex min-h-[100vh] items-center justify-center overflow-hidden bg-transparent pt-24 pb-16"
+      className="relative flex min-h-[88vh] flex-col justify-between border-b border-white/10 bg-transparent pt-24 sm:pt-28 pb-12"
     >
-      <motion.div 
-        className="relative z-10 mx-auto max-w-7xl px-6 text-center flex flex-col items-center"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
-
-
-        {/* Particle Brand Title */}
-        <motion.div variants={itemVariants} className="mb-4 w-full max-w-[1200px] h-[150px] md:h-[200px] flex items-center justify-center">
-          <ParticleText
-            text="SOFTGENZ"
-            particleSize={3}
-            density={5}
-            color="#ffffff"
-            highlightColor="#fbbf24"
-            scatter={100}
-            gatherDuration={1100}
-            stagger={220}
-            pointerRepel={60}
-            repelRadius={200}
-            fontSize="clamp(4.5rem, 15vw, 11rem)"
-            fontWeight={900}
-            trigger="mount"
-          />
-        </motion.div>
-
-        {/* Main Title */}
-        <motion.h1
-          id="hero-heading"
-          variants={itemVariants}
-          className="max-w-5xl font-display text-4xl font-bold leading-[1.1] tracking-tight text-white md:text-[4.5rem] lg:text-[5rem]"
-        >
-          Engineering Digital Systems for
-          <span className="block mt-4 font-editorial font-medium italic text-[#ebd197] pb-4 tracking-normal">
-            <RotatingText
-              texts={['Enterprise Scale', 'Global Organizations', 'Modern Operations', 'Industry Leaders']}
-              mainClassName="justify-center"
-              staggerFrom="last"
-              initial={{ y: "100%" }}
-              animate={{ y: 0 }}
-              exit={{ y: "-120%" }}
-              staggerDuration={0.025}
-              splitLevelClassName="overflow-hidden pb-1"
-              transition={{ type: "spring", damping: 30, stiffness: 400 }}
-              rotationInterval={3000}
-            />
-          </span>
-        </motion.h1>
-
-        {/* Subtitle */}
-        <motion.p
-          variants={itemVariants}
-          className="mt-6 max-w-2xl text-lg font-light leading-relaxed text-gray-400 md:text-xl"
-        >
-          <span className="text-amber-500 font-medium tracking-wide">Software for the Digital Generation.</span> SOFTGENZ is a software and technology company delivering custom enterprise software, AI automation, and scalable digital platforms worldwide.
-        </motion.p>
-
-        {/* CTAs */}
-        <motion.div variants={itemVariants} className="mt-12 flex flex-col items-center gap-6 sm:flex-row">
-          {/* Primary Premium CTA */}
-          <Link href="/services">
-            <motion.button 
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="group relative flex h-14 items-center justify-center gap-3 overflow-hidden rounded-full border border-amber-500/50 bg-amber-500/10 px-10 backdrop-blur-md transition-all duration-300 hover:border-amber-400 hover:bg-amber-500 hover:shadow-[0_0_40px_rgba(245,158,11,0.4)]"
-            >
-              <span className="font-display text-[12px] font-bold uppercase tracking-[0.25em] text-amber-500 transition-colors duration-300 group-hover:text-black">
-                Explore Solutions
-              </span>
-              <FaArrowRight className="text-amber-500 transition-all duration-300 group-hover:translate-x-1 group-hover:text-black" />
-              <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-            </motion.button>
-          </Link>
-
-          {/* Secondary Premium CTA */}
-          <Link href="/contact">
-            <motion.button 
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="group relative flex h-14 items-center justify-center gap-3 overflow-hidden rounded-full border border-white/10 bg-white/5 px-10 backdrop-blur-md transition-all duration-300 hover:border-white/20 hover:bg-white/10 hover:shadow-[0_0_30px_rgba(255,255,255,0.05)]"
-            >
-              <span className="font-display text-[12px] font-bold uppercase tracking-[0.25em] text-white/70 transition-colors duration-300 group-hover:text-white">
-                Schedule Consultation
-              </span>
-              <div className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-            </motion.button>
-          </Link>
-        </motion.div>
-
-        {/* Enterprise Metrics Strip */}
-        <motion.div variants={itemVariants} className="mt-20 w-full max-w-5xl rounded-3xl border border-white/10 bg-[#0a0a0a]/75 p-8 backdrop-blur-md shadow-2xl relative overflow-hidden">
-          {/* Subtle edge glow */}
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-[1px] bg-gradient-to-r from-transparent via-amber-500/50 to-transparent" />
-          <div className="absolute -bottom-24 -left-24 w-48 h-48 bg-amber-500/10 rounded-full blur-[80px]" />
-          <div className="absolute -top-24 -right-24 w-48 h-48 bg-white/5 rounded-full blur-[80px]" />
-          
-          <div className="relative z-10 grid grid-cols-2 gap-8 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-white/5">
-            {[
-              { label: "120+", sub: "Systems Deployed" },
-              { label: "99.9%", sub: "Uptime SLA" },
-              { label: "12+", sub: "Countries Served" },
-              { label: "24/7", sub: "Dedicated Support" },
-            ].map((stat) => (
-              <div key={stat.label} className="flex flex-col items-center justify-center py-4 md:py-0">
-                <span className="font-display text-4xl md:text-5xl font-bold tracking-tighter text-white drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]">{stat.label}</span>
-                <span className="mt-3 text-[10px] font-bold uppercase tracking-[0.3em] text-white/40">{stat.sub}</span>
-              </div>
-            ))}
+      <div className="mx-auto w-full max-w-6xl px-4 sm:px-6 my-auto">
+        {/* Center Smoked-Glass Stage */}
+        <div className="mx-auto max-w-4xl rounded-3xl border border-white/[0.08] bg-[#07080d]/50 px-5 py-8 sm:px-12 sm:py-14 backdrop-blur-sm shadow-[0_24px_80px_rgba(0,0,0,0.5),inset_0_1px_0_0_rgba(255,255,255,0.08)] text-center flex flex-col items-center">
+          <div className="mb-6 sm:mb-7 inline-flex max-w-full items-center justify-center gap-2 rounded-full border border-[#f97316]/35 bg-[#07080d]/65 px-3.5 sm:px-4 py-1.5 backdrop-blur-sm shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]">
+            <span className="h-1.5 w-1.5 sm:h-2 sm:w-2 shrink-0 rounded-full bg-[#f97316] shadow-[0_0_10px_#f97316] animate-pulse" />
+            <span className="font-brand text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.25em] text-[#fb923c] whitespace-nowrap">
+              SOFTGENZ · Software &amp; AI
+              <span className="hidden sm:inline"> Engineering</span>
+            </span>
           </div>
-        </motion.div>
 
-      </motion.div>
+          <h1
+            id="hero-heading"
+            className="max-w-4xl font-brand text-[2.35rem] sm:text-6xl lg:text-[4.5rem] font-extrabold leading-[1.06] tracking-[-0.03em] text-white"
+          >
+            Engineering{" "}
+            <span className="font-editorial font-normal italic text-[#f97316]">
+              Systems
+            </span>
+            <br />
+            That{" "}
+            <span className="font-editorial font-normal italic text-[#f97316]">
+              Scale
+            </span>{" "}
+            Business.
+          </h1>
+
+          <p className="mt-6 max-w-xl text-base md:text-lg leading-relaxed text-zinc-300">
+            Custom web platforms, operational software, AI automation, and search growth - engineered for speed and measurable ROI.
+          </p>
+
+          {/* Primary CTAs */}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-3 rounded-full bg-[#ea580c] px-8 py-3.5 font-brand text-xs font-bold uppercase tracking-[0.18em] text-white shadow-[0_0_30px_rgba(234,88,12,0.35)] hover:bg-[#f97316] transition-all"
+            >
+              Start a Project <FaArrowRight className="text-[11px]" />
+            </Link>
+            <Link
+              href="/portfolio"
+              className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-7 py-3.5 font-brand text-xs font-bold uppercase tracking-[0.18em] text-zinc-200 backdrop-blur-sm shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)] hover:border-[#f97316]/60 hover:bg-[#ea580c]/10 hover:text-white transition-all"
+            >
+              View Case Studies
+            </Link>
+          </div>
+        </div>
+
+        {/* Smoked-Glass Architectural Command Rail */}
+        <div className="mt-8 sm:mt-14 mx-auto max-w-4xl rounded-2xl border border-white/[0.09] bg-[#07080d]/50 backdrop-blur-sm p-1.5 sm:p-2 shadow-[0_24px_80px_rgba(0,0,0,0.6),inset_0_1px_0_0_rgba(255,255,255,0.08)]">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+            {DISCIPLINES.map((item, idx) => {
+              const active = idx === selected;
+              return (
+                <button
+                  key={item.num}
+                  type="button"
+                  onClick={() => setSelected(idx)}
+                  className={`relative overflow-hidden rounded-xl px-3 py-2.5 sm:px-4 sm:py-3 text-left transition-all ${
+                    active
+                      ? "bg-gradient-to-br from-[#ea580c] to-[#c2410c] text-white font-bold shadow-[0_8px_24px_rgba(234,88,12,0.35),inset_0_1px_0_0_rgba(255,255,255,0.2)]"
+                      : "text-zinc-400 hover:bg-white/[0.04] hover:text-white"
+                  }`}
+                >
+                  <span className={`block font-mono text-[10px] ${active ? "text-white/85" : "text-[#fb923c]"}`}>
+                    {item.num}
+                  </span>
+                  <span className="font-brand text-[10px] sm:text-[11px] uppercase tracking-wider leading-tight block">
+                    {item.name}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={current.num}
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.18 }}
+              className="mt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-xl bg-white/[0.025] px-5 py-4 border border-white/[0.06]"
+            >
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-5">
+                <span className="font-brand text-sm font-extrabold text-[#fb923c] whitespace-nowrap">
+                  {current.metric}
+                </span>
+                <span className="hidden sm:inline text-white/15">|</span>
+                <p className="text-xs sm:text-sm text-zinc-300">
+                  {current.tagline}
+                </p>
+              </div>
+
+              <div className="flex items-center gap-4 shrink-0">
+                <span className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 font-mono text-[10px] text-zinc-400">
+                  {current.delivery}
+                </span>
+                <Link
+                  href={current.href}
+                  className="inline-flex items-center gap-1.5 font-brand text-[11px] font-bold uppercase tracking-wider text-[#fb923c] hover:text-white transition-colors"
+                >
+                  Explore <FaArrowUpRightFromSquare className="text-[10px]" />
+                </Link>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </div>
+
+      {/* Smoked-Glass Bottom Telemetry Strip */}
+      <div className="mx-auto mt-8 sm:mt-10 w-full max-w-4xl px-4 sm:px-6">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-y-4 gap-x-3 rounded-2xl border border-white/[0.08] bg-[#07080d]/55 px-4 py-4 sm:px-6 backdrop-blur-sm shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] text-center">
+          {[
+            { num: "120+", label: "Systems Shipped" },
+            { num: "99.9%", label: "Uptime SLA" },
+            { num: "12+", label: "Countries Served" },
+            { num: "100%", label: "IP Ownership" },
+          ].map((stat) => (
+            <div key={stat.label} className="flex flex-col sm:flex-row sm:items-baseline sm:justify-center sm:gap-2">
+              <span className="font-brand text-lg font-extrabold text-white">{stat.num}</span>
+              <span className="font-mono text-[9px] sm:text-[10px] uppercase tracking-widest text-zinc-300">{stat.label}</span>
+            </div>
+          ))}
+        </div>
+      </div>
     </section>
-  )
+  );
 }

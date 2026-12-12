@@ -1,6 +1,5 @@
 "use client";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import SiteLayout from "../components/SiteLayout";
 import PageHero from "../components/PageHero";
 import ContactSection from "../components/ContactSection";
@@ -39,7 +38,7 @@ const culture = [
   {
     icon: <FaRobot />,
     title: "Modern AI & Cloud Stack",
-    desc: "Work directly with Next.js, React 19, Three.js/WebGL, cloud infrastructure, and production AI workflows.",
+    desc: "Work directly with Next.js, React 19, cloud infrastructure, and production AI workflows.",
   },
   {
     icon: <FaCloud />,
@@ -52,58 +51,66 @@ export default function CareersPage() {
   return (
     <SiteLayout>
       <PageHero
+        eyebrow="Careers at SOFTGENZ"
         title="Build the Future of"
-        highlight="Digital Systems at SOFTGENZ"
+        highlight="Digital Systems"
         description="Join an engineering-driven software and technology company building platforms, AI automation, and digital infrastructure for organizations worldwide."
       />
 
-      <section className="relative py-16">
+      <section className="bg-transparent py-20 border-b border-white/[0.08]">
         <div className="mx-auto max-w-7xl px-6">
+          <div className="mb-12 overflow-hidden rounded-3xl border border-white/[0.09] bg-[#07080d]/55 shadow-[0_24px_70px_rgba(0,0,0,0.5)]">
+            <div className="relative aspect-[21/8] w-full overflow-hidden">
+              <img
+                src="/images/site/about-studio.jpg"
+                alt="SOFTGENZ engineering workspace"
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07080d]/80 via-transparent to-transparent" />
+            </div>
+          </div>
           <div className="grid gap-6 md:grid-cols-3 mb-20">
-            {culture.map((item, idx) => (
-              <motion.div
+            {culture.map((item) => (
+              <div
                 key={item.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.08 }}
-                className="rounded-3xl border border-white/10 bg-[#0a0a0a]/80 p-8"
+                className="rounded-2xl border border-white/[0.09] bg-[#07080d]/55 p-8 backdrop-blur-sm shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)]"
               >
-                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 text-xl text-amber-400">
+                <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#f97316]/30 bg-[#ea580c]/15 text-lg text-[#fb923c]">
                   {item.icon}
                 </div>
-                <h2 className="font-display text-xl font-bold text-white mb-2">{item.title}</h2>
-                <p className="text-sm font-light leading-relaxed text-gray-400">{item.desc}</p>
-              </motion.div>
+                <h2 className="font-brand text-xl font-bold text-white mb-2">{item.title}</h2>
+                <p className="text-sm leading-relaxed text-zinc-300">{item.desc}</p>
+              </div>
             ))}
           </div>
 
-          <div className="mb-10">
-            <p className="font-display text-xs font-bold uppercase tracking-[0.35em] text-amber-500 mb-3">
+          <div className="mb-8 rounded-2xl border border-white/[0.08] bg-[#07080d]/55 px-6 py-5 backdrop-blur-sm shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)]">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#fb923c] mb-2">
               Open Positions
             </p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-white">
+            <h2 className="font-brand text-3xl md:text-4xl font-extrabold text-white">
               Current Opportunities
             </h2>
           </div>
 
-          <div className="grid gap-6">
+          <div className="grid gap-5">
             {openings.map((role) => (
               <div
                 key={role.title}
-                className="flex flex-col md:flex-row md:items-center justify-between gap-6 rounded-3xl border border-white/10 bg-[#0a0a0a]/80 p-8 hover:border-amber-500/35 transition-colors"
+                className="flex flex-col md:flex-row md:items-center justify-between gap-6 rounded-2xl border border-white/[0.09] bg-[#07080d]/55 p-8 backdrop-blur-sm shadow-[0_20px_60px_rgba(0,0,0,0.45),inset_0_1px_0_0_rgba(255,255,255,0.07)] hover:border-[#f97316]/50 transition-colors"
               >
                 <div className="max-w-2xl">
-                  <p className="text-xs font-semibold uppercase tracking-widest text-amber-400 mb-2">
+                  <p className="text-xs font-bold uppercase tracking-widest text-[#fb923c] mb-2">
                     {role.department} · {role.type}
                   </p>
-                  <h3 className="font-display text-2xl font-bold text-white mb-2">{role.title}</h3>
-                  <p className="text-sm font-light text-gray-400 mb-4">{role.desc}</p>
+                  <h3 className="font-brand text-2xl font-bold text-white mb-2">{role.title}</h3>
+                  <p className="text-sm text-zinc-300 mb-4">{role.desc}</p>
                   <div className="flex flex-wrap gap-2">
                     {role.skills.map((skill) => (
                       <span
                         key={skill}
-                        className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-gray-300"
+                        className="rounded-full border border-white/[0.09] bg-white/[0.03] px-3.5 py-1 font-mono text-xs font-medium text-zinc-200"
                       >
                         {skill}
                       </span>
@@ -113,7 +120,7 @@ export default function CareersPage() {
 
                 <Link
                   href="mailto:softgenzservices@gmail.com?subject=Application%20for%20Role"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-amber-500 px-6 py-3 text-xs font-bold uppercase tracking-widest text-black hover:bg-amber-400 transition-colors shrink-0"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#ea580c] px-6 py-3.5 font-brand text-xs font-bold uppercase tracking-widest text-white shadow-[0_0_20px_rgba(234,88,12,0.3)] hover:bg-[#f97316] transition-colors shrink-0"
                 >
                   Apply Now <FaArrowRight className="text-[10px]" />
                 </Link>
@@ -127,4 +134,3 @@ export default function CareersPage() {
     </SiteLayout>
   );
 }
-

@@ -53,7 +53,7 @@ const SpecularButton = ({
         className="pointer-events-none absolute -inset-px z-0 opacity-0 transition-opacity duration-300"
         animate={{ opacity: isHovered ? 1 : 0 }}
         style={{
-          background: `radial-gradient(120px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(251, 191, 36, 0.4), transparent 40%)`,
+          background: `radial-gradient(120px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(16, 185, 129, 0.35), transparent 40%)`,
           borderRadius: `${radius}px`,
         }}
       />

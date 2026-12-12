@@ -1,7 +1,6 @@
 "use client";
-import Link from 'next/link';
-import { motion } from "framer-motion"
-import { FaGoogle, FaMapMarkerAlt, FaStar, FaPhoneAlt, FaCheckCircle } from "react-icons/fa"
+import Link from "next/link";
+import { FaGoogle, FaMapMarkerAlt, FaStar, FaPhoneAlt, FaCheckCircle } from "react-icons/fa";
 
 export default function GoogleBusiness() {
   const features = [
@@ -25,7 +24,7 @@ export default function GoogleBusiness() {
       title: "Higher Local Ranking",
       desc: "Optimize your profile to rank above competitors.",
     },
-  ]
+  ];
 
   const plans = [
     {
@@ -62,143 +61,78 @@ export default function GoogleBusiness() {
         "Competitor Analysis",
       ],
     },
-  ]
+  ];
 
   return (
     <section
       id="google-business"
       aria-labelledby="google-business-heading"
-      className="relative overflow-hidden py-20"
+      className="bg-transparent py-20 border-b border-white/[0.08]"
     >
       <div className="mx-auto max-w-7xl px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mb-24 text-center"
-        >
-          <p className="text-sm font-semibold uppercase tracking-[0.3em] text-yellow-300">
+        <div className="mx-auto mb-14 max-w-3xl rounded-3xl border border-white/[0.08] bg-[#07080d]/55 p-8 backdrop-blur-sm shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] text-center">
+          <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#fb923c]">
             Google Business Profile
           </p>
-
-          <h2 id="google-business-heading" className="mt-6 text-4xl font-bold md:text-6xl">
-            Get Customers from
-            <span className="bg-gradient-to-r from-yellow-400 via-red-400 to-yellow-400 bg-clip-text text-transparent">
-              {" "}
+          <h2 id="google-business-heading" className="mt-4 font-brand text-4xl font-extrabold md:text-5xl text-white">
+            Get Customers from{" "}
+            <span className="font-editorial font-normal italic text-[#f97316]">
               Google Maps
             </span>
           </h2>
+        </div>
 
-          <p className="mx-auto mt-6 max-w-3xl text-lg text-gray-400">
-            Many customers search businesses directly on Google. If your business is not
-            visible on Google Maps, you are losing customers. We help local businesses
-            appear in search results and attract nearby customers.
-          </p>
-        </motion.div>
-
-        <div className="mb-32 grid gap-10 md:grid-cols-2 lg:grid-cols-4">
-          {features.map((feature, index) => (
-            <motion.div
-              key={feature.title}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.1 }}
-              whileHover={{ y: -10 }}
-              className="group relative rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl md:p-8"
-            >
-              <div className="mb-5 text-3xl text-yellow-400">{feature.icon}</div>
-              <h3 className="mb-3 text-xl font-semibold">{feature.title}</h3>
-              <p className="text-sm text-gray-400">{feature.desc}</p>
-              <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-yellow-500/10 via-red-500/10 to-yellow-500/10 opacity-0 transition group-hover:opacity-100" />
-            </motion.div>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4 mb-16">
+          {features.map((f) => (
+            <div key={f.title} className="rounded-2xl border border-white/[0.09] bg-[#07080d]/55 p-6 backdrop-blur-sm shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)]">
+              <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#f97316]/30 bg-[#ea580c]/15 text-[#fb923c]">
+                {f.icon}
+              </div>
+              <h3 className="font-brand text-lg font-bold text-white mb-2">{f.title}</h3>
+              <p className="text-sm text-zinc-300">{f.desc}</p>
+            </div>
           ))}
         </div>
 
-        <div className="mb-20 text-center">
-          <h3 className="mb-10 text-3xl font-bold">How We Setup Your Google Business</h3>
-
-          <div className="grid gap-8 text-gray-400 md:grid-cols-4">
-            <div>
-              <h4 className="text-lg font-semibold text-white">1. Create Profile</h4>
-              <p>We create and verify your Google Business listing.</p>
-            </div>
-
-            <div>
-              <h4 className="text-lg font-semibold text-white">2. Optimize Profile</h4>
-              <p>We add keywords, images and business details.</p>
-            </div>
-
-            <div>
-              <h4 className="text-lg font-semibold text-white">3. Improve Ranking</h4>
-              <p>We optimize your listing to appear in local search.</p>
-            </div>
-
-            <div>
-              <h4 className="text-lg font-semibold text-white">4. Attract Customers</h4>
-              <p>Your business gets calls, directions and reviews.</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="grid gap-10 md:grid-cols-3">
-          {plans.map((plan, index) => (
-            <motion.div
+        <div className="grid gap-6 lg:grid-cols-3">
+          {plans.map((plan) => (
+            <div
               key={plan.name}
-              initial={{ opacity: 0, y: 60 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: index * 0.15 }}
-              whileHover={{ y: -12 }}
-              className={`relative rounded-3xl border p-6 backdrop-blur-xl md:p-10 ${
-                plan.popular ? "scale-105 border-yellow-400 bg-white/10" : "border-white/10 bg-white/5"
+              className={`rounded-2xl border p-8 backdrop-blur-sm flex flex-col justify-between ${
+                plan.popular
+                  ? "border-[#f97316]/50 bg-gradient-to-br from-[#ea580c]/[0.16] via-[#07080d]/70 to-[#07080d]/60 text-[#f4f1ea] shadow-[0_24px_70px_rgba(0,0,0,0.55),inset_0_1px_0_0_rgba(255,255,255,0.1)]"
+                  : "border-white/[0.09] bg-[#07080d]/55 text-white shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)]"
               }`}
             >
-              {plan.popular && (
-                <div className="absolute -top-4 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-yellow-500 to-red-500 px-4 py-1 text-xs">
-                  Most Popular
-                </div>
-              )}
-
-              <h3 className="mb-4 text-2xl font-bold">{plan.name}</h3>
-              <div className="mb-8 text-4xl font-bold">{plan.price}</div>
-
-              <ul className="mb-8 space-y-3">
-                {plan.features.map((feature) => (
-                  <li key={feature} className="flex items-center gap-3 text-sm text-gray-300">
-                    <FaCheckCircle className="text-green-400" />
-                    {feature}
-                  </li>
-                ))}
-              </ul>
+              <div>
+                <h3 className={`font-brand text-xl font-bold ${plan.popular ? "text-[#fb923c]" : "text-white"}`}>
+                  {plan.name}
+                </h3>
+                <p className="mt-3 font-brand text-4xl font-extrabold">{plan.price}</p>
+                <ul className="mt-6 space-y-3">
+                  {plan.features.map((feat) => (
+                    <li key={feat} className="flex items-start gap-2.5 text-sm text-zinc-200">
+                      <FaCheckCircle className="mt-1 shrink-0 text-[#fb923c]" />
+                      <span>{feat}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
 
               <Link
-                href="https://wa.me/917358847752"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block rounded-xl bg-gradient-to-r from-yellow-500 to-red-500 py-3 text-center transition hover:scale-105"
+                href="/contact"
+                className={`mt-8 block rounded-full py-3.5 text-center text-xs font-bold uppercase tracking-widest transition-colors ${
+                  plan.popular
+                    ? "bg-[#ea580c] text-white shadow-[0_0_24px_rgba(234,88,12,0.35)] hover:bg-[#f97316]"
+                    : "border border-white/15 bg-white/[0.04] text-[#f4f1ea] hover:border-[#f97316] hover:bg-[#ea580c]"
+                }`}
               >
                 Get Started
               </Link>
-            </motion.div>
+            </div>
           ))}
-        </div>
-
-        <div className="mt-24 text-center">
-          <h3 className="mb-4 text-3xl font-bold">Start Getting Customers from Google Today</h3>
-
-          <p className="mb-8 text-gray-400">
-            We help businesses appear in Google Maps and local search results.
-          </p>
-
-          <Link
-            href="https://wa.me/917358847752"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-xl bg-gradient-to-r from-yellow-500 to-red-500 px-8 py-4 transition hover:scale-105"
-          >
-            Setup My Google Business
-          </Link>
         </div>
       </div>
     </section>
-  )
+  );
 }

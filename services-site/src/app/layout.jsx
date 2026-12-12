@@ -1,15 +1,16 @@
 import { Inter, Syne, Playfair_Display, Montserrat } from "next/font/google";
 import "../index.css";
-import CursorGrid from "../components/CursorGrid";
 import LenisProvider from "../components/LenisProvider";
-import Preloader from "../components/Preloader";
+import CustomCursor from "../components/CustomCursor";
+import LineSpiral from "../components/LineSpiral";
+import WelcomeSplash from "../components/WelcomeSplash";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const syne = Syne({ subsets: ["latin"], variable: "--font-syne" });
 const playfair = Playfair_Display({ subsets: ["latin"], style: ["italic", "normal"], variable: "--font-playfair" });
 const montserrat = Montserrat({ subsets: ["latin"], variable: "--font-montserrat" });
 
-export const viewport = { themeColor: "#020617" };
+export const viewport = { themeColor: "#07080d" };
 
 export const metadata = {
   metadataBase: new URL('https://softgenz.kanniyakumarione.com'),
@@ -33,7 +34,12 @@ export const metadata = {
     'Business Automation Services',
     'E-commerce Website Developer Nagercoil',
     'Website Development Company Kanyakumari',
-    'Google Business Profile Setup Nagercoil'
+    'Google Business Profile Setup Nagercoil',
+    'Billing Software Developer Nagercoil',
+    'GST Billing and POS Software',
+    'Custom CRM and ERP Development',
+    'Inventory Management Software',
+    'HR Payroll and Attendance Software'
   ],
   referrer: 'origin-when-cross-origin',
   creator: 'SOFTGENZ',
@@ -90,6 +96,17 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "@id": "https://softgenz.kanniyakumarione.com/#website",
+      "url": "https://softgenz.kanniyakumarione.com/",
+      "name": "SOFTGENZ",
+      "description": "Custom software, AI automation, high-performance websites, SEO, and digital growth systems for businesses worldwide.",
+      "publisher": {
+        "@id": "https://softgenz.kanniyakumarione.com/#business"
+      },
+      "inLanguage": "en"
+    },
+    {
       "@type": "ProfessionalService",
       "@id": "https://softgenz.kanniyakumarione.com/#business",
       "name": "SOFTGENZ",
@@ -123,19 +140,34 @@ export default function RootLayout({ children }) {
     <html lang="en" className={`${inter.variable} ${syne.variable} ${playfair.variable} ${montserrat.variable}`}>
       <head>
         <meta name="google-site-verification" content="ZjbjkFkgwBISuhMoaGCaApgCYvw_pJanlm0lmKUJNIg" />
-        <link rel="icon" href="/softgenz.ico" />
 
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="relative bg-[#050505] font-sans text-white selection:bg-amber-500 selection:text-black">
-        <Preloader />
+      <body className="relative bg-[#07080d] font-sans text-zinc-100 antialiased selection:bg-[#ea580c] selection:text-white">
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-50 overflow-hidden transform-gpu">
+          <LineSpiral
+            colors={["#fff4e6", "#ffb057", "#ff5a1f"]}
+            lines={5}
+            layers={3}
+            twist={0.8}
+            speed={0.85}
+            spin={0.18}
+            streaks={0.55}
+            blur={1.1}
+            glow={0.65}
+            mouseInteraction={true}
+            clickBurst={true}
+            warp={0.7}
+            opacity={0.42}
+            dpr={1}
+          />
+        </div>
+        <WelcomeSplash />
+        <CustomCursor />
         <LenisProvider>
-          <div className="fixed inset-0 -z-50 overflow-hidden bg-[#050505]">
-            <CursorGrid color="#fbbf24" cellRadius={4} />
-          </div>
           <div className="relative z-10">{children}</div>
         </LenisProvider>
       </body>

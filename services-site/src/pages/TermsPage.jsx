@@ -42,7 +42,7 @@ const sections = [
 export default function TermsPage() {
   return (
     <SiteLayout>
-      <section className="px-6 pb-24 pt-36 lg:pt-48">
+      <section className="px-6 pb-24 pt-16 lg:pt-20">
         <div className="mx-auto max-w-4xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -51,7 +51,7 @@ export default function TermsPage() {
           >
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-sm text-yellow-300 transition hover:text-white"
+              className="inline-flex items-center gap-2 text-sm text-[#fb923c] transition hover:text-white"
             >
               <FaArrowLeft className="text-xs" />
               Back to Home
@@ -63,7 +63,7 @@ export default function TermsPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
           >
-            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-yellow-300">
+            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-[#fb923c]">
               Legal
             </p>
             <h1 className="mt-4 text-4xl font-extrabold leading-tight md:text-5xl">
@@ -72,7 +72,7 @@ export default function TermsPage() {
                 Service
               </span>
             </h1>
-            <p className="mt-4 text-gray-400">
+            <p className="mt-4 text-zinc-400">
               Last updated: May 20, 2026 &nbsp;·&nbsp; SOFTGENZ, Nagercoil, Tamil Nadu
             </p>
           </motion.div>
@@ -84,19 +84,19 @@ export default function TermsPage() {
                 initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.04 }}
-                className="rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-xl"
+                className="rounded-2xl border border-white/10 bg-[#07080d]/55 p-8 backdrop-blur-sm"
               >
                 <h2 className="text-xl font-semibold text-white">{section.title}</h2>
-                <p className="mt-4 whitespace-pre-line text-base leading-relaxed text-gray-400">
+                <p className="mt-4 whitespace-pre-line text-base leading-relaxed text-zinc-400">
                   {section.body}
                 </p>
               </motion.div>
             ))}
           </div>
 
-          <div className="mt-12 rounded-2xl border border-yellow-400/20 bg-gradient-to-br from-yellow-500/10 to-transparent p-8 text-center">
+          <div className="mt-12 rounded-2xl border border-[#ea580c]/40 bg-gradient-to-br from-yellow-500/10 to-transparent p-8 text-center">
             <h3 className="text-xl font-semibold">Have questions about these terms?</h3>
-            <p className="mt-2 text-gray-400">We prefer clear, honest agreements. Contact us if you need clarification.</p>
+            <p className="mt-2 text-zinc-400">We prefer clear, honest agreements. Contact us if you need clarification.</p>
             <Link
               href="/contact"
               className="mt-6 inline-flex rounded-xl bg-gradient-to-r from-yellow-500 to-amber-600 px-8 py-3 font-semibold text-white transition hover:scale-105"

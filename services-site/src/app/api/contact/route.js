@@ -83,7 +83,7 @@ export async function POST(request) {
     const resendPayload = {
       from: fromEmail,
       to: [toEmail],
-      subject: `New Project Inquiry [${referenceId}] — ${name} (${service})`,
+      subject: `New Project Inquiry [${referenceId}] - ${name} (${service})`,
       text: textBody,
       html: htmlBody,
       ...(email ? { reply_to: email } : {}),

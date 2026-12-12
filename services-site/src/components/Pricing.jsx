@@ -2,8 +2,6 @@
 import Link from 'next/link';
 import { motion } from "framer-motion"
 import { FaCheck } from "react-icons/fa"
-import BorderGlow from './BorderGlow';
-import LightTunnel from './LightTunnel';
 
 export default function Pricing({ hideHeader = false }) {
   const plans = [
@@ -60,33 +58,32 @@ export default function Pricing({ hideHeader = false }) {
   ]
 
   return (
-    <section id="pricing" aria-labelledby="pricing-heading" className="relative overflow-hidden py-20">
+    <section id="pricing" aria-labelledby="pricing-heading" className="bg-transparent py-20">
       <div className="mx-auto max-w-7xl px-6">
         {!hideHeader && (
           <motion.div
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="mb-16 text-center"
+            transition={{ duration: 0.5 }}
+            className="mb-12 mx-auto max-w-3xl rounded-3xl border border-white/[0.08] bg-[#07080d]/55 p-8 backdrop-blur-sm shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] text-center"
           >
-            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-yellow-300">Pricing</p>
-            <h2 id="pricing-heading" className="mt-8 text-4xl font-bold leading-tight md:text-6xl">
-              Affordable
-              <span className="bg-gradient-to-r from-yellow-400 via-amber-400 to-orange-400 bg-clip-text text-transparent">
-                {" "}
-                Service Packages
+            <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-[#fb923c]">Pricing</p>
+            <h2 id="pricing-heading" className="mt-4 text-4xl font-brand font-extrabold leading-tight md:text-5xl text-white">
+              Transparent{" "}
+              <span className="font-editorial font-normal italic text-[#f97316]">
+                Service Scopes
               </span>
               {" "}for Growing Businesses
             </h2>
 
-            <p className="mx-auto mt-6 max-w-3xl text-lg text-gray-400">
+            <p className="mx-auto mt-5 max-w-2xl text-base text-zinc-300">
               Choose the right mix of website work, software, automation, SEO, and ad
               support to help your business attract customers and operate more efficiently.
             </p>
           </motion.div>
         )}
 
-        <div className="mt-20 flex flex-col gap-6 max-w-6xl mx-auto">
+        <div className="mt-10 flex flex-col gap-6 max-w-6xl mx-auto">
           {plans.map((plan, index) => {
             const isPopular = plan.popular
 
@@ -95,139 +92,95 @@ export default function Pricing({ hideHeader = false }) {
                 key={plan.name}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="w-full group hover:-translate-y-1 transition-transform duration-300"
+                transition={{ duration: 0.5, delay: index * 0.08 }}
+                className="w-full"
               >
-                <BorderGlow
-                  borderRadius={32}
-                  backgroundColor={isPopular ? "#0a0a0a" : "#050505"}
-                  glowColor={isPopular ? "40 90% 50%" : "40 20% 30%"}
-                  animated={isPopular}
-                  className="w-full"
+                <div
+                  className={`relative w-full rounded-2xl border p-8 md:p-10 backdrop-blur-sm transition-all ${
+                    isPopular
+                      ? "border-[#f97316]/50 bg-gradient-to-br from-[#ea580c]/[0.16] via-[#07080d]/70 to-[#07080d]/60 text-[#f4f1ea] shadow-[0_24px_70px_rgba(0,0,0,0.55),inset_0_1px_0_0_rgba(255,255,255,0.1)]"
+                      : "border-white/[0.09] bg-[#07080d]/55 text-white shadow-[0_20px_60px_rgba(0,0,0,0.45),inset_0_1px_0_0_rgba(255,255,255,0.07)] hover:border-white/20"
+                  }`}
                 >
-                  <div className="flex flex-col lg:flex-row items-start lg:items-center gap-10 lg:gap-16 p-8 md:p-12 relative z-20 w-full">
-                    {/* Popular Highlight Badge */}
+                  <div className="flex flex-col lg:flex-row items-start lg:items-center gap-8 lg:gap-12 w-full">
                     {isPopular && (
-                      <div className="absolute top-0 right-10 -translate-y-1/2 rounded-full border border-amber-500/50 bg-[#0a0a0a] px-4 py-1 text-[10px] font-bold uppercase tracking-widest text-amber-500 shadow-[0_0_20px_rgba(245,158,11,0.2)] z-30">
+                      <div className="absolute top-0 right-8 -translate-y-1/2 rounded-full bg-[#ea580c] px-4 py-1 text-[10px] font-bold uppercase tracking-widest text-white">
                         Most Popular
                       </div>
                     )}
 
-                    {/* Left: Title & Price */}
                     <div className="w-full lg:w-[30%] flex flex-col">
-                      <h3 className={`text-2xl md:text-3xl font-display font-medium mb-2 ${isPopular ? "text-amber-500" : "text-white"}`}>
+                      <h3 className={`text-2xl font-display font-bold mb-1.5 ${isPopular ? "text-[#fb923c]" : "text-white"}`}>
                         {plan.name}
                       </h3>
-                      <p className="text-sm text-gray-500 font-light mb-8 lg:mb-12">{plan.tag}</p>
+                      <p className={`text-xs mb-6 ${isPopular ? "text-white/60" : "text-zinc-400"}`}>{plan.tag}</p>
 
                       <div className="flex items-end gap-2">
-                        <span className="text-4xl md:text-5xl font-display font-medium tracking-tight text-white">{plan.price}</span>
+                        <span className="font-brand text-3xl sm:text-4xl font-extrabold tracking-tight whitespace-nowrap">{plan.price}</span>
                       </div>
-                      <div className="text-sm text-gray-500 font-light mt-2">
+                      <div className={`text-xs mt-1.5 ${isPopular ? "text-white/50" : "text-zinc-500"}`}>
                         or {plan.usdPrice} / project
                       </div>
                     </div>
 
-                    {/* Middle: Features */}
                     <div className="w-full lg:w-[45%]">
-                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-4">
+                      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
                         {plan.features.map((feature) => (
-                          <li key={feature} className="flex items-start gap-3 text-sm text-gray-400 font-light leading-relaxed">
-                            <FaCheck className={`shrink-0 mt-1 ${isPopular ? "text-amber-500" : "text-gray-600"}`} size={12} />
+                          <li key={feature} className={`flex items-start gap-2.5 text-sm leading-relaxed ${isPopular ? "text-white/85" : "text-zinc-200"}`}>
+                            <FaCheck className={`shrink-0 mt-1 ${isPopular ? "text-[#fb923c]" : "text-zinc-500"}`} size={12} />
                             <span>{feature}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
 
-                    {/* Right: CTA */}
-                    <div className="w-full lg:w-[25%] flex justify-start lg:justify-end mt-4 lg:mt-0">
+                    <div className="w-full lg:w-[25%] flex justify-start lg:justify-end">
                       <Link
-                        href="https://wa.me/917358847752"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`block w-full lg:w-auto px-8 py-4 rounded-full text-center text-sm font-bold uppercase tracking-widest transition-all duration-300 ${
+                        href="/contact"
+                        className={`block w-full lg:w-auto px-7 py-3.5 rounded-full text-center text-xs font-bold uppercase tracking-widest transition-colors ${
                           isPopular
-                            ? "bg-amber-500 text-black hover:bg-amber-400 hover:shadow-[0_0_20px_rgba(245,158,11,0.4)]"
-                            : "border border-white/10 text-white hover:border-white/30 hover:bg-white/5"
+                            ? "bg-[#ea580c] text-white shadow-[0_0_24px_rgba(234,88,12,0.35)] hover:bg-[#f97316]"
+                            : "border border-white/15 bg-white/[0.04] text-[#f4f1ea] hover:border-[#f97316] hover:bg-[#ea580c]"
                         }`}
                       >
                         Start Project
                       </Link>
                     </div>
                   </div>
-                </BorderGlow>
+                </div>
               </motion.div>
             )
           })}
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="mt-32 relative overflow-hidden rounded-[2rem] border border-white/5"
-        >
-          {/* WebGL Tunnel Background */}
-          <div className="absolute inset-0 z-0">
-            <LightTunnel 
-              cableColor="#f59e0b"
-              pulseColor="#fcd34d"
-              tunnelColor="#000000"
-              tunnelOpacity={0.8}
-              speed={0.03}
-              glow={0.3}
-              opacity={0.4}
-            />
-            {/* Fade edges so text is perfectly readable */}
-            <div className="absolute inset-0 bg-gradient-to-r from-[#050505] via-transparent to-[#050505]" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-[#050505] opacity-80" />
-            <div className="absolute inset-0 bg-[#050505]/40" />
-          </div>
-
-          <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 relative z-10 p-8 lg:p-16">
+        <div className="mt-16 rounded-3xl border border-white/[0.09] bg-[#07080d]/55 p-8 lg:p-12 backdrop-blur-sm shadow-[0_24px_70px_rgba(0,0,0,0.5),inset_0_1px_0_0_rgba(255,255,255,0.08)]">
+          <div className="flex flex-col lg:flex-row gap-12">
             <div className="lg:w-1/3 flex flex-col justify-center">
-              <h3 className="text-4xl md:text-5xl font-display font-medium text-white tracking-tight leading-tight">
-                Why Businesses <span className="block text-amber-500 font-light">Choose Us</span>
+              <h3 className="text-3xl md:text-4xl font-brand font-extrabold text-white tracking-tight leading-tight">
+                Why Organizations <span className="block font-editorial font-normal italic text-[#f97316]">Choose Us</span>
               </h3>
-              <p className="mt-8 text-gray-300 font-light leading-relaxed max-w-sm">
-                We deliver high-end digital solutions focused on measurable results, zero friction, and streamlined operations.
+              <p className="mt-4 text-sm text-zinc-300 leading-relaxed max-w-sm">
+                High-end digital solutions focused on measurable results, zero friction, and streamlined operations.
               </p>
             </div>
 
-            <div className="lg:w-2/3 grid grid-cols-1 md:grid-cols-3 gap-10">
-              <div className="relative group">
-                <div className="mb-8 w-14 h-14 rounded-full border border-white/20 bg-black/50 backdrop-blur-md shadow-lg flex items-center justify-center text-amber-500 font-display text-xl transition-all duration-500 group-hover:border-amber-500/80 group-hover:bg-amber-500/20 group-hover:-translate-y-1">
-                  01
+            <div className="lg:w-2/3 grid grid-cols-1 md:grid-cols-3 gap-6">
+              {[
+                { num: "01", title: "Fast Delivery", desc: "Structured execution plans that move quickly from scoping to production." },
+                { num: "02", title: "Unified Scope", desc: "Websites, custom software, automation, SEO, and ads under one roof." },
+                { num: "03", title: "Measurable Growth", desc: "Every system is engineered to improve conversion and simplify operations." },
+              ].map((item) => (
+                <div key={item.num} className="rounded-2xl border border-white/[0.08] bg-white/[0.03] p-6">
+                  <div className="mb-3 font-editorial text-2xl italic text-[#f97316]">
+                    {item.num}
+                  </div>
+                  <h4 className="mb-2 text-lg font-brand font-bold text-white">{item.title}</h4>
+                  <p className="text-sm text-zinc-300 leading-relaxed">{item.desc}</p>
                 </div>
-                <h4 className="mb-4 text-xl font-display font-medium text-white group-hover:text-amber-500 transition-colors">Fast Delivery</h4>
-                <p className="text-sm text-gray-300 font-light leading-relaxed">
-                  Most website and campaign setups move quickly with a highly structured and clear execution plan.
-                </p>
-              </div>
-
-              <div className="relative group md:mt-12">
-                <div className="mb-8 w-14 h-14 rounded-full border border-white/20 bg-black/50 backdrop-blur-md shadow-lg flex items-center justify-center text-amber-500 font-display text-xl transition-all duration-500 group-hover:border-amber-500/80 group-hover:bg-amber-500/20 group-hover:-translate-y-1">
-                  02
-                </div>
-                <h4 className="mb-4 text-xl font-display font-medium text-white group-hover:text-amber-500 transition-colors">Flexible Scope</h4>
-                <p className="text-sm text-gray-300 font-light leading-relaxed">
-                  We seamlessly combine websites, advanced automation, SEO, and ad support into one unified package.
-                </p>
-              </div>
-
-              <div className="relative group md:mt-24">
-                <div className="mb-8 w-14 h-14 rounded-full border border-white/20 bg-black/50 backdrop-blur-md shadow-lg flex items-center justify-center text-amber-500 font-display text-xl transition-all duration-500 group-hover:border-amber-500/80 group-hover:bg-amber-500/20 group-hover:-translate-y-1">
-                  03
-                </div>
-                <h4 className="mb-4 text-xl font-display font-medium text-white group-hover:text-amber-500 transition-colors">Business Growth</h4>
-                <p className="text-sm text-gray-300 font-light leading-relaxed">
-                  Every service is meticulously planned to improve leads, increase conversions, and simplify day-to-day operations.
-                </p>
-              </div>
+              ))}
             </div>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   )

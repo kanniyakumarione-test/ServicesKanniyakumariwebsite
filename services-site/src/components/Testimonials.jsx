@@ -1,8 +1,8 @@
 "use client";
-import Link from 'next/link';
-import { motion } from "framer-motion"
-import { FaStar } from "react-icons/fa"
-import BorderGlow from './BorderGlow';
+import { useState } from "react";
+import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
+import { FaStar } from "react-icons/fa";
 
 const testimonials = [
   {
@@ -11,7 +11,6 @@ const testimonials = [
     review:
       "Our restaurant started appearing on Google Maps and we are getting more customers every week. The Google Business setup was handled perfectly.",
     initials: "AK",
-    color: "from-yellow-500 to-amber-500",
   },
   {
     name: "Priya Joseph",
@@ -19,7 +18,6 @@ const testimonials = [
     review:
       "Very professional service. Our website, WhatsApp flow, and campaigns made the business look more premium and brought better enquiries within the first month.",
     initials: "PJ",
-    color: "from-amber-500 to-orange-500",
   },
   {
     name: "Rahul Das",
@@ -27,119 +25,114 @@ const testimonials = [
     review:
       "My Google Business profile was optimized perfectly and now I receive daily calls from new clients. Best investment I made for my gym.",
     initials: "RD",
-    color: "from-emerald-500 to-yellow-500",
   },
   {
     name: "Maria Thomas",
     business: "Beauty Salon · Colachel",
     review:
-      "Amazing service and support. The website, Google profile, and ad support helped increase bookings by over 40% in 2 months.",
+      "Clean, responsive, and easy to work with. Our digital setup improved enquiries and helped customers reach us directly without friction.",
     initials: "MT",
-    color: "from-rose-500 to-orange-500",
   },
-  {
-    name: "Suresh Nair",
-    business: "Travel Company · South India",
-    review:
-      "We launched our campaign-ready digital setup in under a week. The landing pages converted visitors into direct WhatsApp inquiries from day one.",
-    initials: "SN",
-    color: "from-amber-500 to-yellow-500",
-  },
-  {
-    name: "Deepa Krishnan",
-    business: "Clinic Owner · Kuzhithurai",
-    review:
-      "Our clinic went from invisible on Google to appearing in the top 3 local results. The automation also saved our front desk hours of manual work.",
-    initials: "DK",
-    color: "from-indigo-500 to-yellow-500",
-  },
-]
+];
 
 export default function Testimonials() {
-  // Animation controls no longer needed for static grid
+  const [active, setActive] = useState(0);
+  const current = testimonials[active];
 
   return (
-    <section
-      id="testimonials"
-      aria-labelledby="testimonials-heading"
-      className="relative overflow-hidden py-28"
-    >
+    <section aria-labelledby="testimonials-heading" className="bg-transparent py-20 border-b border-white/10">
       <div className="mx-auto max-w-7xl px-6">
-        <motion.div initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.6 }} className="mb-24 text-center">
-          <p className="font-display text-[10px] md:text-xs font-bold uppercase tracking-[0.4em] text-amber-500/80 mb-6">Testimonials</p>
-          <h2 id="testimonials-heading" className="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight text-white">
-            What{" "}
-            <span className="font-editorial italic font-medium bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 bg-clip-text text-transparent">
-              Clients Say
-            </span>
-          </h2>
-          <p className="mx-auto mt-8 max-w-2xl text-gray-400 font-light leading-relaxed text-sm md:text-base">
-            Businesses across India and worldwide trust us to improve their digital presence, lead flow, and growth.
-          </p>
-        </motion.div>
+        <div className="mb-10 rounded-2xl border border-white/[0.08] bg-[#07080d]/55 p-6 sm:p-8 backdrop-blur-sm shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <p className="font-brand text-[11px] font-bold uppercase tracking-[0.25em] text-[#fb923c] mb-3">
+              06 · Client Stories
+            </p>
+            <h2 id="testimonials-heading" className="font-brand text-3xl md:text-5xl font-extrabold tracking-tight text-white">
+              Trusted by{" "}
+              <span className="font-editorial font-normal italic text-[#f97316]">
+                Growing Teams.
+              </span>
+            </h2>
+          </div>
+          <Link
+            href="/contact"
+            className="rounded-full bg-[#ea580c] px-6 py-3 font-brand text-xs font-bold uppercase tracking-wider text-white hover:bg-[#f97316] transition-colors"
+          >
+            Start Your Project →
+          </Link>
+        </div>
 
-        <div className="relative mx-auto mt-16 max-w-7xl">
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {testimonials.map((item, index) => (
+        {/* Smoked-Glass Editorial Quote Stage */}
+        <div className="grid gap-6 lg:grid-cols-12 items-stretch">
+          <div className="relative overflow-hidden lg:col-span-7 rounded-2xl border border-white/[0.09] bg-[#07080d]/55 p-8 md:p-12 backdrop-blur-sm shadow-[0_24px_70px_rgba(0,0,0,0.5),inset_0_1px_0_0_rgba(255,255,255,0.08)] flex flex-col justify-between transition-all duration-300 hover:border-[#f97316]/35">
+            <div aria-hidden="true" className="pointer-events-none absolute -left-12 -top-12 h-44 w-44 rounded-full bg-[#ea580c]/[0.1] blur-3xl" />
+            <AnimatePresence mode="wait">
               <motion.div
-                key={`${item.name}-${index}`}
-                initial={{ opacity: 0, y: 40 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1, duration: 0.6 }}
-                className={`flex h-full flex-col ${index === 1 || index === 4 ? "lg:translate-y-8" : ""}`}
+                key={current.name}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                className="relative z-10 flex flex-1 flex-col justify-between"
               >
-                <BorderGlow
-                  className="group relative flex h-full flex-col p-8 md:p-10 transition-transform duration-500 hover:-translate-y-2 cursor-pointer"
-                  backgroundColor="#0a0a0a"
-                  glowColor="38 92 50"
-                  animated={true}
-                  borderRadius={32}
-                >
-                  <div className="relative z-10 mb-6 flex text-amber-500 gap-1 text-sm">
+                <div>
+                  <div className="flex gap-1.5 text-[#f97316] text-sm mb-6">
                     {[...Array(5)].map((_, i) => (
                       <FaStar key={i} />
                     ))}
                   </div>
+                  <blockquote className="font-editorial text-2xl md:text-3xl italic leading-relaxed text-white">
+                    &ldquo;{current.review}&rdquo;
+                  </blockquote>
+                </div>
 
-                  <p className="relative z-10 mb-8 flex-1 text-[15px] font-light leading-relaxed text-gray-300 group-hover:text-white transition-colors">
-                    &ldquo;{item.review}&rdquo;
-                  </p>
-
-                  <div className="relative z-10 mt-auto flex items-center gap-4 border-t border-white/5 pt-6">
-                    <div
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-xs font-bold text-white shadow-[0_0_15px_rgba(255,255,255,0.1)] ${item.color}`}
-                    >
-                      {item.initials}
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-sm tracking-wide text-gray-200">{item.name}</h3>
-                      <p className="text-xs font-light text-amber-500/80">{item.business}</p>
-                    </div>
+                <div className="mt-8 flex items-center gap-4 border-t border-white/[0.08] pt-6">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-[#ea580c] to-[#c2410c] font-brand text-xs font-bold text-white shadow-[0_0_20px_rgba(234,88,12,0.3)]">
+                    {current.initials}
                   </div>
-                </BorderGlow>
+                  <div>
+                    <p className="font-brand text-base font-bold text-white">{current.name}</p>
+                    <p className="text-xs text-zinc-400">{current.business}</p>
+                  </div>
+                </div>
               </motion.div>
-            ))}
+            </AnimatePresence>
           </div>
-        </div>
 
-        <div className="mt-24 text-center">
-          <h3 className="mb-4 font-display text-3xl md:text-4xl font-bold tracking-tight text-white">Ready to Grow Your Business?</h3>
-          <p className="mb-10 text-gray-400 font-light text-base md:text-lg">Get the right mix of website, software, automation, SEO, and ads support.</p>
-          
-          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="inline-block">
-            <Link
-              href="https://wa.me/917358847752"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group relative inline-flex items-center justify-center overflow-hidden rounded-full bg-gradient-to-r from-amber-400 to-amber-600 px-10 py-5 font-bold text-black shadow-[0_0_40px_rgba(245,158,11,0.3)] transition-all hover:shadow-[0_0_60px_rgba(245,158,11,0.5)]"
-            >
-              <span className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/60 to-white/0 translate-x-[-150%] skew-x-[-15deg] group-hover:animate-[shimmer_1.5s_infinite]" />
-              <span className="relative tracking-wide">Start Your Project</span>
-            </Link>
-          </motion.div>
+          <div className="lg:col-span-5 flex flex-col divide-y divide-white/[0.07] rounded-2xl border border-white/[0.09] bg-[#07080d]/50 backdrop-blur-sm overflow-hidden shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)]">
+            {testimonials.map((item, idx) => {
+              const isSelected = idx === active;
+              return (
+                <button
+                  key={item.name}
+                  type="button"
+                  onClick={() => setActive(idx)}
+                  className={`relative flex-1 flex items-center gap-4 px-6 py-5 text-left transition-all ${
+                    isSelected
+                      ? "bg-gradient-to-r from-[#ea580c]/20 via-[#ea580c]/[0.05] to-transparent"
+                      : "hover:bg-white/[0.03]"
+                  }`}
+                >
+                  {isSelected && (
+                    <span aria-hidden="true" className="absolute left-0 top-0 bottom-0 w-0.5 bg-[#f97316] shadow-[0_0_12px_#f97316]" />
+                  )}
+                  <div
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full font-brand text-xs font-bold transition-all ${
+                      isSelected ? "bg-[#ea580c] text-white shadow-[0_0_16px_rgba(234,88,12,0.35)]" : "bg-white/[0.06] text-zinc-300"
+                    }`}
+                  >
+                    {item.initials}
+                  </div>
+                  <div>
+                    <p className="font-brand text-sm font-bold text-white">{item.name}</p>
+                    <p className="text-xs text-zinc-400">{item.business}</p>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
-  )
+  );
 }

@@ -7,7 +7,7 @@ import SiteLayout from "../components/SiteLayout"
 export default function AiAutomationPage() {
   return (
     <SiteLayout>
-      <section className="px-6 pb-20 pt-36 lg:pb-24 lg:pt-48" aria-labelledby="article-heading">
+      <section className="px-6 pb-20 pt-16 lg:pb-24 lg:pt-20" aria-labelledby="article-heading">
         <div className="mx-auto max-w-4xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -16,7 +16,7 @@ export default function AiAutomationPage() {
           >
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 text-sm text-yellow-300 transition hover:text-white"
+              className="inline-flex items-center gap-2 text-sm text-[#fb923c] transition hover:text-white"
             >
               <FaArrowLeft className="text-xs" />
               Back to Blog
@@ -26,7 +26,7 @@ export default function AiAutomationPage() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-8 inline-block rounded-full border border-yellow-500/30 bg-yellow-500/10 px-5 py-2 text-sm font-semibold text-yellow-300 backdrop-blur-xl"
+            className="mb-8 inline-block rounded-full border border-[#ea580c]/40 bg-[#ea580c]/10 px-5 py-2 text-sm font-semibold text-[#fb923c] backdrop-blur-sm"
           >
             Artificial Intelligence &bull; August 10, 2026
           </motion.div>
@@ -39,7 +39,7 @@ export default function AiAutomationPage() {
             className="text-4xl font-extrabold leading-tight md:text-5xl lg:text-6xl text-white"
           >
             How AI Automations Can Save Your Business{" "}
-            <span className="bg-gradient-to-r from-yellow-400 via-amber-400 to-sky-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#ea580c] via-[#ea580c] to-[#141413] bg-clip-text text-transparent">
               Thousands of Hours
             </span>
           </motion.h1>
@@ -48,10 +48,10 @@ export default function AiAutomationPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
-            className="mt-12 max-w-none text-lg text-gray-300 space-y-8 leading-relaxed"
+            className="mt-12 max-w-none text-lg text-zinc-200 space-y-8 leading-relaxed"
           >
-            <p className="text-xl font-medium text-gray-200 border-l-4 border-amber-500 pl-4 py-2 bg-white/5 rounded-r-lg">
-              Imagine waking up to find that all your midnight customer inquiries were answered perfectly, appointments were scheduled, and data was logged into your CRM—all without human intervention. That is the sheer power of AI automation.
+            <p className="text-xl font-medium text-white border-l-4 border-[#ea580c]/40 pl-4 py-2 bg-[#07080d]/55 backdrop-blur-sm rounded-r-lg">
+              Imagine waking up to find that all your midnight customer inquiries were answered perfectly, appointments were scheduled, and data was logged into your CRM-all without human intervention. That is the sheer power of AI automation.
             </p>
 
             <p>
@@ -59,17 +59,17 @@ export default function AiAutomationPage() {
             </p>
 
             <h2 className="text-3xl font-bold text-white mt-12 mb-6 flex items-center gap-3">
-              <FaRobot className="text-amber-500" /> 1. Intelligent Chatbots for 24/7 Support
+              <FaRobot className="text-[#fb923c]" /> 1. Intelligent Chatbots for 24/7 Support
             </h2>
             <p>
               Gone are the days of frustrating "press 1 for sales" menus or making customers wait 24 hours for an email reply. Modern AI chatbots are trained specifically on your company's proprietary documents, pricing PDFs, and FAQs.
             </p>
             <p>
-              These are not the rigid "click a button" bots of 2015. Today's AI understands natural human language. If a customer messages your business WhatsApp at 2:00 AM asking, <em>"Do you have the blue variant in size 10, and do you deliver to Nagercoil?"</em>, the AI will instantly check your database, reserve the item, and reply politely—even in regional languages like Tamil. This guarantees you never lose a sale just because you were asleep.
+              These are not the rigid "click a button" bots of 2015. Today's AI understands natural human language. If a customer messages your business WhatsApp at 2:00 AM asking, <em>"Do you have the blue variant in size 10, and do you deliver to Nagercoil?"</em>, the AI will instantly check your database, reserve the item, and reply politely-even in regional languages like Tamil. This guarantees you never lose a sale just because you were asleep.
             </p>
 
             <h2 className="text-3xl font-bold text-white mt-12 mb-6 flex items-center gap-3">
-              <FaCogs className="text-amber-500" /> 2. Automated Data Entry & Invoicing
+              <FaCogs className="text-[#fb923c]" /> 2. Automated Data Entry & Invoicing
             </h2>
             <p>
               If your staff is manually typing out invoices, transferring data from emails into spreadsheets, or copy-pasting customer details from one software to another, you are bleeding money. Manual data entry is slow, expensive, and incredibly prone to human error.
@@ -79,7 +79,7 @@ export default function AiAutomationPage() {
             </p>
 
             <h2 className="text-3xl font-bold text-white mt-12 mb-6 flex items-center gap-3">
-              <FaDatabase className="text-amber-500" /> 3. Predictive Inventory & Sales Management
+              <FaDatabase className="text-[#fb923c]" /> 3. Predictive Inventory & Sales Management
             </h2>
             <p>
               For retail businesses, clinics, and restaurants, inventory management is a constant headache. Order too much, and goods spoil or take up shelf space. Order too little, and you lose revenue on out-of-stock items.
@@ -101,9 +101,9 @@ export default function AiAutomationPage() {
               Adopting AI is no longer a luxury; it is a necessity for survival. Businesses that automate their repetitive workflows can afford to offer better prices, faster service, and higher quality than those bogged down by manual labor. Don't let your business fall behind.
             </p>
 
-            <div className="mt-16 rounded-3xl border border-yellow-500/20 bg-gradient-to-br from-yellow-500/10 to-black p-8 md:p-12 shadow-2xl">
+            <div className="mt-16 rounded-3xl border border-[#ea580c]/40 bg-gradient-to-br from-yellow-500/10 to-black p-8 md:p-12 shadow-2xl">
               <h3 className="text-3xl font-bold text-white">Want to automate your workflows?</h3>
-              <p className="mt-4 text-gray-300 text-lg">
+              <p className="mt-4 text-zinc-200 text-lg">
                 SOFTGENZ specializes in integrating custom AI solutions for local businesses in Kanyakumari. From intelligent WhatsApp bots to custom data pipelines, we streamline operations and cut your overhead costs drastically.
               </p>
               <Link

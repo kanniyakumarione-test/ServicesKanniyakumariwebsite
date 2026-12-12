@@ -1,9 +1,10 @@
 "use client";
 import Link from 'next/link';
 import { useState, useRef, useEffect } from "react"
-import { motion } from "framer-motion"
-import SpecularButton from "./SpecularButton"
-import BorderGlow from "./BorderGlow"
+import { motion, AnimatePresence } from "framer-motion"
+import { FaWhatsapp, FaCheck } from "react-icons/fa"
+import HoldButton from "./HoldButton"
+import BriefPaperPreview from "./BriefPaperPreview"
 
 const initialForm = {
   name: "",
@@ -39,51 +40,52 @@ const CustomSelect = ({ options, value, onChange, name }) => {
   }, [])
 
   return (
-    <div className="relative" ref={selectRef}>
-      <div
-        className={`w-full cursor-pointer appearance-none rounded-2xl border bg-black/40 px-5 py-4 text-[15px] font-light outline-none transition-all ${
-          isOpen ? 'border-amber-500/50 bg-[#0a0a0a] text-white ring-1 ring-amber-500/50' : 'border-white/10 text-gray-200 hover:border-white/20 hover:bg-[#0a0a0a]'
-        }`}
-        onClick={() => setIsOpen(!isOpen)}
-      >
-        {value}
-        <div className={`pointer-events-none absolute inset-y-0 right-0 flex items-center px-5 text-gray-400 transition-transform duration-300 ${isOpen ? 'rotate-180 text-amber-500' : ''}`}>
-          <svg className="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" fillRule="evenodd"></path></svg>
-        </div>
-      </div>
-
-      {isOpen && (
-        <div className="absolute z-[100] mt-2 w-full overflow-hidden rounded-2xl border border-white/10 bg-[#0a0a0a] shadow-[0_10px_40px_rgba(0,0,0,0.8)] backdrop-blur-xl transition-all duration-200">
-          <div 
-            className="max-h-60 overflow-y-auto p-2 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
-            data-lenis-prevent="true"
-          >
-            {options.map((option) => (
-              <div
-                key={option}
-                className={`cursor-pointer rounded-xl px-4 py-3 text-[14px] transition-colors ${
-                  value === option 
-                    ? 'bg-amber-500/10 text-amber-500 font-medium' 
-                    : 'text-gray-300 hover:bg-white/5 hover:text-white'
-                }`}
-                onClick={() => {
-                  onChange({ target: { name, value: option } })
-                  setIsOpen(false)
-                }}
-              >
-                {option}
-              </div>
-            ))}
+      <div className="relative" ref={selectRef}>
+        <div
+          className={`w-full cursor-pointer appearance-none rounded-xl border bg-white/[0.03] px-4 py-3.5 text-sm outline-none transition-all ${
+            isOpen ? 'border-[#f97316] text-white ring-1 ring-[#f97316]/60' : 'border-white/[0.09] text-white hover:border-white/25'
+          }`}
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          {value}
+          <div className={`pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-zinc-400 transition-transform duration-200 ${isOpen ? 'rotate-180 text-[#fb923c]' : ''}`}>
+            <svg className="h-4 w-4 fill-current" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clipRule="evenodd" fillRule="evenodd"></path></svg>
           </div>
         </div>
-      )}
-    </div>
+
+        {isOpen && (
+          <div className="absolute z-[100] mt-2 w-full overflow-hidden rounded-xl border border-white/[0.12] bg-[#0a0c12]/95 backdrop-blur-sm shadow-2xl">
+            <div
+              className="max-h-60 overflow-y-auto p-1.5 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+              data-lenis-prevent="true"
+            >
+              {options.map((option) => (
+                <div
+                  key={option}
+                  className={`cursor-pointer rounded-lg px-3.5 py-2.5 text-sm transition-colors ${
+                    value === option
+                      ? 'bg-[#ea580c]/10 text-[#fb923c] font-semibold'
+                      : 'text-white hover:bg-[#0b0d14]'
+                  }`}
+                  onClick={() => {
+                    onChange({ target: { name, value: option } })
+                    setIsOpen(false)
+                  }}
+                >
+                  {option}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
   )
 }
 
 export default function ContactSection({ hideHeader = false }) {
   const [form, setForm] = useState(initialForm)
   const [status, setStatus] = useState({ type: "idle", text: "", referenceId: "" })
+  const [previewMode, setPreviewMode] = useState(false)
 
   const handleChange = ({ target }) => {
     setForm((current) => ({
@@ -110,8 +112,7 @@ export default function ContactSection({ hideHeader = false }) {
     )
   }
 
-  const handleSubmit = async (event) => {
-    event.preventDefault()
+  const submitToApi = async () => {
     setStatus({ type: "submitting", text: "", referenceId: "" })
 
     try {
@@ -122,135 +123,158 @@ export default function ContactSection({ hideHeader = false }) {
       })
       const data = await res.json()
       if (!res.ok || !data.ok) {
+        setPreviewMode(false)
         setStatus({ type: "error", text: data.error || "Please check your details and try again.", referenceId: "" })
         return
       }
       setStatus({ type: "success", text: data.message, referenceId: data.referenceId || "" })
       setForm(initialForm)
+      setTimeout(() => setPreviewMode(false), 1800)
     } catch {
+      setPreviewMode(false)
       setStatus({ type: "error", text: "Network error. You can also send your inquiry via WhatsApp.", referenceId: "" })
     }
   }
 
+  const handleSubmit = (event) => {
+    event.preventDefault()
+    setStatus({ type: "idle", text: "", referenceId: "" })
+    setPreviewMode(true)
+  }
+
   return (
-    <section id="contact-form" aria-labelledby="contact-form-heading" className="relative py-24">
-      <div className="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-[0.9fr_1.1fr]">
+    <section id="contact-form" aria-labelledby="contact-form-heading" className="bg-transparent py-20">
+      <div className="mx-auto grid max-w-7xl gap-8 px-6 lg:grid-cols-[0.9fr_1.1fr]">
         <motion.div
-          initial={{ opacity: 0, x: -24 }}
+          initial={{ opacity: 0, x: -20 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="group flex h-full flex-col"
+          transition={{ duration: 0.5 }}
+          className="flex h-full flex-col"
         >
-          <BorderGlow
-            className="flex h-full flex-col p-8 md:p-12 transition-transform duration-500 hover:-translate-y-2 cursor-default"
-            backgroundColor="#0a0a0a"
-            glowColor="38 92 50"
-            animated={true}
-            borderRadius={32}
-          >
-            {!hideHeader && (
-              <>
-                <p className="font-display text-[10px] md:text-xs font-bold uppercase tracking-[0.4em] text-amber-500/80 mb-6">Contact Form</p>
-                <h2 id="contact-form-heading" className="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight text-white">
-                  Tell Us About<br />
-                  <span className="font-editorial italic font-medium bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 bg-clip-text text-transparent mt-2 block tracking-normal">
-                    Your Project
-                  </span>
-                </h2>
-              </>
-            )}
-            <p className={hideHeader ? "font-light leading-relaxed text-gray-400" : "mt-8 text-[15px] font-light leading-relaxed text-gray-400"}>
-              Share a few details and we will turn your brief into a pre-filled project inquiry.
-              It opens directly in WhatsApp so you can send it in one tap.
-            </p>
-
-            <div className="relative z-10 mt-12 rounded-[2rem] border border-white/5 bg-white/[0.02] p-8 shadow-[inset_0_1px_1px_rgba(255,255,255,0.05)] transition-colors group-hover:bg-white/[0.04]">
-              <h3 className="font-display text-xl font-bold tracking-tight text-white group-hover:text-amber-100 transition-colors">Free Consultation</h3>
-              <p className="mt-3 text-[14px] font-light leading-relaxed text-gray-400">
-                Prefer to speak first? Book a free consultation call and get guidance on pricing,
-                timeline, features, and what package fits your business.
+          <div className="flex h-full flex-col justify-between rounded-2xl border border-white/[0.09] bg-[#07080d]/55 p-8 md:p-10 text-white backdrop-blur-sm shadow-[0_24px_70px_rgba(0,0,0,0.5),inset_0_1px_0_0_rgba(255,255,255,0.08)]">
+            <div>
+              {!hideHeader && (
+                <>
+                  <p className="font-brand text-[11px] font-bold uppercase tracking-[0.25em] text-[#fb923c] mb-3">08 · Project Brief</p>
+                  <h2 id="contact-form-heading" className="font-brand text-3xl md:text-5xl font-extrabold leading-tight tracking-tight text-white">
+                    Tell Us About{" "}
+                    <span className="font-editorial font-normal italic text-[#f97316] block mt-1">
+                      Your Project.
+                    </span>
+                  </h2>
+                </>
+              )}
+              <p className={hideHeader ? "leading-relaxed text-zinc-400 text-sm md:text-base" : "mt-5 text-sm md:text-base leading-relaxed text-zinc-400"}>
+                Submit your project brief directly to our engineering team - or send it via WhatsApp in one tap.
               </p>
-              <div className="mt-8 flex flex-wrap gap-4">
-                <Link href="tel:+917358847752">
-                  <SpecularButton 
-                    baseColor="#f59e0b" 
-                    lineColor="#ffffff" 
-                    className="bg-amber-500 text-black font-bold tracking-wide"
-                  >
-                    Book Free Call
-                  </SpecularButton>
+
+              <div className="mt-8 space-y-3 border-t border-white/10 pt-6">
+                {[
+                  { step: "01", text: "Instant reference ID & email confirmation" },
+                  { step: "02", text: "Architecture & scope review within 1 business day" },
+                  { step: "03", text: "Clear milestone plan & transparent pricing" },
+                ].map((item) => (
+                  <div key={item.step} className="flex items-center gap-3 text-sm text-zinc-300">
+                    <span className="font-mono text-xs font-bold text-[#fb923c]">{item.step}</span>
+                    <span>{item.text}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-8 rounded-xl border border-white/[0.08] bg-white/[0.03] p-6">
+              <h3 className="font-brand text-base font-bold text-white">Direct Engineering Call</h3>
+              <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-zinc-400">
+                Prefer to speak first? Book a call for guidance on architecture, timeline, and scope.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link
+                  href="tel:+917358847752"
+                  className="rounded-full bg-[#ea580c] px-6 py-2.5 font-brand text-xs font-bold uppercase tracking-wider text-white hover:bg-[#f97316] transition-colors"
+                >
+                  Book Free Call
                 </Link>
-                <Link href="mailto:softgenzservices@gmail.com">
-                  <SpecularButton 
-                    baseColor="#262626" 
-                    lineColor="#fbbf24" 
-                    className="bg-white/5 text-white font-medium"
-                  >
-                    Send Email
-                  </SpecularButton>
+                <Link
+                  href="mailto:softgenzservices@gmail.com"
+                  className="rounded-full border border-white/20 px-6 py-2.5 font-brand text-xs font-semibold uppercase tracking-wider text-white hover:border-[#f97316] transition-colors"
+                >
+                  Send Email
                 </Link>
               </div>
             </div>
-          </BorderGlow>
+          </div>
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, x: 24 }}
+          initial={{ opacity: 0, x: 20 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="group flex h-full flex-col"
+          transition={{ duration: 0.5 }}
+          className="flex h-full flex-col"
         >
-          <BorderGlow
-            className="flex h-full flex-col p-8 md:p-12 transition-transform duration-500 hover:-translate-y-2 cursor-default"
-            backgroundColor="#0a0a0a"
-            glowColor="38 92 50"
-            animated={true}
-            borderRadius={32}
-          >
-            <form onSubmit={handleSubmit} className="flex h-full flex-col relative z-10">
-              <div className="grid gap-8 md:grid-cols-2">
+          <div className="flex h-full flex-col rounded-2xl border border-white/[0.09] bg-[#07080d]/55 p-8 md:p-10 backdrop-blur-sm shadow-[0_24px_70px_rgba(0,0,0,0.5),inset_0_1px_0_0_rgba(255,255,255,0.08)]">
+            <AnimatePresence mode="wait">
+              {previewMode ? (
+                <BriefPaperPreview
+                  key="paper-preview"
+                  form={form}
+                  isSubmitting={status.type === "submitting"}
+                  isSent={status.type === "success"}
+                  onDispatch={submitToApi}
+                  onBack={() => setPreviewMode(false)}
+                />
+              ) : (
+            <motion.form
+              key="brief-form"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.2 }}
+              onSubmit={handleSubmit}
+              className="flex h-full flex-col relative z-10"
+            >
+              <div className="grid gap-6 md:grid-cols-2">
                 <label className="block">
-                  <span className="mb-3 block font-display text-[11px] font-bold uppercase tracking-[0.15em] text-gray-400 transition-colors group-hover:text-amber-500/70">Name</span>
+                  <span className="mb-2 block text-[11px] font-bold uppercase tracking-[0.15em] text-zinc-400">Name</span>
                   <input
                     required
                     type="text"
                     name="name"
                     value={form.name}
                     onChange={handleChange}
-                    className="w-full rounded-2xl border border-white/10 bg-black/40 px-5 py-4 text-[15px] font-light text-gray-200 outline-none transition-all placeholder:text-gray-600 focus:border-amber-500/50 focus:bg-[#0a0a0a] focus:ring-1 focus:ring-amber-500/50"
+                    className="w-full rounded-xl border border-white/[0.09] bg-white/[0.03] px-4 py-3.5 text-sm text-white outline-none transition-all placeholder:text-zinc-500 focus:border-[#f97316] focus:bg-white/[0.05] focus:ring-1 focus:ring-[#f97316]/60"
                     placeholder="Your name"
                   />
                 </label>
 
                 <label className="block">
-                  <span className="mb-3 block font-display text-[11px] font-bold uppercase tracking-[0.15em] text-gray-400 transition-colors group-hover:text-amber-500/70">Phone</span>
+                  <span className="mb-2 block text-[11px] font-bold uppercase tracking-[0.15em] text-zinc-400">Phone</span>
                   <input
                     required
                     type="tel"
                     name="phone"
                     value={form.phone}
                     onChange={handleChange}
-                    className="w-full rounded-2xl border border-white/10 bg-black/40 px-5 py-4 text-[15px] font-light text-gray-200 outline-none transition-all placeholder:text-gray-600 focus:border-amber-500/50 focus:bg-[#0a0a0a] focus:ring-1 focus:ring-amber-500/50"
+                    className="w-full rounded-xl border border-white/[0.09] bg-white/[0.03] px-4 py-3.5 text-sm text-white outline-none transition-all placeholder:text-zinc-500 focus:border-[#f97316] focus:bg-white/[0.05] focus:ring-1 focus:ring-[#f97316]/60"
                     placeholder="+91 98765 43210"
                   />
                 </label>
 
                 <label className="block md:col-span-2">
-                  <span className="mb-3 block font-display text-[11px] font-bold uppercase tracking-[0.15em] text-gray-400 transition-colors group-hover:text-amber-500/70">Work Email</span>
+                  <span className="mb-2 block text-[11px] font-bold uppercase tracking-[0.15em] text-zinc-400">Work Email</span>
                   <input
                     type="email"
                     name="email"
                     value={form.email}
                     onChange={handleChange}
-                    className="w-full rounded-2xl border border-white/10 bg-black/40 px-5 py-4 text-[15px] font-light text-gray-200 outline-none transition-all placeholder:text-gray-600 focus:border-amber-500/50 focus:bg-[#0a0a0a] focus:ring-1 focus:ring-amber-500/50"
+                    className="w-full rounded-xl border border-white/[0.09] bg-white/[0.03] px-4 py-3.5 text-sm text-white outline-none transition-all placeholder:text-zinc-500 focus:border-[#f97316] focus:bg-white/[0.05] focus:ring-1 focus:ring-[#f97316]/60"
                     placeholder="you@company.com"
                   />
                 </label>
 
                 <label className="block relative z-50">
-                  <span className="mb-3 block font-display text-[11px] font-bold uppercase tracking-[0.15em] text-gray-400 transition-colors group-hover:text-amber-500/70">Service</span>
+                  <span className="mb-2 block text-[11px] font-bold uppercase tracking-[0.15em] text-zinc-400">Service</span>
                   <CustomSelect 
                     name="service" 
                     value={form.service} 
@@ -260,7 +284,7 @@ export default function ContactSection({ hideHeader = false }) {
                 </label>
 
                 <label className="block relative z-40">
-                  <span className="mb-3 block font-display text-[11px] font-bold uppercase tracking-[0.15em] text-gray-400 transition-colors group-hover:text-amber-500/70">Budget</span>
+                  <span className="mb-2 block text-[11px] font-bold uppercase tracking-[0.15em] text-zinc-400">Budget</span>
                   <CustomSelect 
                     name="budget" 
                     value={form.budget} 
@@ -270,54 +294,62 @@ export default function ContactSection({ hideHeader = false }) {
                 </label>
               </div>
 
-              <label className="mt-8 block">
-                <span className="mb-3 block font-display text-[11px] font-bold uppercase tracking-[0.15em] text-gray-400 transition-colors group-hover:text-amber-500/70">Message</span>
+              <label className="mt-6 block">
+                <span className="mb-2 block text-[11px] font-bold uppercase tracking-[0.15em] text-zinc-400">Message</span>
                 <textarea
                   required
                   name="message"
                   value={form.message}
                   onChange={handleChange}
                   rows="4"
-                  className="w-full resize-none rounded-2xl border border-white/10 bg-black/40 px-5 py-4 text-[15px] font-light text-gray-200 outline-none transition-all placeholder:text-gray-600 focus:border-amber-500/50 focus:bg-[#0a0a0a] focus:ring-1 focus:ring-amber-500/50"
+                  className="w-full resize-none rounded-xl border border-white/[0.09] bg-white/[0.03] px-4 py-3.5 text-sm text-white outline-none transition-all placeholder:text-zinc-500 focus:border-[#f97316] focus:bg-white/[0.05] focus:ring-1 focus:ring-[#f97316]/60"
                   placeholder="Tell us about your business, timeline, and what you need."
                 />
               </label>
 
               {status.type === "success" && (
-                <div className="mt-6 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-4 text-sm text-emerald-200">
+                <div className="mt-6 rounded-xl border border-emerald-500/35 bg-emerald-500/10 px-5 py-4 text-sm text-emerald-300">
                   <p className="font-semibold">{status.text}</p>
                   {status.referenceId && (
-                    <p className="mt-1 text-xs text-emerald-300/80">Reference ID: {status.referenceId}</p>
+                    <p className="mt-1 text-xs text-emerald-400">Reference ID: {status.referenceId}</p>
                   )}
                 </div>
               )}
               {status.type === "error" && (
-                <div className="mt-6 rounded-2xl border border-red-500/30 bg-red-500/10 px-5 py-4 text-sm text-red-200">
+                <div className="mt-6 rounded-xl border border-red-500/35 bg-red-500/10 px-5 py-4 text-sm text-red-300">
                   {status.text}
                 </div>
               )}
 
-              <div className="mt-8 pt-4 flex flex-col sm:flex-row gap-3">
-                <SpecularButton 
-                  className="flex-1 bg-amber-500 text-black font-bold tracking-wide"
-                  baseColor="#f59e0b" 
-                  lineColor="#ffffff" 
-                  as="button"
+              <div className="mt-8 pt-4 flex flex-col sm:flex-row sm:items-center gap-3">
+                <button
                   type="submit"
                   disabled={status.type === "submitting"}
+                  className="flex-1 rounded-full bg-[#ea580c] px-6 py-4 text-xs font-bold uppercase tracking-widest text-white shadow-[0_0_24px_rgba(234,88,12,0.3)] hover:bg-[#f97316] transition-colors disabled:opacity-60"
                 >
-                  {status.type === "submitting" ? "Sending..." : "Send Project Inquiry"}
-                </SpecularButton>
-                <button
-                  type="button"
-                  onClick={openWhatsApp}
-                  className="rounded-[18px] border border-white/15 bg-white/5 px-6 py-4 text-sm font-medium text-white hover:border-amber-500/40 hover:text-amber-400 transition-colors"
-                >
-                  Send via WhatsApp
+                  Preview &amp; Send Inquiry
                 </button>
+                <HoldButton
+                  icon={<FaWhatsapp className="text-sm text-[#fb923c]" />}
+                  doneIcon={<FaCheck className="text-xs" />}
+                  doneLabel="Opening..."
+                  backgroundColor="#14161f"
+                  fillColor="#ea580c"
+                  textColor="#ffffff"
+                  fillTextColor="#ffffff"
+                  size="lg"
+                  radius={999}
+                  holdTime={1000}
+                  onHold={openWhatsApp}
+                  className="text-xs font-bold uppercase tracking-wider"
+                >
+                  Hold for WhatsApp
+                </HoldButton>
               </div>
-            </form>
-          </BorderGlow>
+            </motion.form>
+              )}
+            </AnimatePresence>
+          </div>
         </motion.div>
       </div>
     </section>

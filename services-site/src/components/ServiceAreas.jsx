@@ -1,119 +1,137 @@
 "use client";
-import Link from 'next/link';
-import { motion } from "framer-motion"
-import { FaGlobe, FaWhatsapp } from "react-icons/fa"
+import { useState } from "react";
+import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
+import { FaWhatsapp, FaGlobe } from "react-icons/fa";
 
-const regions = [
-  "India", "United Kingdom", "United States", "Australia",
-  "Canada", "UAE", "Singapore", "Europe", "Southeast Asia",
-]
+const REGIONS = [
+  { name: "India", zone: "IST (UTC+5:30)", focus: "Nagercoil HQ · Direct On-Site & Remote" },
+  { name: "United Kingdom", zone: "GMT / BST", focus: "Overlapping afternoon engineering sprints" },
+  { name: "United States", zone: "EST / PST", focus: "Async-first delivery & morning handoffs" },
+  { name: "Australia", zone: "AEST (UTC+10)", focus: "Same-day business hours collaboration" },
+  { name: "Canada", zone: "EST / PST", focus: "Dedicated Slack/WhatsApp sprint updates" },
+  { name: "UAE", zone: "GST (UTC+4)", focus: "Near-identical timezone real-time support" },
+  { name: "Singapore", zone: "SGT (UTC+8)", focus: "Full business-day overlap & fast turnaround" },
+  { name: "Europe", zone: "CET / CEST", focus: "GDPR-aligned platforms & overlapping sprints" },
+  { name: "Southeast Asia", zone: "ICT / SGT", focus: "Regional e-commerce & automation systems" },
+];
 
 const highlights = [
-  { label: "Remote-First", desc: "We work fully remotely — no geographic limits on collaboration or delivery." },
-  { label: "Async Friendly", desc: "Comfortable with async workflows, time-zone gaps, and international client timelines." },
-  { label: "Global Standards", desc: "WCAG accessibility, schema markup, Core Web Vitals — production-grade across all markets." },
-]
+  { label: "Remote-First Delivery", desc: "Zero geographic limits on engineering collaboration, sprint demos, or cloud deployment." },
+  { label: "Async & Timezone Aligned", desc: "Structured documentation, clear updates, and overlapping support hours." },
+  { label: "Global Production Standards", desc: "WCAG accessibility, Schema.org markup, and Core Web Vitals optimization across all markets." },
+];
 
 export default function ServiceAreas() {
+  const [selected, setSelected] = useState(0);
+  const current = REGIONS[selected];
+
   return (
-    <section id="service-areas" aria-labelledby="service-areas-heading" className="relative py-32">
-      <div className="mx-auto max-w-7xl px-4 md:px-6">
-        <div className="relative overflow-hidden rounded-[2.5rem] md:rounded-[4rem] border border-white/[0.05] bg-[#050505] shadow-2xl">
-          
-          {/* Background Ambient Effects - Concentric Global Rings */}
-          <div className="pointer-events-none absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/3">
-            <div className="absolute inset-0 rounded-full bg-amber-500/5 blur-[100px]" />
-            <div className="flex h-[800px] w-[800px] items-center justify-center rounded-full border border-white/[0.03]">
-              <div className="flex h-[600px] w-[600px] items-center justify-center rounded-full border border-white/[0.05]">
-                <div className="flex h-[400px] w-[400px] items-center justify-center rounded-full border border-amber-500/10 shadow-[0_0_100px_rgba(245,158,11,0.05)]">
-                  <div className="flex h-[200px] w-[200px] items-center justify-center rounded-full border border-amber-500/20 bg-amber-500/5 backdrop-blur-md">
-                    <FaGlobe className="text-6xl text-amber-500/30" />
-                  </div>
-                </div>
-              </div>
+    <section id="service-areas" aria-labelledby="service-areas-heading" className="bg-transparent text-white py-20 border-b border-white/10">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-6 rounded-2xl border border-white/[0.08] bg-[#07080d]/55 p-6 sm:p-8 backdrop-blur-sm shadow-[0_20px_60px_rgba(0,0,0,0.45),inset_0_1px_0_0_rgba(255,255,255,0.07)]">
+            <p className="font-brand text-[11px] font-bold uppercase tracking-[0.25em] text-[#fb923c] mb-3">
+              07 · Global Footprint
+            </p>
+            <h2 id="service-areas-heading" className="font-brand text-3xl md:text-5xl font-extrabold leading-tight text-white">
+              Based in India.{" "}
+              <span className="block font-editorial font-normal italic text-[#f97316] mt-1">
+                Delivering Worldwide.
+              </span>
+            </h2>
+            <p className="mt-5 max-w-lg text-sm md:text-base leading-relaxed text-zinc-300">
+              Select a region to see how our engineering team collaborates across timezones.
+            </p>
+
+            <div className="mt-7 flex flex-wrap gap-2">
+              {REGIONS.map((region, idx) => {
+                const active = idx === selected;
+                return (
+                  <button
+                    key={region.name}
+                    type="button"
+                    onClick={() => setSelected(idx)}
+                    className={`rounded-full border px-4 py-2 font-brand text-xs font-semibold backdrop-blur-sm transition-all ${
+                      active
+                        ? "border-[#f97316] bg-[#ea580c] text-white shadow-[0_0_24px_rgba(234,88,12,0.35)]"
+                        : "border-white/[0.08] bg-white/[0.03] text-zinc-300 hover:border-[#f97316]/50 hover:text-white"
+                    }`}
+                  >
+                    {region.name}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="mt-8">
+              <Link
+                href="https://wa.me/917358847752"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 rounded-full bg-[#ea580c] px-7 py-3.5 font-brand text-xs font-bold uppercase tracking-wider text-white hover:bg-[#f97316] transition-colors"
+              >
+                <FaWhatsapp className="text-base" />
+                <span>Start a Project Today</span>
+              </Link>
             </div>
           </div>
 
-          <div className="relative z-10 grid gap-16 p-8 py-16 md:p-20 lg:grid-cols-2">
-            
-            {/* Left Content - Typography */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
-              className="flex flex-col justify-center"
-            >
-              <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-amber-500/20 bg-amber-500/5 px-5 py-2 text-amber-500">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75"></span>
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-amber-500"></span>
-                </span>
-                <span className="font-display text-[11px] font-bold uppercase tracking-[0.2em]">Global Reach</span>
-              </div>
-
-              <h2 id="service-areas-heading" className="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight text-white">
-                Based in India.<br />
-                <span className="font-editorial italic font-medium bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 bg-clip-text text-transparent mt-2 block tracking-normal">
-                  Delivering Worldwide.
-                </span>
-              </h2>
-
-              <p className="mt-8 max-w-lg text-[15px] font-light leading-relaxed text-gray-400">
-                From solo founders to multi-location enterprises — we deliver websites, software, automation, and SEO fully remotely with absolutely no limits on where you operate.
-              </p>
-
-              <div className="mt-12">
-                <p className="mb-6 font-display text-[11px] font-bold uppercase tracking-[0.2em] text-gray-500">Regions We Currently Serve</p>
-                <div className="flex flex-wrap gap-2 md:gap-3">
-                  {regions.map((region) => (
-                    <span
-                      key={region}
-                      className="rounded-full bg-white/[0.03] px-5 py-2 text-[13px] font-medium tracking-wide text-gray-300 transition-colors hover:bg-white/[0.08] hover:text-white"
-                    >
-                      {region}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-12">
-                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="inline-block">
-                  <Link
-                    href="https://wa.me/917358847752"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group relative inline-flex items-center gap-3 overflow-hidden rounded-full bg-white px-8 py-4 font-bold text-black shadow-lg transition-all hover:bg-gray-100"
-                  >
-                    <span className="absolute inset-0 bg-gradient-to-r from-white/0 via-amber-500/20 to-white/0 translate-x-[-150%] skew-x-[-15deg] group-hover:animate-[shimmer_1.5s_infinite]" />
-                    <FaWhatsapp className="relative z-10 text-xl text-green-600" />
-                    <span className="relative z-10 tracking-wide">Start a Project Today</span>
-                  </Link>
-                </motion.div>
-              </div>
-            </motion.div>
-
-            {/* Right Content - Features */}
-            <div className="flex flex-col justify-center gap-6 border-t border-white/5 pt-16 lg:border-l lg:border-t-0 lg:pl-16 lg:pt-0">
-              {highlights.map((item, index) => (
-                <motion.div
-                  key={item.label}
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.15, duration: 0.6 }}
-                  className="group relative overflow-hidden rounded-[2rem] border border-white/5 bg-white/[0.02] p-8 transition-all hover:bg-white/[0.04]"
-                >
-                  <div className="absolute left-0 top-0 h-full w-[2px] bg-gradient-to-b from-amber-500/0 via-amber-500 to-amber-500/0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                  <h3 className="font-display text-xl font-bold tracking-tight text-white transition-colors group-hover:text-amber-400">{item.label}</h3>
-                  <p className="mt-3 text-[15px] font-light leading-relaxed text-gray-400">{item.desc}</p>
-                </motion.div>
-              ))}
+          <div className="lg:col-span-6 space-y-4">
+            {/* Global Network Visual */}
+            <div className="relative aspect-[16/8] w-full overflow-hidden rounded-2xl border border-white/[0.09] bg-[#07080d]/55 shadow-[0_20px_60px_rgba(0,0,0,0.45)]">
+              <img
+                src="/images/site/global-network.jpg"
+                alt="Global remote engineering network connecting India worldwide"
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07080d]/85 via-transparent to-transparent" />
             </div>
 
+            {/* Active Region Telemetry Panel */}
+            <div className="rounded-2xl border border-white/[0.09] border-l-2 border-l-[#f97316] bg-[#07080d]/55 p-6 backdrop-blur-sm shadow-[0_20px_60px_rgba(0,0,0,0.45),inset_0_1px_0_0_rgba(255,255,255,0.08)] transition-all duration-300 hover:border-[#f97316]/45">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={current.name}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="inline-flex items-center gap-2 font-brand text-xs font-bold uppercase tracking-wider text-[#fb923c]">
+                      <FaGlobe /> {current.name}
+                    </span>
+                    <span className="rounded-full bg-white/[0.04] px-3 py-1 font-mono text-[11px] text-zinc-300 border border-white/[0.08]">
+                      {current.zone}
+                    </span>
+                  </div>
+                  <p className="text-sm font-medium text-white">{current.focus}</p>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            {/* Divided Protocol Ledger */}
+            <div className="divide-y divide-white/[0.07] rounded-2xl border border-white/[0.09] bg-[#07080d]/45 backdrop-blur-sm overflow-hidden shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)]">
+              {highlights.map((item, idx) => (
+                <div
+                  key={item.label}
+                  className="p-5 hover:bg-white/[0.03] transition-colors flex items-start gap-4"
+                >
+                  <span className="font-editorial italic text-base text-[#fb923c] mt-0.5">
+                    0{idx + 1}
+                  </span>
+                  <div>
+                    <h3 className="font-brand text-base font-bold text-white">{item.label}</h3>
+                    <p className="mt-1 text-xs sm:text-sm leading-relaxed text-zinc-400">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
     </section>
-  )
+  );
 }

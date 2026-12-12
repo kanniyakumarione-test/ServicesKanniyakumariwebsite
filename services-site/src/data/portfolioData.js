@@ -21,7 +21,7 @@ export const portfolioCaseStudies = [
     clientSector: "Travel & Tourism",
     metric: "Launched in 5 days",
     metricSub: "fully campaign-ready",
-    result: "A complete digital setup — landing pages, inquiry flow, and campaign assets — delivered in under a week.",
+    result: "A complete digital setup - landing pages, inquiry flow, and campaign assets - delivered in under a week.",
     details:
       "The project needed speed without sacrificing quality. We delivered multi-section landing pages, WhatsApp inquiry integration, and pre-designed ad creatives ready for Meta Ads from day one.",
     outcome: "Focus: Fast launch with campaign support",

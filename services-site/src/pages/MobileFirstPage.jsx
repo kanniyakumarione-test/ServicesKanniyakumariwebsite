@@ -7,7 +7,7 @@ import SiteLayout from "../components/SiteLayout"
 export default function MobileFirstPage() {
   return (
     <SiteLayout>
-      <section className="px-6 pb-20 pt-36 lg:pb-24 lg:pt-48" aria-labelledby="article-heading">
+      <section className="px-6 pb-20 pt-16 lg:pb-24 lg:pt-20" aria-labelledby="article-heading">
         <div className="mx-auto max-w-4xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -16,7 +16,7 @@ export default function MobileFirstPage() {
           >
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 text-sm text-yellow-300 transition hover:text-white"
+              className="inline-flex items-center gap-2 text-sm text-[#fb923c] transition hover:text-white"
             >
               <FaArrowLeft className="text-xs" />
               Back to Blog
@@ -26,7 +26,7 @@ export default function MobileFirstPage() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-8 inline-block rounded-full border border-yellow-500/30 bg-yellow-500/10 px-5 py-2 text-sm font-semibold text-yellow-300 backdrop-blur-xl"
+            className="mb-8 inline-block rounded-full border border-[#ea580c]/40 bg-[#ea580c]/10 px-5 py-2 text-sm font-semibold text-[#fb923c] backdrop-blur-sm"
           >
             Web Development &bull; August 20, 2026
           </motion.div>
@@ -39,7 +39,7 @@ export default function MobileFirstPage() {
             className="text-4xl font-extrabold leading-tight md:text-5xl lg:text-6xl text-white"
           >
             Why Your Local Business Needs a{" "}
-            <span className="bg-gradient-to-r from-yellow-400 via-amber-400 to-sky-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#ea580c] via-[#ea580c] to-[#141413] bg-clip-text text-transparent">
               Mobile-First Website
             </span>{" "}
             in 2026
@@ -49,9 +49,9 @@ export default function MobileFirstPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
-            className="mt-12 max-w-none text-lg text-gray-300 space-y-8 leading-relaxed"
+            className="mt-12 max-w-none text-lg text-zinc-200 space-y-8 leading-relaxed"
           >
-            <p className="text-xl font-medium text-gray-200 border-l-4 border-amber-500 pl-4 py-2 bg-white/5 rounded-r-lg">
+            <p className="text-xl font-medium text-white border-l-4 border-[#ea580c]/40 pl-4 py-2 bg-[#07080d]/55 backdrop-blur-sm rounded-r-lg">
               Did you know that over 80% of local searches in Nagercoil, Kanyakumari, and surrounding districts are performed on mobile phones? If your website requires zooming, pinching, or waiting 10 seconds to load on a 4G connection, you are handing your customers directly to your competitors.
             </p>
 
@@ -60,12 +60,12 @@ export default function MobileFirstPage() {
             </p>
 
             <h2 className="text-3xl font-bold text-white mt-12 mb-6 flex items-center gap-3">
-              <FaMobileAlt className="text-amber-500" /> What Exactly is Mobile-First Design?
+              <FaMobileAlt className="text-[#fb923c]" /> What Exactly is Mobile-First Design?
             </h2>
             <p>
-              Mobile-first design is a philosophy where the website is physically built, coded, and structured for the smallest screen (a smartphone) first. Once the mobile experience is perfected—ensuring massive, easily tappable buttons, instantly readable text, and lightning-fast load times—the design is then scaled up to fit tablets and desktop monitors.
+              Mobile-first design is a philosophy where the website is physically built, coded, and structured for the smallest screen (a smartphone) first. Once the mobile experience is perfected-ensuring massive, easily tappable buttons, instantly readable text, and lightning-fast load times-the design is then scaled up to fit tablets and desktop monitors.
             </p>
-            <ul className="space-y-4 my-6 bg-black/40 p-6 rounded-2xl border border-white/5">
+            <ul className="space-y-4 my-6 bg-black/40 p-6 rounded-2xl border border-white/10">
               <li className="flex items-start gap-3">
                 <FaCheckCircle className="text-green-400 mt-1 shrink-0" />
                 <span><strong>Thumb-Friendly Navigation:</strong> Menus and contact buttons are placed within easy reach of a user's thumb (usually at the bottom of the screen).</span>
@@ -89,7 +89,7 @@ export default function MobileFirstPage() {
             </p>
 
             <h2 className="text-3xl font-bold text-white mt-12 mb-6 flex items-center gap-3">
-              <FaChartLine className="text-amber-500" /> Speed Translates Directly to Revenue
+              <FaChartLine className="text-[#fb923c]" /> Speed Translates Directly to Revenue
             </h2>
             <p>
               Consider a tourist visiting Kanyakumari. They are standing on the street, searching for "best seafood restaurant near me" or "local taxi service." They click the first link. If that website takes more than 3 seconds to load, <strong>53% of users will immediately hit the back button</strong>. 
@@ -105,12 +105,12 @@ export default function MobileFirstPage() {
 
             <h2 className="text-3xl font-bold text-white mt-12 mb-6">Conclusion: Stop Losing Customers to Bad Design</h2>
             <p>
-              Your website is often the first impression a customer has of your business. If it looks broken on their phone, they will assume your actual business is similarly outdated. Investing in a true mobile-first digital presence is not an expense—it is the highest ROI marketing engine your business can deploy.
+              Your website is often the first impression a customer has of your business. If it looks broken on their phone, they will assume your actual business is similarly outdated. Investing in a true mobile-first digital presence is not an expense-it is the highest ROI marketing engine your business can deploy.
             </p>
 
-            <div className="mt-16 rounded-3xl border border-yellow-500/20 bg-gradient-to-br from-yellow-500/10 to-black p-8 md:p-12 shadow-2xl">
+            <div className="mt-16 rounded-3xl border border-[#ea580c]/40 bg-gradient-to-br from-yellow-500/10 to-black p-8 md:p-12 shadow-2xl">
               <h3 className="text-3xl font-bold text-white">Is your website actually mobile-ready?</h3>
-              <p className="mt-4 text-gray-300 text-lg">
+              <p className="mt-4 text-zinc-200 text-lg">
                 Don't guess. SOFTGENZ specializes in lightning-fast, highly-optimized mobile-first web applications designed specifically to dominate local search rankings in Kanyakumari. 
               </p>
               <Link

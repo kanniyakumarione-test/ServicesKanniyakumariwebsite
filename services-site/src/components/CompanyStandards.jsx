@@ -1,5 +1,6 @@
 "use client";
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { FaShieldAlt, FaLayerGroup, FaCheckCircle, FaClock } from "react-icons/fa";
 
 const pillars = [
@@ -7,109 +8,148 @@ const pillars = [
     step: "01",
     icon: <FaLayerGroup />,
     title: "Architecture & Discovery",
-    desc: "Technical scoping, system architecture, and clear milestone roadmaps before a single line of production code is written.",
+    desc: "Technical scoping, data modeling, and milestone roadmaps before production code begins.",
+    checklist: ["System & database blueprint", "Fixed milestone schedule", "Clear scope sign-off"],
   },
   {
     step: "02",
     icon: <FaShieldAlt />,
     title: "Security & IP Ownership",
-    desc: "Full source code and intellectual property transfer, NDA-ready engagements, and role-based access controls built in.",
+    desc: "100% source code transfer, NDA-ready engagements, and strict access controls.",
+    checklist: ["Full repository & IP transfer", "NDA protection available", "Role-based access & HTTPS"],
   },
   {
     step: "03",
     icon: <FaCheckCircle />,
-    title: "QA & Production Readiness",
-    desc: "Automated linting, performance optimization, responsive testing, and zero-downtime cloud deployments.",
+    title: "QA & Edge Deployment",
+    desc: "Automated checks, responsive verification, and zero-downtime cloud releases.",
+    checklist: ["Mobile & desktop QA", "Core Web Vitals tuning", "Zero-downtime deployment"],
   },
   {
     step: "04",
     icon: <FaClock />,
     title: "SLA & Lifecycle Support",
-    desc: "Post-launch monitoring, iterative feature releases, and dedicated engineering support for growing operations.",
+    desc: "Continuous monitoring, performance tuning, and dedicated engineering support.",
+    checklist: ["Uptime & error monitoring", "Dedicated technical lead", "Iterative feature releases"],
   },
 ];
 
-const commitments = [
-  "100% Client IP Ownership",
-  "NDA-Protected Engagements",
-  "Dedicated Account Lead",
-  "Transparent Milestone Billing",
-  "Global Timezone Coverage",
-];
-
 export default function CompanyStandards() {
-  return (
-    <section id="company-standards" aria-labelledby="standards-heading" className="relative py-24">
-      <div className="mx-auto max-w-7xl px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mx-auto mb-16 max-w-3xl text-center"
-        >
-          <p className="font-display text-[10px] md:text-xs font-bold uppercase tracking-[0.4em] text-amber-500/80 mb-5">
-            How SOFTGENZ Operates
-          </p>
-          <h2 id="standards-heading" className="font-display text-4xl md:text-5xl font-bold leading-[1.1] tracking-tight text-white">
-            Enterprise Standards &amp;
-            <span className="font-editorial italic font-medium bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 bg-clip-text text-transparent mt-2 block tracking-normal">
-              Delivery Governance
-            </span>
-          </h2>
-          <p className="mt-6 text-sm md:text-base font-light leading-relaxed text-gray-400">
-            We operate as a structured software and technology company — combining disciplined engineering workflows, security-first architecture, and accountable delivery.
-          </p>
-        </motion.div>
+  const [phase, setPhase] = useState(0);
+  const current = pillars[phase];
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {pillars.map((item, idx) => (
-            <motion.div
-              key={item.step}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: idx * 0.08, duration: 0.5 }}
-              className="group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-[#0a0a0a]/85 p-8 backdrop-blur-sm transition-all duration-300 hover:border-amber-500/35 hover:-translate-y-1"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-6">
-                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-xl border border-white/10 bg-black/60 text-lg text-amber-500 group-hover:border-amber-500/40 group-hover:bg-amber-500/10 transition-colors">
-                    {item.icon}
-                  </div>
-                  <span className="font-display text-xs font-bold tracking-[0.25em] text-white/25 group-hover:text-amber-500/60 transition-colors">
-                    {item.step}
-                  </span>
-                </div>
-                <h3 className="font-display text-lg font-bold text-white mb-3 group-hover:text-amber-400 transition-colors">
-                  {item.title}
-                </h3>
-                <p className="text-sm font-light leading-relaxed text-gray-400">
-                  {item.desc}
-                </p>
-              </div>
-            </motion.div>
-          ))}
+  return (
+    <section id="company-standards" aria-labelledby="standards-heading" className="bg-transparent text-white py-20 border-b border-white/10">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="mb-10 rounded-2xl border border-white/[0.08] bg-[#07080d]/55 p-6 sm:p-8 backdrop-blur-sm shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <p className="font-brand text-[11px] font-bold uppercase tracking-[0.25em] text-[#fb923c] mb-3">
+              04 · Delivery Governance
+            </p>
+            <h2 id="standards-heading" className="font-brand text-3xl md:text-5xl font-extrabold tracking-tight text-white">
+              Enterprise Standards &amp;{" "}
+              <span className="font-editorial font-normal italic text-[#f97316]">
+                Accountability.
+              </span>
+            </h2>
+          </div>
+          <p className="text-sm text-zinc-300 max-w-sm">
+            Click any phase below to inspect how every SOFTGENZ build moves from discovery to long-term support.
+          </p>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="mt-10 flex flex-wrap items-center justify-center gap-3"
-        >
-          {commitments.map((badge) => (
-            <span
-              key={badge}
-              className="rounded-full border border-white/10 bg-white/[0.03] px-5 py-2 text-xs font-medium tracking-wide text-gray-300"
-            >
-              {badge}
-            </span>
-          ))}
-        </motion.div>
+        {/* Interactive Smoked-Glass Governance Spine */}
+        <div className="grid gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-5 flex flex-col divide-y divide-white/[0.07] rounded-2xl border border-white/[0.09] bg-[#07080d]/50 backdrop-blur-sm overflow-hidden shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)]">
+            <div className="relative aspect-[16/7] w-full overflow-hidden border-b border-white/[0.08]">
+              <img
+                src="/images/site/standards-security.jpg"
+                alt="Enterprise security, governance, and IP ownership"
+                loading="lazy"
+                className="h-full w-full object-cover"
+              />
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07080d] via-transparent to-transparent" />
+            </div>
+            {pillars.map((item, idx) => {
+              const active = idx === phase;
+              return (
+                <button
+                  key={item.step}
+                  type="button"
+                  onClick={() => setPhase(idx)}
+                  className={`relative flex items-center justify-between gap-4 px-6 py-5 text-left transition-all ${
+                    active
+                      ? "bg-gradient-to-r from-[#ea580c]/20 via-[#ea580c]/[0.06] to-transparent text-white"
+                      : "text-zinc-400 hover:bg-white/[0.03] hover:text-white"
+                  }`}
+                >
+                  {active && (
+                    <span aria-hidden="true" className="absolute left-0 top-0 bottom-0 w-0.5 bg-[#f97316] shadow-[0_0_12px_#f97316]" />
+                  )}
+                  <div className="flex items-center gap-4">
+                    <span className={`font-editorial italic text-lg ${active ? "text-[#f97316]" : "text-zinc-600"}`}>
+                      {item.step}
+                    </span>
+                    <span className={`text-base ${active ? "text-[#fb923c]" : "text-zinc-500"}`}>{item.icon}</span>
+                    <span className="font-brand text-sm font-bold">{item.title}</span>
+                  </div>
+                  <span className={`h-2 w-2 rounded-full transition-all ${active ? "bg-[#f97316] shadow-[0_0_10px_#f97316]" : "bg-white/10"}`} />
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="lg:col-span-7 rounded-2xl border border-white/[0.09] bg-[#07080d]/55 p-8 md:p-10 backdrop-blur-sm shadow-[0_24px_70px_rgba(0,0,0,0.5),inset_0_1px_0_0_rgba(255,255,255,0.08)] flex flex-col justify-between">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={current.step}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <div className="flex items-center justify-between border-b border-white/[0.08] pb-4 mb-6">
+                  <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#fb923c]">
+                    Phase {current.step} · Governance Standard
+                  </span>
+                  <span className="text-xl text-[#fb923c]">{current.icon}</span>
+                </div>
+
+                <h3 className="font-brand text-2xl md:text-3xl font-extrabold text-white">
+                  {current.title}
+                </h3>
+                <p className="mt-3 text-base leading-relaxed text-zinc-300">
+                  {current.desc}
+                </p>
+
+                <div className="mt-7 grid gap-3 sm:grid-cols-3">
+                  {current.checklist.map((item) => (
+                    <div
+                      key={item}
+                      className="rounded-xl border border-white/[0.08] bg-white/[0.03] px-4 py-3.5 text-xs font-medium text-zinc-200 flex items-center gap-2.5 transition-all duration-200 hover:border-[#f97316]/45 hover:bg-[#ea580c]/[0.08]"
+                    >
+                      <span className="h-1.5 w-1.5 rounded-full bg-[#f97316] shrink-0 shadow-[0_0_8px_#f97316]" />
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            </AnimatePresence>
+
+            {/* Progress Bar */}
+            <div className="mt-8 pt-4 border-t border-white/10 flex items-center gap-2">
+              {pillars.map((p, idx) => (
+                <div
+                  key={p.step}
+                  className={`h-1.5 flex-1 rounded-full transition-colors ${
+                    idx <= phase ? "bg-[#f97316]" : "bg-white/10"
+                  }`}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
 }
-

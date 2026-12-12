@@ -1,46 +1,35 @@
 "use client";
-import { motion } from "framer-motion"
 
 export default function PageHero({ eyebrow, title, highlight, description }) {
   return (
-    <section className="relative overflow-hidden pt-32 pb-16 bg-[#050505]">
-      <div className="mx-auto max-w-6xl px-6 text-center">
-        {eyebrow && (
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="font-display text-[10px] md:text-xs font-bold uppercase tracking-[0.4em] text-amber-500/80 mb-6"
-          >
-            {eyebrow}
-          </motion.p>
-        )}
+    <section className="bg-transparent border-b border-white/[0.08] pt-24 pb-12">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="max-w-4xl rounded-3xl border border-white/[0.08] bg-[#07080d]/55 p-6 sm:p-12 backdrop-blur-sm shadow-[0_24px_70px_rgba(0,0,0,0.5),inset_0_1px_0_0_rgba(255,255,255,0.08)]">
+          {eyebrow && (
+            <div className="mb-4 inline-flex max-w-full items-center gap-2 rounded-full border border-[#f97316]/30 bg-[#07080d]/60 px-3 sm:px-3.5 py-1">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#f97316] shadow-[0_0_8px_#f97316]" />
+              <p className="font-brand text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.25em] text-[#fb923c] whitespace-nowrap">
+                {eyebrow}
+              </p>
+            </div>
+          )}
 
-        <motion.h1
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="mx-auto mt-6 max-w-4xl text-4xl md:text-5xl lg:text-6xl font-display font-bold leading-[1.1] tracking-tight text-white"
-        >
-          {title}
-          {highlight && (
-            <>
-              <br />
-              <span className="font-editorial italic font-medium bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 bg-clip-text text-transparent mt-2 block tracking-normal">
+          <h1 className="font-brand text-[2rem] sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight text-white">
+            {title}
+            {highlight && (
+              <span className="block mt-2 font-editorial font-normal italic text-[#f97316]">
                 {highlight}
               </span>
-            </>
-          )}
-        </motion.h1>
+            )}
+          </h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="mx-auto mt-8 max-w-2xl text-sm md:text-base font-light leading-relaxed text-gray-400"
-        >
-          {description}
-        </motion.p>
+          {description && (
+            <p className="mt-6 max-w-2xl text-base md:text-lg leading-relaxed text-zinc-300">
+              {description}
+            </p>
+          )}
+        </div>
       </div>
     </section>
-  )
+  );
 }

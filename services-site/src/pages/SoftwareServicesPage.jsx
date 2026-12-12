@@ -1,44 +1,52 @@
 "use client";
-import LandingPageLayout from "../components/LandingPageLayout"
+import LandingPageLayout from "../components/LandingPageLayout";
 
 export default function SoftwareServicesPage() {
   return (
     <LandingPageLayout
       theme="blue"
       eyebrow="Custom Software Services"
-      title="Custom Software Solutions for"
-      highlight="Growing Businesses"
-      description="We build custom software, admin dashboards, internal tools, billing systems, and business applications that simplify daily operations and reduce manual work."
-      snapshotTitle="Software Snapshot"
+      title="Billing, CRM, ERP & Custom"
+      highlight="Business Software"
+      description="We build custom billing and GST invoicing software, CRM pipelines, ERP systems, POS counters, inventory management, and HR, payroll & attendance dashboards tailored to how your business actually operates."
+      snapshotTitle="Software Suite"
       snapshotItems={[
-        { label: "Typical Focus", value: "Dashboards, internal tools, billing, and operations flow" },
-        { label: "Business Outcome", value: "Less manual work and better day-to-day control" },
-        { label: "Works Best When", value: "Spreadsheets and scattered tools are slowing the team down" },
+        { label: "Core Business Systems", value: "Billing & GST Invoicing, POS, Inventory, CRM & ERP" },
+        { label: "People & Operations", value: "HR, Payroll, Attendance & Staff Management Portals" },
+        { label: "Business Outcome", value: "Replace scattered Excel sheets with one fast, cloud-ready system" },
       ]}
       bullets={[
-        "Admin dashboards",
-        "Billing and invoicing",
-        "Attendance systems",
-        "Operations software",
+        "Billing & GST Software",
+        "CRM Systems",
+        "ERP Platforms",
+        "POS & Retail Billing",
+        "Inventory Management",
+        "HR, Payroll & Attendance",
+        "Admin Dashboards",
+        "Cloud APIs & Portals",
       ]}
-      idealFor="Clinics, schools, agencies, shops, and service teams that need a system shaped around their real process."
-      deliverable="A business tool your team can actually use every day, with cleaner workflows and fewer repetitive admin tasks."
-      ctaTitle="Need software that fits your workflow?"
-      ctaText="We design custom systems around how your team already operates, then connect them with websites, enquiries, and follow-up processes when needed."
+      idealFor="Retail shops, clinics, schools, wholesalers, manufacturers, hotels, agencies, and growing enterprises."
+      deliverable="A secure, role-based web application with clean dashboards, automated reports, WhatsApp/PDF invoicing, and 100% source code ownership."
+      ctaTitle="Need Billing, CRM, ERP or Custom Software?"
+      ctaText="We design custom software around your exact workflow, then connect it with your website, WhatsApp alerts, payment gateways, and automated reporting."
       sections={[
         {
-          title: "What We Build",
-          body: "We create internal business tools, dashboards, tracking systems, billing software, and custom applications based on how your business already works.",
+          title: "Billing, GST & POS Software",
+          body: "Fast GST-ready invoicing, automated tax calculations, thermal/PDF receipts, payment tracking, and barcode-ready POS counters for retail shops, clinics, and service businesses.",
         },
         {
-          title: "Why It Matters",
-          body: "Custom software saves time, reduces repeated manual tasks, improves accuracy, and gives you more control over your operations.",
+          title: "CRM & Lead Pipelines",
+          body: "Track every enquiry, follow-up, quote, and customer interaction in one place with WhatsApp alerts, automated reminders, and team assignment workflows.",
         },
         {
-          title: "Best For",
-          body: "This service fits clinics, schools, agencies, shops, service teams, and businesses that need a more reliable operational workflow.",
+          title: "ERP & Inventory Management",
+          body: "Real-time stock tracking, purchase orders, supplier records, multi-branch reporting, and custom operational ERP dashboards built to replace manual Excel logs.",
+        },
+        {
+          title: "HR, Payroll & Attendance",
+          body: "Employee records, daily attendance logs, leave approvals, shift tracking, and automated monthly salary slips with role-based admin controls.",
         },
       ]}
     />
-  )
+  );
 }

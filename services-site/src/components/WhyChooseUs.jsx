@@ -1,103 +1,152 @@
 "use client";
-import { motion } from "framer-motion"
-import { FaBolt, FaHandsHelping, FaMobileAlt, FaRocket } from "react-icons/fa"
-import DarkVeil from './DarkVeil';
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { FaBolt, FaHandsHelping, FaLayerGroup, FaShieldAlt } from "react-icons/fa";
 
 const points = [
   {
+    num: "01",
+    tag: "Speed & Core Web Vitals",
     icon: <FaBolt />,
-    title: "Scalable Architecture",
-    desc: "From custom software to cloud platforms and AI pipelines, we engineer systems built for speed, reliability, and scale.",
+    title: "Sub-Second Performance",
+    desc: "Server-first Next.js architecture with zero heavy bloat - engineered for instant page loads and high conversion.",
+    metric: "< 50ms TTFB",
   },
   {
+    num: "02",
+    tag: "Direct Collaboration",
     icon: <FaHandsHelping />,
-    title: "Dedicated Engineering",
-    desc: "Direct collaboration with senior engineers and product leads — backed by structured sprints, clear milestones, and reporting.",
+    title: "Senior Engineering Direct",
+    desc: "Work directly with engineers and architects on clear weekly sprints, milestone demos, and transparent roadmaps.",
+    metric: "Weekly Demos",
   },
   {
-    icon: <FaMobileAlt />,
-    title: "Operational Impact",
-    desc: "We build systems that streamline internal workflows, automate customer operations, and drive measurable revenue growth.",
+    num: "03",
+    tag: "Connected Infrastructure",
+    icon: <FaLayerGroup />,
+    title: "Unified Operations Stack",
+    desc: "Websites, internal dashboards, AI agents, and paid acquisition connected into one measurable pipeline.",
+    metric: "End-to-End",
   },
   {
-    icon: <FaRocket />,
-    title: "Long-Term Partnership",
-    desc: "Ongoing SLA maintenance, security updates, performance monitoring, and continuous product evolution post-launch.",
+    num: "04",
+    tag: "Post-Launch Reliability",
+    icon: <FaShieldAlt />,
+    title: "SLA & Long-Term Support",
+    desc: "Post-launch uptime monitoring, security patching, and continuous product iteration as your organization scales.",
+    metric: "99.9% Uptime",
   },
-]
+];
 
 export default function WhyChooseUs() {
+  const [active, setActive] = useState(0);
+
   return (
-    <section id="why-us" aria-labelledby="why-us-heading" className="relative overflow-hidden py-24">
+    <section id="why-us" aria-labelledby="why-us-heading" className="bg-transparent py-20 border-b border-white/10">
       <div className="mx-auto max-w-7xl px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="mx-auto mb-20 max-w-4xl text-center"
-        >
-          <p className="font-display text-[10px] md:text-xs font-bold uppercase tracking-[0.4em] text-amber-500/80 mb-6">Why Choose Us</p>
-          <h2 id="why-us-heading" className="font-display text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight text-white">
-            Built for Businesses That Need<br />
-            <span className="font-editorial italic font-medium bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 bg-clip-text text-transparent mt-2 block tracking-normal">
-              Real Results
-            </span>
-          </h2>
-          <p className="mt-8 text-gray-400 font-light max-w-2xl mx-auto leading-relaxed text-sm md:text-base">
-            We focus on speed, clarity, lead generation, and business usefulness so your
-            digital setup does more than look good. It helps people discover you, trust you,
-            and contact you.
+        <div className="mb-10 rounded-2xl border border-white/[0.08] bg-[#07080d]/55 p-6 sm:p-8 backdrop-blur-sm shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)] flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div>
+            <p className="font-brand text-[11px] font-bold uppercase tracking-[0.25em] text-[#fb923c] mb-3">
+              02 · Why SOFTGENZ
+            </p>
+            <h2 id="why-us-heading" className="font-brand text-3xl md:text-5xl font-extrabold tracking-tight text-white">
+              Crafted for{" "}
+              <span className="font-editorial font-normal italic text-[#f97316]">
+                Clarity &amp; Scale.
+              </span>
+            </h2>
+          </div>
+          <p className="max-w-md text-sm text-zinc-300 leading-relaxed">
+            Every system is architected for speed, security, and measurable business ROI.
           </p>
-        </motion.div>
+        </div>
 
-        <div className="relative overflow-hidden rounded-[3rem] border border-white/5 bg-[#050505] p-6 md:p-12 lg:p-16">
-          <div className="absolute inset-0 z-0">
-            <DarkVeil 
-              hueShift={40}
-              noiseIntensity={0.08}
-              scanlineIntensity={0.3}
-              scanlineFrequency={150}
-              speed={0.2}
-              warpAmount={0.8}
-              resolutionScale={0.5}
-              className="opacity-40"
+        {/* Speed & Precision Visual Banner */}
+        <div className="mb-8 overflow-hidden rounded-2xl border border-white/[0.09] bg-[#07080d]/55 shadow-[0_20px_60px_rgba(0,0,0,0.45)]">
+          <div className="relative aspect-[21/7] w-full overflow-hidden">
+            <img
+              src="/images/site/why-us-speed.jpg"
+              alt="High-speed sub-second engineering precision"
+              loading="lazy"
+              className="h-full w-full object-cover"
             />
-            {/* Fade edges to blend the shader softly */}
-            <div className="absolute inset-0 bg-[#050505]/50 backdrop-blur-[2px]" />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#050505] via-transparent to-[#050505]" />
-            <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#050505] to-transparent" />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#07080d]/85 via-transparent to-transparent" />
           </div>
+        </div>
 
-          <div className="relative z-10 grid gap-8 md:grid-cols-2 xl:grid-cols-4">
-            {points.map((point, index) => (
-              <motion.div
-                key={point.title}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1, duration: 0.5 }}
-                className="group relative flex flex-col overflow-hidden rounded-[2.5rem] border border-white/10 bg-[#050505]/80 p-8 md:p-10 backdrop-blur-sm transition-all duration-500 hover:-translate-y-2 hover:border-amber-500/30 hover:bg-[#050505]/90 hover:shadow-[0_0_40px_rgba(245,158,11,0.15)]"
+        {/* Smoked-Glass Architectural Ledger */}
+        <div className="rounded-2xl border border-white/[0.09] bg-[#07080d]/50 backdrop-blur-sm divide-y divide-white/[0.07] overflow-hidden shadow-[0_24px_70px_rgba(0,0,0,0.45),inset_0_1px_0_0_rgba(255,255,255,0.07)]">
+          {points.map((point, idx) => {
+            const isOpen = idx === active;
+            return (
+              <button
+                key={point.num}
+                type="button"
+                onClick={() => setActive(idx)}
+                onMouseEnter={() => setActive(idx)}
+                className={`relative w-full text-left px-6 sm:px-8 py-6 transition-all ${
+                  isOpen
+                    ? "bg-gradient-to-r from-[#ea580c]/[0.18] via-[#ea580c]/[0.05] to-transparent"
+                    : "hover:bg-white/[0.03]"
+                }`}
               >
-                {/* Subtle hover glow */}
-                <div className="absolute inset-0 bg-gradient-to-br from-amber-500/10 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                
-                {/* Icon Container */}
-                <div className="relative z-10 mb-8 inline-flex h-14 w-14 items-center justify-center rounded-xl border border-white/10 bg-black/50 text-xl text-amber-500 shadow-inner transition-transform duration-500 group-hover:scale-110 group-hover:bg-amber-500/10 group-hover:border-amber-500/50">
-                  {point.icon}
+                {isOpen && (
+                  <span aria-hidden="true" className="absolute left-0 top-0 bottom-0 w-0.5 bg-[#f97316] shadow-[0_0_12px_#f97316]" />
+                )}
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                  <div className="flex items-center gap-5">
+                    <span className={`font-editorial italic text-xl transition-colors ${isOpen ? "text-[#f97316]" : "text-zinc-600"}`}>
+                      {point.num}
+                    </span>
+                    <div
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-all ${
+                        isOpen
+                          ? "border-[#f97316]/60 bg-[#ea580c] text-white shadow-[0_0_20px_rgba(234,88,12,0.35)]"
+                          : "border-white/10 bg-white/[0.03] text-zinc-400"
+                      }`}
+                    >
+                      {point.icon}
+                    </div>
+                    <div>
+                      <h3 className={`font-brand text-lg md:text-xl font-bold transition-colors ${isOpen ? "text-white" : "text-zinc-300"}`}>
+                        {point.title}
+                      </h3>
+                      <AnimatePresence initial={false}>
+                        {isOpen && (
+                          <motion.p
+                            initial={{ opacity: 0, height: 0, marginTop: 0 }}
+                            animate={{ opacity: 1, height: "auto", marginTop: 6 }}
+                            exit={{ opacity: 0, height: 0, marginTop: 0 }}
+                            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+                            className="overflow-hidden max-w-2xl text-sm text-zinc-300 leading-relaxed"
+                          >
+                            {point.desc}
+                          </motion.p>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-3 self-end md:self-center shrink-0">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                      {point.tag}
+                    </span>
+                    <span
+                      className={`rounded-full px-3.5 py-1 font-mono text-xs font-bold transition-all ${
+                        isOpen
+                          ? "bg-[#ea580c]/20 text-[#fb923c] border border-[#f97316]/40"
+                          : "bg-white/[0.03] text-zinc-400 border border-white/[0.08]"
+                      }`}
+                    >
+                      {point.metric}
+                    </span>
+                  </div>
                 </div>
-                
-                <h3 className="relative z-10 mb-4 font-display text-xl md:text-2xl font-bold tracking-tight text-white group-hover:text-amber-500 transition-colors">
-                  {point.title}
-                </h3>
-                <p className="relative z-10 text-sm md:text-base leading-relaxed text-gray-400 font-light group-hover:text-gray-300 transition-colors">
-                  {point.desc}
-                </p>
-              </motion.div>
-            ))}
-          </div>
+              </button>
+            );
+          })}
         </div>
       </div>
     </section>
-  )
+  );
 }

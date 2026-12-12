@@ -7,7 +7,7 @@ import SiteLayout from "../components/SiteLayout";
 export default function GoogleMapRankKanyakumariPage() {
   return (
     <SiteLayout>
-      <section className="px-6 pb-20 pt-36 lg:pb-24 lg:pt-48" aria-labelledby="article-heading">
+      <section className="px-6 pb-20 pt-16 lg:pb-24 lg:pt-20" aria-labelledby="article-heading">
         <div className="mx-auto max-w-4xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -16,7 +16,7 @@ export default function GoogleMapRankKanyakumariPage() {
           >
             <Link
               href="/blog"
-              className="inline-flex items-center gap-2 text-sm text-amber-400 transition hover:text-white"
+              className="inline-flex items-center gap-2 text-sm text-[#fb923c] transition hover:text-white"
             >
               <FaArrowLeft className="text-xs" />
               Back to Blog
@@ -26,7 +26,7 @@ export default function GoogleMapRankKanyakumariPage() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-8 inline-block rounded-full border border-amber-500/30 bg-amber-500/10 px-5 py-2 text-sm font-semibold text-amber-300 backdrop-blur-xl"
+            className="mb-8 inline-block rounded-full border border-[#ea580c]/40 bg-[#ea580c]/10 px-5 py-2 text-sm font-semibold text-[#fb923c] backdrop-blur-sm"
           >
             Local SEO Strategy &bull; October 2026
           </motion.div>
@@ -39,7 +39,7 @@ export default function GoogleMapRankKanyakumariPage() {
             className="text-4xl font-extrabold leading-tight md:text-5xl lg:text-6xl text-white"
           >
             How to Rank in the Google Maps Top 3 in{" "}
-            <span className="bg-gradient-to-r from-amber-300 via-amber-400 to-amber-600 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#ea580c] via-[#ea580c] to-[#141413] bg-clip-text text-transparent">
               Nagercoil & Kanyakumari
             </span>
           </motion.h1>
@@ -48,9 +48,9 @@ export default function GoogleMapRankKanyakumariPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.2 }}
-            className="mt-12 max-w-none text-lg text-gray-300 space-y-8 leading-relaxed"
+            className="mt-12 max-w-none text-lg text-zinc-200 space-y-8 leading-relaxed"
           >
-            <p className="text-xl font-medium text-gray-200 border-l-4 border-amber-500 pl-4 py-2 bg-white/5 rounded-r-lg">
+            <p className="text-xl font-medium text-white border-l-4 border-[#ea580c]/40 pl-4 py-2 bg-[#07080d]/55 backdrop-blur-sm rounded-r-lg">
               When someone searches for "best restaurant near me", "dental clinic Nagercoil", or "wedding makeup artist Kanyakumari", over 65% of all phone calls and store visits go to the top 3 businesses shown on the Google Map pack.
             </p>
 
@@ -71,10 +71,10 @@ export default function GoogleMapRankKanyakumariPage() {
             <p>
               Not all reviews are equal. A review that simply says "Good" has far less SEO weight than one that mentions specific locations and services:
             </p>
-            <div className="rounded-2xl border border-white/10 bg-[#0a0a0a] p-6 space-y-3">
-              <p className="text-sm text-gray-400 font-mono">Example of a high-ranking review format:</p>
-              <p className="text-amber-300 italic">"Dr. Ramesh provided the best root canal treatment for me in Nagercoil. The clinic near Vadasery was very clean and gentle."</p>
-              <p className="text-xs text-gray-400">Notice the keywords: 'root canal treatment', 'Nagercoil', and the landmark 'Vadasery'. Google's algorithm parses these keywords and uses them to rank your profile.</p>
+            <div className="rounded-2xl border border-white/10 bg-[#07080d]/55 backdrop-blur-sm p-6 space-y-3">
+              <p className="text-sm text-zinc-400 font-mono">Example of a high-ranking review format:</p>
+              <p className="text-[#fb923c] italic">"Dr. Ramesh provided the best root canal treatment for me in Nagercoil. The clinic near Vadasery was very clean and gentle."</p>
+              <p className="text-xs text-zinc-400">Notice the keywords: 'root canal treatment', 'Nagercoil', and the landmark 'Vadasery'. Google's algorithm parses these keywords and uses them to rank your profile.</p>
             </div>
 
             <h2 className="text-2xl md:text-3xl font-bold text-white pt-6 border-t border-white/10">
@@ -91,15 +91,15 @@ export default function GoogleMapRankKanyakumariPage() {
               Active profiles outrank dormant ones. Upload high-resolution photos of your storefront, reception, products, and happy clients every single week. Post Google updates about current offers, festival discounts, or new services.
             </p>
 
-            <div className="mt-12 rounded-3xl border border-amber-500/30 bg-gradient-to-br from-amber-500/10 via-[#0a0a0a] to-[#0a0a0a] p-8 text-center md:text-left md:flex items-center justify-between gap-8">
+            <div className="mt-12 rounded-3xl border border-[#ea580c]/40 bg-gradient-to-br from-amber-500/10 via-[#0a0a0a] to-[#0a0a0a] p-8 text-center md:text-left md:flex items-center justify-between gap-8">
               <div>
                 <h3 className="text-2xl font-bold text-white font-display">Want Us to Optimize Your Google Map Ranking?</h3>
-                <p className="text-gray-400 mt-2 text-sm font-light">We handle verification, category audit, photo tagging, review growth strategy, and website connection.</p>
+                <p className="text-zinc-400 mt-2 text-sm font-light">We handle verification, category audit, photo tagging, review growth strategy, and website connection.</p>
               </div>
               <div className="mt-6 md:mt-0 flex flex-wrap gap-4 justify-center shrink-0">
                 <Link
                   href="/google-business-profile-setup-in-kanyakumari"
-                  className="flex items-center gap-2 rounded-full bg-amber-500 px-6 py-3.5 text-xs font-bold uppercase tracking-widest text-black hover:bg-amber-400 transition"
+                  className="flex items-center gap-2 rounded-full bg-[#ea580c]/10 px-6 py-3.5 text-xs font-bold uppercase tracking-widest text-black hover:bg-[#ea580c]/10 transition"
                 >
                   View GMB Package
                 </Link>
