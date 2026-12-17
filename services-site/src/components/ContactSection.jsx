@@ -16,8 +16,9 @@ const initialForm = {
 }
 
 const SERVICES = [
-  "Website Development", "Custom Software", "AI Services", "Automation Setup", 
-  "Google Ads", "Meta Ads", "SEO Services", "Google Business Optimization", 
+  "Website Development", "Custom Software / CRM / ERP", "Mobile App Development", "SaaS / MVP Product",
+  "API & Integrations", "UI/UX & Figma Design", "Cloud, DevOps & Maintenance", "AI Services", "Automation Setup",
+  "Google Ads", "Meta Ads", "SEO Services", "Google Business Optimization",
   "Logo Design", "Video Editing", "Photo Editing", "Photoshoot"
 ]
 
@@ -201,6 +202,14 @@ export default function ContactSection({ hideHeader = false }) {
                 >
                   Send Email
                 </Link>
+                <a
+                  href="https://share.google/zY0aCTDFnj7pXJ1Sr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full border border-white/20 px-6 py-2.5 font-brand text-xs font-semibold uppercase tracking-wider text-white hover:border-[#f97316] transition-colors"
+                >
+                  Google Maps
+                </a>
               </div>
             </div>
           </div>

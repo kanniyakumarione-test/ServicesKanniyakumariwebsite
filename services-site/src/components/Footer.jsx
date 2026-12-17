@@ -1,8 +1,7 @@
 "use client";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { FaWhatsapp, FaEnvelope, FaPhoneAlt, FaCheck } from "react-icons/fa";
-import GradientWaves from "@/components/GradientWaves";
+import { FaWhatsapp, FaEnvelope, FaPhoneAlt, FaCheck, FaArrowRight, FaMapMarkerAlt } from "react-icons/fa";
 import HoldButton from "@/components/HoldButton";
 
 export default function Footer() {
@@ -14,13 +13,22 @@ export default function Footer() {
     return currentPath === normalizedLink;
   };
 
-  const solutionLinks = [
-    { label: "Custom Software", href: "/software-services" },
+  const engineeringLinks = [
+    { label: "Custom Software, CRM & ERP", href: "/software-services" },
+    { label: "Mobile App Development", href: "/mobile-app-development" },
+    { label: "SaaS & MVP Engineering", href: "/saas-mvp-development" },
+    { label: "API & Integrations", href: "/api-integration-services" },
     { label: "AI & Automation", href: "/ai-services" },
-    { label: "Workflow Automation", href: "/automation-services" },
-    { label: "Web Platforms", href: "/services" },
-    { label: "Performance Marketing", href: "/google-ads-services" },
-    { label: "Google Business", href: "/google-business" },
+    { label: "Cloud, DevOps & SLA", href: "/cloud-devops-maintenance" },
+  ];
+
+  const growthLinks = [
+    { label: "All Solutions", href: "/services" },
+    { label: "Technical & Local SEO", href: "/seo-services" },
+    { label: "Google Business Profile", href: "/google-business" },
+    { label: "Google & Meta Ads", href: "/google-ads-services" },
+    { label: "UI/UX & Figma Systems", href: "/ui-ux-design-services" },
+    { label: "Web Engineering Nagercoil", href: "/website-developer-in-nagercoil" },
   ];
 
   const companyLinks = [
@@ -28,19 +36,10 @@ export default function Footer() {
     { label: "About Company", href: "/about" },
     { label: "Case Studies", href: "/portfolio" },
     { label: "Careers", href: "/careers" },
-    { label: "Pricing & Plans", href: "/pricing" },
+    { label: "Pricing & Scopes", href: "/pricing" },
     { label: "Insights & Blog", href: "/blog" },
     { label: "FAQ", href: "/faq" },
     { label: "Contact", href: "/contact" },
-  ];
-
-  const regionalLinks = [
-    { label: "Web Engineering Nagercoil", href: "/website-developer-in-nagercoil" },
-    { label: "Digital Growth Nagercoil", href: "/digital-marketing-agency-nagercoil" },
-    { label: "Hospitality Platforms", href: "/hotel-resort-website-design-kanyakumari" },
-    { label: "E-Commerce Systems", href: "/ecommerce-website-developer-nagercoil" },
-    { label: "Healthcare Portals", href: "/hospital-clinic-website-design-kanyakumari" },
-    { label: "AI Customer Automation", href: "/ai-automation-customer-service" },
   ];
 
   const legalLinks = [
@@ -49,42 +48,40 @@ export default function Footer() {
   ];
 
   return (
-    <footer id="contact" className="relative overflow-hidden bg-[#07080d] text-[#f4f1ea] pt-20 pb-12 border-t border-white/[0.08]">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0">
-        <GradientWaves
-          horizonColor="#1c0d06"
-          waveColor="#ea580c"
-          crestColor="#fb923c"
-          backgroundColor="transparent"
-          speed={0.35}
-          amplitude={2.2}
-          relief={1}
-          lightAngle={120}
-          opacity={0.55}
-          quality="low"
-          dpr={1}
-          mouseInteraction
-          swellOnClick
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#07080d]/90 via-[#07080d]/60 to-[#07080d]/85" />
-      </div>
-      <div className="relative z-10 mx-auto max-w-7xl px-6">
-        <div className="border-b border-white/10 pb-14 mb-12 flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-          <div>
-            <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-[#fb923c] mb-3">
-              Software &amp; Digital Engineering House
-            </p>
-            <h2 className="font-display text-[2.25rem] sm:text-6xl md:text-7xl font-extrabold leading-none tracking-tight text-white">
+    <footer
+      id="contact"
+      className="relative overflow-hidden border-t border-white/[0.08] bg-[#07080d]/80 pt-12 sm:pt-16 pb-24 sm:pb-10 text-[#f4f1ea]"
+    >
+      {/* Pure CSS Ambient Glow (0ms per-frame GPU cost) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 left-1/2 h-80 w-[680px] -translate-x-1/2 rounded-full bg-[#ea580c]/[0.08] blur-[100px]"
+      />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6">
+        {/* Top Smoked-Glass Command Banner */}
+        <div className="mb-8 sm:mb-10 rounded-2xl sm:rounded-3xl border border-white/[0.09] bg-[#0b0d14]/70 p-5 sm:p-10 backdrop-blur-sm shadow-[0_20px_60px_rgba(0,0,0,0.45),inset_0_1px_0_0_rgba(255,255,255,0.08)] flex flex-col lg:flex-row lg:items-center justify-between gap-6 sm:gap-8">
+          <div className="min-w-0">
+            <div className="mb-3 inline-flex max-w-full items-center gap-2 rounded-full border border-[#f97316]/30 bg-[#07080d]/70 px-3 py-1 sm:px-3.5">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#f97316] shadow-[0_0_8px_#f97316]" />
+              <p className="font-brand text-[9px] sm:text-[10px] font-bold uppercase tracking-[0.14em] sm:tracking-[0.25em] text-[#fb923c] truncate">
+                Software &amp; Digital Engineering House
+              </p>
+            </div>
+            <h2 className="font-display text-[clamp(1.65rem,7.2vw,3.75rem)] font-extrabold leading-none tracking-tight text-white">
               SOFTGENZ
             </h2>
+            <p className="mt-3 max-w-md text-xs sm:text-sm leading-relaxed text-zinc-400">
+              Engineering high-speed websites, custom billing/CRM/ERP software, mobile apps, and AI workflows worldwide.
+            </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
             <Link
               href="/contact"
-              className="rounded-full bg-[#ea580c] px-7 py-3.5 text-xs font-bold uppercase tracking-[0.16em] text-white hover:bg-[#c2410c] transition-colors"
+              className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#ea580c] px-6 sm:px-7 py-3.5 font-brand text-xs font-bold uppercase tracking-[0.16em] text-white shadow-[0_0_24px_rgba(234,88,12,0.35)] hover:bg-[#f97316] transition-colors"
             >
-              Schedule Consultation
+              Schedule Consultation <FaArrowRight className="text-[10px]" />
             </Link>
             <HoldButton
               icon={<FaWhatsapp className="text-sm text-[#fb923c]" />}
@@ -98,40 +95,63 @@ export default function Footer() {
               radius={999}
               holdTime={1000}
               onHold={() => window.open("https://wa.me/917358847752", "_blank", "noopener,noreferrer")}
-              className="text-xs font-bold uppercase tracking-[0.14em]"
+              className="w-full sm:w-auto justify-center text-xs font-bold uppercase tracking-[0.14em]"
             >
               Hold for WhatsApp
             </HoldButton>
           </div>
         </div>
 
-        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 pb-12 border-b border-white/10">
-          <div>
-            <h3 className="text-[11px] font-bold uppercase tracking-[0.22em] text-white/50 mb-4">
-              Direct Contact
+        {/* Hairline-Divided 4-Column Architectural Directory */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.07]">
+          <div className="bg-[#080a10]/90 p-5 sm:p-7">
+            <h3 className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#fb923c] mb-5">
+              01 · Direct Desk
             </h3>
-            <div className="flex flex-col gap-3 text-sm text-white/80">
-              <p>Nagercoil, Tamil Nadu · Worldwide</p>
-              <Link href="mailto:softgenzservices@gmail.com" className="inline-flex items-center gap-2 hover:text-[#fb923c] transition-colors">
-                <FaEnvelope className="text-xs text-[#fb923c]" /> softgenzservices@gmail.com
+            <div className="flex flex-col gap-3.5 text-sm text-zinc-300">
+              <p className="font-medium text-white">Nagercoil, Tamil Nadu · Worldwide</p>
+              <Link
+                href="mailto:softgenzservices@gmail.com"
+                className="inline-flex items-center gap-2.5 text-xs sm:text-sm hover:text-[#fb923c] transition-colors"
+              >
+                <FaEnvelope className="text-xs text-[#fb923c] shrink-0" />
+                <span className="truncate">softgenzservices@gmail.com</span>
               </Link>
-              <Link href="tel:+917358847752" className="inline-flex items-center gap-2 hover:text-[#fb923c] transition-colors">
-                <FaPhoneAlt className="text-xs text-[#fb923c]" /> +91 73588 47752
+              <Link
+                href="tel:+917358847752"
+                className="inline-flex items-center gap-2.5 text-xs sm:text-sm hover:text-[#fb923c] transition-colors"
+              >
+                <FaPhoneAlt className="text-xs text-[#fb923c] shrink-0" />
+                <span>+91 73588 47752</span>
               </Link>
+              <a
+                href="https://share.google/zY0aCTDFnj7pXJ1Sr"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 text-xs sm:text-sm hover:text-[#fb923c] transition-colors"
+              >
+                <FaMapMarkerAlt className="text-xs text-[#fb923c] shrink-0" />
+                <span>Google Business · View on Maps</span>
+              </a>
+              <p className="mt-2 rounded-xl border border-white/[0.08] bg-white/[0.02] px-3.5 py-2.5 font-mono text-[11px] text-zinc-400">
+                All Days · 9:00 AM - 9:00 PM IST
+              </p>
             </div>
           </div>
 
-          <div>
-            <h3 className="text-[11px] font-bold uppercase tracking-[0.22em] text-white/50 mb-4">
-              Solutions
+          <div className="bg-[#080a10]/90 p-5 sm:p-7">
+            <h3 className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#fb923c] mb-4 sm:mb-5">
+              02 · Software &amp; AI
             </h3>
             <ul className="flex flex-col gap-2.5">
-              {solutionLinks.map((item) => (
+              {engineeringLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     className={`text-sm transition-colors ${
-                      isActiveLink(item.href) ? "text-[#fb923c] font-semibold" : "text-white/75 hover:text-white"
+                      isActiveLink(item.href)
+                        ? "text-[#fb923c] font-semibold"
+                        : "text-zinc-400 hover:text-white"
                     }`}
                   >
                     {item.label}
@@ -141,37 +161,41 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div>
-            <h3 className="text-[11px] font-bold uppercase tracking-[0.22em] text-white/50 mb-4">
-              Company
+          <div className="bg-[#080a10]/90 p-5 sm:p-7">
+            <h3 className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#fb923c] mb-4 sm:mb-5">
+              03 · Growth &amp; Design
             </h3>
             <ul className="flex flex-col gap-2.5">
+              {growthLinks.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    className={`text-sm transition-colors ${
+                      isActiveLink(item.href)
+                        ? "text-[#fb923c] font-semibold"
+                        : "text-zinc-400 hover:text-white"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="bg-[#080a10]/90 p-5 sm:p-7">
+            <h3 className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#fb923c] mb-4 sm:mb-5">
+              04 · Company
+            </h3>
+            <ul className="grid grid-cols-2 sm:grid-cols-1 gap-2.5">
               {companyLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     className={`text-sm transition-colors ${
-                      isActiveLink(item.href) ? "text-[#fb923c] font-semibold" : "text-white/75 hover:text-white"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-[11px] font-bold uppercase tracking-[0.22em] text-white/50 mb-4">
-              Industry Focus
-            </h3>
-            <ul className="flex flex-col gap-2.5">
-              {regionalLinks.map((item) => (
-                <li key={item.href}>
-                  <Link
-                    href={item.href}
-                    className={`text-sm transition-colors ${
-                      isActiveLink(item.href) ? "text-[#fb923c] font-semibold" : "text-white/75 hover:text-white"
+                      isActiveLink(item.href)
+                        ? "text-[#fb923c] font-semibold"
+                        : "text-zinc-400 hover:text-white"
                     }`}
                   >
                     {item.label}
@@ -182,7 +206,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="flex flex-col md:flex-row w-full items-center justify-between text-xs text-white/50 pt-8 gap-4">
+        {/* Bottom Copyright & Legal Bar */}
+        <div className="mt-8 flex flex-col md:flex-row w-full items-center justify-between text-xs text-zinc-500 pt-4 gap-4">
           <p>© {new Date().getFullYear()} SOFTGENZ. All rights reserved.</p>
           <div className="flex items-center gap-8">
             {legalLinks.map((link) => (

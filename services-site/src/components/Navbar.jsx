@@ -32,7 +32,13 @@ const COMMAND_ITEMS = [
   { group: "Navigate", name: "FAQ", href: "/faq", tag: "Help" },
   { group: "Navigate", name: "Contact & Brief", href: "/contact", tag: "Start" },
   { group: "Solutions", name: "All Solutions", href: "/services", tag: "Overview" },
-  { group: "Solutions", name: "Custom Software", href: "/software-services", tag: "Systems" },
+  { group: "Solutions", name: "Custom Software, CRM & ERP", href: "/software-services", tag: "Systems" },
+  { group: "Solutions", name: "Mobile App Development", href: "/mobile-app-development", tag: "iOS / Android" },
+  { group: "Solutions", name: "SaaS & MVP Engineering", href: "/saas-mvp-development", tag: "SaaS" },
+  { group: "Solutions", name: "API & System Integrations", href: "/api-integration-services", tag: "APIs" },
+  { group: "Solutions", name: "UI/UX & Figma Systems", href: "/ui-ux-design-services", tag: "Design" },
+  { group: "Solutions", name: "Cloud, DevOps & SLA", href: "/cloud-devops-maintenance", tag: "Cloud" },
+  { group: "Solutions", name: "Technical & Local SEO", href: "/seo-services", tag: "SEO" },
   { group: "Solutions", name: "AI & Automation", href: "/ai-services", tag: "AI" },
   { group: "Solutions", name: "Workflow Automation", href: "/automation-services", tag: "Ops" },
   { group: "Solutions", name: "Google Business", href: "/google-business", tag: "Local SEO" },
@@ -211,7 +217,7 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -10, scale: 0.97 }}
               transition={{ type: "spring", stiffness: 360, damping: 30 }}
-              className="relative z-10 w-full max-w-xl overflow-hidden rounded-3xl border border-white/[0.12] bg-[#07080d]/90 backdrop-blur-2xl shadow-[0_32px_90px_rgba(0,0,0,0.8),inset_0_1px_0_0_rgba(255,255,255,0.1)]"
+              className="relative z-10 w-full max-w-xl overflow-hidden rounded-3xl border border-white/[0.12] bg-[#07080d]/95 backdrop-blur-md shadow-[0_32px_90px_rgba(0,0,0,0.8),inset_0_1px_0_0_rgba(255,255,255,0.1)]"
             >
               {/* Search Bar */}
               <div className="flex items-center gap-3 border-b border-white/[0.08] px-5 py-4">

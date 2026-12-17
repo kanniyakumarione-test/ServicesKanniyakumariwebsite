@@ -116,6 +116,10 @@ const jsonLd = {
       "description": "Website development, custom software, automation, SEO, Google Business Profile optimization, Google Ads, and Meta Ads for businesses worldwide.",
       "email": "mailto:softgenzservices@gmail.com",
       "telephone": "+91 73588 47752",
+      "hasMap": "https://share.google/zY0aCTDFnj7pXJ1Sr",
+      "sameAs": [
+        "https://share.google/zY0aCTDFnj7pXJ1Sr"
+      ],
       "areaServed": ["Worldwide", "India", "United Kingdom", "United States", "Australia", "Canada", "Singapore"],
       "address": {
         "@type": "PostalAddress",
@@ -123,6 +127,22 @@ const jsonLd = {
         "addressRegion": "Tamil Nadu",
         "addressCountry": "IN"
       },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "09:00",
+          "closes": "21:00"
+        }
+      ],
       "contactPoint": {
         "@type": "ContactPoint",
         "contactType": "customer support",

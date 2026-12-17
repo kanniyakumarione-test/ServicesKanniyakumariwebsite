@@ -1,7 +1,7 @@
 "use client";
 import { useState } from 'react';
 import Link from 'next/link';
-import { motion } from "framer-motion"
+import { motion, AnimatePresence } from "framer-motion"
 import {
   FaLaptopCode,
   FaServer,
@@ -16,7 +16,13 @@ import {
   FaCheckCircle,
   FaUniversalAccess,
   FaFileAlt,
-  FaDatabase
+  FaDatabase,
+  FaMobileAlt,
+  FaCloud,
+  FaPlug,
+  FaSearch,
+  FaRocket,
+  FaLayerGroup
 } from "react-icons/fa"
 
 const serviceGroups = [
@@ -72,6 +78,54 @@ const serviceGroups = [
           "Connected business systems",
         ],
       },
+      {
+        icon: <FaMobileAlt />,
+        title: "Mobile App Development",
+        href: "/mobile-app-development",
+        desc: "Android, iOS, and cross-platform mobile applications engineered with React Native and Flutter.",
+        features: [
+          "React Native & Flutter builds",
+          "Play Store & App Store release",
+          "Push notifications & OTP",
+          "Offline sync & payments",
+        ],
+      },
+      {
+        icon: <FaRocket />,
+        title: "SaaS & MVP Engineering",
+        href: "/saas-mvp-development",
+        desc: "Multi-tenant SaaS platforms and rapid startup MVPs with subscription billing and role controls.",
+        features: [
+          "Multi-tenant cloud architecture",
+          "Stripe & Razorpay billing",
+          "Team auth & RBAC controls",
+          "Analytics & admin consoles",
+        ],
+      },
+      {
+        icon: <FaPlug />,
+        title: "API & System Integrations",
+        href: "/api-integration-services",
+        desc: "Custom REST/GraphQL APIs and real-time webhook bridges connecting CRM, ERP, WhatsApp, and payments.",
+        features: [
+          "REST & GraphQL APIs",
+          "WhatsApp Cloud API triggers",
+          "Payment & invoice webhooks",
+          "CRM & Tally/Sheets sync",
+        ],
+      },
+      {
+        icon: <FaCloud />,
+        title: "Cloud, DevOps & SLA",
+        href: "/cloud-devops-maintenance",
+        desc: "Managed AWS/Vercel cloud infrastructure, automated backups, uptime monitoring, and monthly AMC support.",
+        features: [
+          "Zero-downtime CI/CD deploys",
+          "Automated daily backups",
+          "99.9% uptime monitoring",
+          "Priority monthly retainers",
+        ],
+      },
     ],
   },
   {
@@ -102,12 +156,36 @@ const serviceGroups = [
           "Ad creative and optimization",
         ],
       },
+      {
+        icon: <FaSearch />,
+        title: "Technical & Local SEO",
+        href: "/seo-services",
+        desc: "Rank higher on Google with Core Web Vitals tuning, Schema.org markup, and local search capture.",
+        features: [
+          "Technical SEO audits",
+          "Schema.org structured data",
+          "Regional & city SEO pages",
+          "Search Console tracking",
+        ],
+      },
     ],
   },
   {
     title: "Creative and Content",
     summary: "Strengthen your brand presentation with better visual assets.",
     services: [
+      {
+        icon: <FaLayerGroup />,
+        title: "UI/UX & Figma Systems",
+        href: "/ui-ux-design-services",
+        desc: "Interactive Figma prototypes, SaaS interfaces, and scalable design systems engineered for conversion.",
+        features: [
+          "Interactive Figma prototypes",
+          "SaaS & mobile app UI",
+          "Reusable design tokens",
+          "UX conversion audits",
+        ],
+      },
       {
         icon: <FaPalette />,
         title: "Logo Design",
@@ -203,10 +281,29 @@ const serviceGroups = [
 ]
 
 export default function Services({ variant = "full", hideHeader = false }) {
-  const [selectedServiceIndex, setSelectedServiceIndex] = useState(0);
+  const [selectedCategory, setSelectedCategory] = useState("all");
 
-  const allServices = serviceGroups.flatMap(g => g.services);
-  const selectedService = allServices[selectedServiceIndex];
+  const GROUP_META = [
+    { timeline: "7-21 Days", ownership: "100% Source & IP" },
+    { timeline: "5-10 Days Setup", ownership: "Direct Ad & Map Accounts" },
+    { timeline: "3-7 Days", ownership: "Full Editable Source Files" },
+    { timeline: "5-14 Days", ownership: "Clean Exported Datasets" },
+  ];
+
+  const allServices = serviceGroups.flatMap((g, groupIdx) =>
+    g.services.map((s, sIdx) => ({
+      ...s,
+      groupTitle: g.title,
+      groupIdx,
+      globalIdx: sIdx,
+      meta: GROUP_META[groupIdx] || GROUP_META[0],
+    }))
+  );
+
+  const visibleServices =
+    selectedCategory === "all"
+      ? allServices
+      : allServices.filter((s) => s.groupTitle === selectedCategory);
 
   const compactGroups = serviceGroups.map((group) => ({
     ...group,
@@ -297,60 +394,116 @@ export default function Services({ variant = "full", hideHeader = false }) {
             })}
           </div>
         ) : (
-          <div className="w-full grid gap-8 lg:grid-cols-[0.42fr_0.58fr]">
-            <div className="flex flex-col gap-2">
-              {allServices.map((service, idx) => {
-                const isActive = idx === selectedServiceIndex;
-                return (
-                  <button
-                    key={service.title}
-                    type="button"
-                    onClick={() => setSelectedServiceIndex(idx)}
-                    className={`flex items-center justify-between gap-3.5 rounded-xl border px-5 py-4 text-left backdrop-blur-sm transition-all ${
-                      isActive
-                        ? "border-[#f97316]/60 bg-gradient-to-r from-[#ea580c]/20 via-[#07080d]/70 to-[#07080d]/60 text-white font-bold shadow-[inset_0_1px_0_0_rgba(255,255,255,0.08)]"
-                        : "border-white/[0.08] bg-[#07080d]/45 text-zinc-300 hover:border-white/20 hover:text-white"
-                    }`}
-                  >
-                    <span className="flex items-center gap-3">
-                      <span className={`text-base ${isActive ? "text-[#fb923c]" : "text-zinc-400"}`}>
-                        {service.icon}
+          <div className="w-full space-y-8">
+            {/* Category Filter Rail */}
+            <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-white/[0.08] bg-[#07080d]/55 p-3 backdrop-blur-sm shadow-[inset_0_1px_0_0_rgba(255,255,255,0.07)]">
+              <div className="flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => setSelectedCategory("all")}
+                  className={`rounded-xl px-4 py-2 font-brand text-[11px] font-bold uppercase tracking-wider transition-all ${
+                    selectedCategory === "all"
+                      ? "bg-gradient-to-r from-[#ea580c] to-[#c2410c] text-white shadow-[0_0_20px_rgba(234,88,12,0.35)]"
+                      : "text-zinc-400 hover:bg-white/[0.04] hover:text-white"
+                  }`}
+                >
+                  All ({allServices.length})
+                </button>
+                {serviceGroups.map((group, gIdx) => {
+                  const active = selectedCategory === group.title;
+                  return (
+                    <button
+                      key={group.title}
+                      type="button"
+                      onClick={() => setSelectedCategory(group.title)}
+                      className={`rounded-xl px-4 py-2 font-brand text-[11px] font-bold uppercase tracking-wider transition-all ${
+                        active
+                          ? "bg-gradient-to-r from-[#ea580c] to-[#c2410c] text-white shadow-[0_0_20px_rgba(234,88,12,0.35)]"
+                          : "text-zinc-400 hover:bg-white/[0.04] hover:text-white"
+                      }`}
+                    >
+                      <span className={`mr-1.5 font-editorial italic ${active ? "text-white/85" : "text-[#fb923c]"}`}>
+                        0{gIdx + 1}
                       </span>
-                      <span className="font-display text-sm font-bold">{service.title}</span>
-                    </span>
-                    <span className="font-editorial italic text-sm opacity-60">0{idx + 1}</span>
-                  </button>
-                );
-              })}
-            </div>
-
-            <div className="rounded-2xl border border-white/[0.09] bg-[#07080d]/55 p-8 md:p-10 backdrop-blur-sm flex flex-col shadow-[0_24px_70px_rgba(0,0,0,0.5),inset_0_1px_0_0_rgba(255,255,255,0.08)]">
-              <div className="mb-6 inline-flex h-12 w-12 items-center justify-center rounded-full border border-[#f97316]/30 bg-[#ea580c]/15 text-xl text-[#fb923c]">
-                {selectedService.icon}
+                      {group.title}
+                    </button>
+                  );
+                })}
               </div>
 
-              <h4 className="mb-3 font-display text-2xl md:text-3xl font-bold text-white">{selectedService.title}</h4>
-              <p className="mb-8 text-base text-zinc-300 leading-relaxed">{selectedService.desc}</p>
-
-              <div className="mb-8">
-                <h5 className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#fb923c] mb-4">Key Capabilities</h5>
-                <ul className="grid gap-3 sm:grid-cols-2">
-                  {selectedService.features.map((feature) => (
-                    <li key={feature} className="flex items-start gap-2.5 text-sm text-white bg-white/[0.03] p-3.5 rounded-xl border border-white/[0.08]">
-                      <FaCheckCircle className="text-[#fb923c] mt-0.5 shrink-0 text-sm" />
-                      <span>{feature}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <Link
-                href={selectedService.href}
-                className="mt-auto inline-flex self-start items-center gap-2 rounded-full bg-[#ea580c] px-7 py-3.5 text-xs font-bold uppercase tracking-widest text-white shadow-[0_0_24px_rgba(234,88,12,0.35)] transition-colors hover:bg-[#f97316]"
-              >
-                Explore Service <span>&rarr;</span>
-              </Link>
+              <span className="hidden sm:inline-block px-3 font-mono text-[10px] uppercase tracking-widest text-zinc-400">
+                Showing {visibleServices.length} Capabilities
+              </span>
             </div>
+
+            {/* Architectural Smoked-Glass Capability Grid */}
+            <motion.div
+              layout
+              className="grid gap-5 md:grid-cols-2 lg:grid-cols-3"
+            >
+              <AnimatePresence mode="popLayout">
+                {visibleServices.map((service, idx) => (
+                  <motion.article
+                    key={service.title}
+                    layout
+                    initial={{ opacity: 0, scale: 0.97 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.97 }}
+                    transition={{ duration: 0.22 }}
+                    className="group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-white/[0.09] bg-[#07080d]/55 p-7 backdrop-blur-sm shadow-[0_20px_60px_rgba(0,0,0,0.45),inset_0_1px_0_0_rgba(255,255,255,0.07)] transition-all duration-300 hover:-translate-y-1 hover:border-[#f97316]/55"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-transparent via-[#f97316] to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    />
+
+                    <div>
+                      <div className="flex items-center justify-between gap-3 mb-5">
+                        <div className="flex items-center gap-3">
+                          <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#f97316]/30 bg-[#ea580c]/15 text-base text-[#fb923c] group-hover:bg-[#ea580c] group-hover:text-white transition-colors">
+                            {service.icon}
+                          </span>
+                          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-zinc-400">
+                            {service.groupTitle}
+                          </span>
+                        </div>
+                        <span className="font-editorial italic text-base text-[#fb923c]">
+                          {idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
+                        </span>
+                      </div>
+
+                      <h4 className="font-brand text-xl font-extrabold text-white group-hover:text-[#fb923c] transition-colors">
+                        {service.title}
+                      </h4>
+                      <p className="mt-2.5 text-sm leading-relaxed text-zinc-300">
+                        {service.desc}
+                      </p>
+
+                      <ul className="mt-5 space-y-2 border-t border-white/[0.07] pt-4">
+                        {service.features.map((feature) => (
+                          <li key={feature} className="flex items-center gap-2 text-xs text-zinc-200">
+                            <FaCheckCircle className="text-[#fb923c] shrink-0 text-[11px]" />
+                            <span>{feature}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="mt-6 flex items-center justify-between border-t border-white/[0.07] pt-4">
+                      <span className="rounded-full border border-white/[0.08] bg-white/[0.03] px-3 py-1 font-mono text-[10px] text-zinc-400">
+                        {service.meta.timeline}
+                      </span>
+                      <Link
+                        href={service.href}
+                        className="inline-flex items-center gap-1.5 font-brand text-[11px] font-bold uppercase tracking-wider text-[#fb923c] hover:text-white transition-colors"
+                      >
+                        Explore <span>&rarr;</span>
+                      </Link>
+                    </div>
+                  </motion.article>
+                ))}
+              </AnimatePresence>
+            </motion.div>
           </div>
         )}
 

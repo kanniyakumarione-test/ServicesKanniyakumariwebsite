@@ -187,7 +187,7 @@ export default function BriefPaperPreview({
                   shadowOpacity={0.22}
                   draggable
                   returnToOrigin={false}
-                  detail={44}
+                  detail={40}
                   onStateChange={handleStateChange}
                   onReleasePosition={handleReleasePosition}
                 />
